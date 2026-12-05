@@ -1,0 +1,16 @@
+[
+  {
+    "include_root": "/gxl-workspace/humming_overlap_followup_20261206/base/include",
+    "parent": "248351aa593d04a5e2f0db02be7ca161bbcff92c",
+    "modified_files": {}
+  },
+  {
+    "include_root": "/gxl-workspace/humming_overlap_followup_20261206/postwait_keepalive/include",
+    "parent": "248351aa593d04a5e2f0db02be7ca161bbcff92c",
+    "modified_files": {
+      "humming/include/humming/kernel/humming_ws.cuh": "78596c111e3dd731e53c469706e584c89e37c610fbcc71d3c791027a53046b77",
+      "humming/include/humming/mma/wgmma.cuh": "d43cb2445374e3f1fed844c2c87e83d5089f82f22f78a72e502a6319b85c0226"
+    },
+    "patch": "overlays/01.patch"
+  }
+]
