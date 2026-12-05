@@ -1,0 +1,199 @@
+[
+  {
+    "name": "retained",
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    }
+  },
+  {
+    "name": "elect_tma",
+    "include_root": "/gxl-workspace/humming_stage_20261205/elect_tma/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    }
+  },
+  {
+    "name": "one_warp_same_resources",
+    "include_root": "/gxl-workspace/humming_stage_20261205/one_warp_same_resources/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    }
+  },
+  {
+    "name": "serialize_ready",
+    "include_root": "/gxl-workspace/humming_stage_20261205/serialize_ready/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    }
+  },
+  {
+    "name": "elect_tma_unroll4",
+    "include_root": "/gxl-workspace/humming_stage_20261205/elect_tma/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 4,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    }
+  },
+  {
+    "name": "one_warp_same_resources_unroll4",
+    "include_root": "/gxl-workspace/humming_stage_20261205/one_warp_same_resources/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 4,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    }
+  },
+  {
+    "name": "direct_output",
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40,
+      "use_tma_c": false
+    }
+  }
+]

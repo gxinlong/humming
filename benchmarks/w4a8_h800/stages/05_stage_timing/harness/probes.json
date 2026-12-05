@@ -1,0 +1,382 @@
+[
+  {
+    "name": "retained",
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    }
+  },
+  {
+    "name": "probe_off",
+    "include_root": "/gxl-workspace/humming_stage_20261205/probe/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "extra_flags": [
+      "-DHTRACE_KIND=0"
+    ],
+    "trace_kind": 0
+  },
+  {
+    "name": "probe_empty",
+    "include_root": "/gxl-workspace/humming_stage_20261205/probe/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "extra_flags": [
+      "-DHTRACE_KIND=9"
+    ],
+    "trace_kind": 9
+  },
+  {
+    "name": "stage_total",
+    "include_root": "/gxl-workspace/humming_stage_20261205/probe/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "extra_flags": [
+      "-DHTRACE_KIND=1"
+    ],
+    "trace_kind": 1
+  },
+  {
+    "name": "tma_ready",
+    "include_root": "/gxl-workspace/humming_stage_20261205/probe/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "extra_flags": [
+      "-DHTRACE_KIND=2"
+    ],
+    "trace_kind": 2
+  },
+  {
+    "name": "raw_lds",
+    "include_root": "/gxl-workspace/humming_stage_20261205/probe/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "extra_flags": [
+      "-DHTRACE_KIND=3"
+    ],
+    "trace_kind": 3
+  },
+  {
+    "name": "convert_issue",
+    "include_root": "/gxl-workspace/humming_stage_20261205/probe/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "extra_flags": [
+      "-DHTRACE_KIND=4"
+    ],
+    "trace_kind": 4
+  },
+  {
+    "name": "mma_wait",
+    "include_root": "/gxl-workspace/humming_stage_20261205/probe/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "extra_flags": [
+      "-DHTRACE_KIND=5"
+    ],
+    "trace_kind": 5
+  },
+  {
+    "name": "scale",
+    "include_root": "/gxl-workspace/humming_stage_20261205/probe/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "extra_flags": [
+      "-DHTRACE_KIND=6"
+    ],
+    "trace_kind": 6
+  },
+  {
+    "name": "producer_free",
+    "include_root": "/gxl-workspace/humming_stage_20261205/probe/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "extra_flags": [
+      "-DHTRACE_KIND=7"
+    ],
+    "trace_kind": 7
+  },
+  {
+    "name": "release",
+    "include_root": "/gxl-workspace/humming_stage_20261205/probe/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "extra_flags": [
+      "-DHTRACE_KIND=8"
+    ],
+    "trace_kind": 8
+  },
+  {
+    "name": "tma_submit",
+    "include_root": "/gxl-workspace/humming_stage_20261205/probe/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "extra_flags": [
+      "-DHTRACE_KIND=10"
+    ],
+    "trace_kind": 10
+  }
+]

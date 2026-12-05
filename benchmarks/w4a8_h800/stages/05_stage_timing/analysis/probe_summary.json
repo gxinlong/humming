@@ -1,0 +1,55 @@
+[
+  {
+    "name": "retained",
+    "error": "([325939, 326539], 326539, 'GPU-0d751894-d656-ec9a-8dbd-6c27da830c5a')",
+    "mean_us": null,
+    "paired_times_us": null,
+    "cubin": "/gxl-workspace/humming_stage_20261205/cache/a6215d9c69fb9e91ef0edda568736c6d/kernel.cubin",
+    "cubin_sha256": "8e548049470e6c8daff5d3f24675d9e77a958d066e487d022462f9427f938074"
+  },
+  {
+    "name": "epilogue",
+    "error": "([325939, 326539], 326539, 'GPU-0d751894-d656-ec9a-8dbd-6c27da830c5a')",
+    "mean_us": null,
+    "paired_times_us": null,
+    "cubin": "/gxl-workspace/humming_stage_20261205/cache/ef792abec51b44e9272ec721e06c2bc2/kernel.cubin",
+    "cubin_sha256": "04d29983305dcf1301f37d96d7cc4eff00396df6730df1d3b443d209e0574265"
+  },
+  {
+    "name": "prologue",
+    "error": "([325939, 326539], 326539, 'GPU-0d751894-d656-ec9a-8dbd-6c27da830c5a')",
+    "mean_us": null,
+    "paired_times_us": null,
+    "cubin": "/gxl-workspace/humming_stage_20261205/cache/e48210847d1a12ae3af3d1b61b346696/kernel.cubin",
+    "cubin_sha256": "1a956faab98e46b67d4e8cde601e3b0f64e694586f43091446f2fc908d041048"
+  },
+  {
+    "name": "tile_all",
+    "error": null,
+    "mean_us": 1334.4212341308594,
+    "paired_times_us": [
+      1267.87841796875,
+      1323.7094116210938,
+      1337.2189331054688
+    ],
+    "cubin": "/gxl-workspace/humming_stage_20261205/cache/d2d8ea6175a345ed707b084e372a1dd1/kernel.cubin",
+    "cubin_sha256": "f3c75a61f721da77b935a47f663c42ce1708071196613b1fb22b3c822b0d1cb9",
+    "duration_all_cycles": {
+      "n": 576,
+      "mean": 25197.57638888889,
+      "p10": 23916.0,
+      "p50": 25165.0,
+      "p90": 26495.5,
+      "p99": 27805.25
+    },
+    "duration_inner_cycles": {},
+    "start_period_cycles": {},
+    "unroll_duration_cycles": [
+      {},
+      {},
+      {},
+      {}
+    ],
+    "trace_file": "results/extended_tile_all_trace.npy"
+  }
+]

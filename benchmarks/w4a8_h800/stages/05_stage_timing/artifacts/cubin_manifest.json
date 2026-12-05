@@ -1,0 +1,764 @@
+[
+  {
+    "result": "results/probes_clean.json",
+    "name": "retained",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a6215d9c69fb9e91ef0edda568736c6d/kernel.cubin",
+    "sha256": "8e548049470e6c8daff5d3f24675d9e77a958d066e487d022462f9427f938074"
+  },
+  {
+    "result": "results/probes_clean.json",
+    "name": "probe_off",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/2ed0e0ac8ab90e55c0470731cfbfc7b9/kernel.cubin",
+    "sha256": "1accde7aa4d179e704420c9e0cbd668e5a08f6c6559ff58bee555a8699aa05ba"
+  },
+  {
+    "result": "results/probes_clean.json",
+    "name": "probe_empty",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/6dad7f4edfdabef6ec15481c698b50ea/kernel.cubin",
+    "sha256": "355f5ce9d0f50b89d5d7e2d7385c7a7f5fe7a241f5500879eaa0236d2f907193"
+  },
+  {
+    "result": "results/probes_clean.json",
+    "name": "stage_total",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/c24311e20c895df788cf7a1640e4afb4/kernel.cubin",
+    "sha256": "b3fbc955db85719c094ab9ee74cea91ad57725fba3a1c88e8fb87dee2592d3a4"
+  },
+  {
+    "result": "results/probes_clean.json",
+    "name": "tma_ready",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/af9a0dc180abeb6a8de301666e93bf51/kernel.cubin",
+    "sha256": "255e84ed81913540cbb4380ee53dc09a46b474ed48acb2e44fe383d195b99dbc"
+  },
+  {
+    "result": "results/probes_clean.json",
+    "name": "raw_lds",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/ef305fe8ce24aa2b0f91d72270e8c202/kernel.cubin",
+    "sha256": "41bc34c718a0fefb4aa6fe3f86840dfe1ffc4fdf14524a8af4d03beb82473500"
+  },
+  {
+    "result": "results/probes_clean.json",
+    "name": "convert_issue",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/8e352e7e1fed1162bb12c9b7c6dabdc6/kernel.cubin",
+    "sha256": "3d6b10ea1ad7f8b4ee5b8d4a038899fdfad3600810f3dc40d48a5abee3fea062"
+  },
+  {
+    "result": "results/probes_clean.json",
+    "name": "mma_wait",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/dfa66c8e6d4a1ba7c18c9b55ee96bbea/kernel.cubin",
+    "sha256": "dd4ab100c941eb6ca5ac4f6ec7678d7fa39a025da91bd8c9b7ed6c8b8e97edc3"
+  },
+  {
+    "result": "results/probes_clean.json",
+    "name": "scale",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/f920953c6b1deec0405eabaa4e9f5087/kernel.cubin",
+    "sha256": "14e60f87085ba521e4ad90f49719ab1e558efec80eb4a0217f7d458855c283d1"
+  },
+  {
+    "result": "results/probes_clean.json",
+    "name": "producer_free",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/8b43b4ef6c483c4a663eb042c13edc7b/kernel.cubin",
+    "sha256": "fcbe260f5cf04273a41e5534988d58fc838047f46ac3aa2952ef078ba6a18e7f"
+  },
+  {
+    "result": "results/probes_clean.json",
+    "name": "release",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/663f0422dacc2ff7765251437859bb5a/kernel.cubin",
+    "sha256": "b4119d3a56949b40b48919e83c9ed356b644feea0144fede8f564f1686573a90"
+  },
+  {
+    "result": "results/probes_clean.json",
+    "name": "tma_submit",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/6a888e1fae4eff9eaba873ee6267fa0c/kernel.cubin",
+    "sha256": "6a81d3d6b2e97cb9adc6c2f9e38a5db6940147d379f8cf951c7ad5b2617a7d5b"
+  },
+  {
+    "result": "results/check_prefetch_boundary.json",
+    "name": "original",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/fc2f024c10793fb511766f47c2ba9a33/kernel.cubin",
+    "sha256": "a2a7ce56378338071c035d1125352c6be7a5047ade2e6ee6ac7e219134d595d4"
+  },
+  {
+    "result": "results/check_prefetch_boundary.json",
+    "name": "b_prefetch_1",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/9fa3569c74454d0a06abac3dacfcb2f8/kernel.cubin",
+    "sha256": "c5536657be53daf90789790a20a22267d5c6d76dc1edbbb46cf35743ceecdc0f"
+  },
+  {
+    "result": "results/gap_compare.json",
+    "name": "retained",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a6215d9c69fb9e91ef0edda568736c6d/kernel.cubin",
+    "sha256": "8e548049470e6c8daff5d3f24675d9e77a958d066e487d022462f9427f938074"
+  },
+  {
+    "result": "results/gap_compare.json",
+    "name": "mma_gap",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a86691940a2bdeaf6499792448fd8aa3/kernel.cubin",
+    "sha256": "4b90e333d4310ab399048f92ff6258fcd95c31c2c5fae91cd8a3b9d53fcf2c12"
+  },
+  {
+    "result": "results/b_prefetch_2.json",
+    "name": "legacy_output",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/5b172615496478425aba007356a352dc/kernel.cubin",
+    "sha256": "4f1bf839112ce1770797ff22200a4d0a6ba4a1ccebd5688ed6d338299ed71cb3"
+  },
+  {
+    "result": "results/b_prefetch_2.json",
+    "name": "b_prefetch_1",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/9fa3569c74454d0a06abac3dacfcb2f8/kernel.cubin",
+    "sha256": "c5536657be53daf90789790a20a22267d5c6d76dc1edbbb46cf35743ceecdc0f"
+  },
+  {
+    "result": "results/b_prefetch_2.json",
+    "name": "b_prefetch_2",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/71856c7514c54052726ef387ed3a1b8f/kernel.cubin",
+    "sha256": "89ce756e4d16ff4495a78aa8f7e92e9e081a4e70eb1533a84a7404a7b28fe2a8"
+  },
+  {
+    "result": "results/b_prefetch_2.json",
+    "name": "b_prefetch_4",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/aec48106f9e1f6449471709060123ae6/kernel.cubin",
+    "sha256": "2d62ee805c75188e5a2a538d446fa8a0401791537e798974b152a0dc5c8579d3"
+  },
+  {
+    "result": "results/pingpong.json",
+    "name": "retained",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a6215d9c69fb9e91ef0edda568736c6d/kernel.cubin",
+    "sha256": "8e548049470e6c8daff5d3f24675d9e77a958d066e487d022462f9427f938074"
+  },
+  {
+    "result": "results/pingpong.json",
+    "name": "batch_convert",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/6b8ec4b840b71725036462cf0d42f78b/kernel.cubin",
+    "sha256": "159dd81d5f6bb38bd80c2ea5a687ac9a34870808a46dc683eb5d45a0cff9c458"
+  },
+  {
+    "result": "results/pingpong.json",
+    "name": "ordered_groups",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/be6684eba3f30e63b50568444f22d4cb/kernel.cubin",
+    "sha256": "9846a0d2405611254d64015ea786bf1580db0ead30a86cd026e02d185bb09203"
+  },
+  {
+    "result": "results/pingpong.json",
+    "name": "stagger128",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/bbdc686d08fb526c8a7158c8a7705d44/kernel.cubin",
+    "sha256": "5e9cced139bef35787b12388b53759a71524ee06ab94d4ca42b5c2619f74835c"
+  },
+  {
+    "result": "results/pingpong.json",
+    "name": "stagger256",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/df5caaceefaef31935166b899de3f0ef/kernel.cubin",
+    "sha256": "988ed5f33fb1ecbbff8be343df538d2e90f63a0f4fcc495837fb909573cd74a5"
+  },
+  {
+    "result": "results/check_boundary.json",
+    "name": "original",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/fc2f024c10793fb511766f47c2ba9a33/kernel.cubin",
+    "sha256": "a2a7ce56378338071c035d1125352c6be7a5047ade2e6ee6ac7e219134d595d4"
+  },
+  {
+    "result": "results/check_boundary.json",
+    "name": "legacy_output",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/5b172615496478425aba007356a352dc/kernel.cubin",
+    "sha256": "4f1bf839112ce1770797ff22200a4d0a6ba4a1ccebd5688ed6d338299ed71cb3"
+  },
+  {
+    "result": "results/final_compare.json",
+    "name": "original",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/fc2f024c10793fb511766f47c2ba9a33/kernel.cubin",
+    "sha256": "a2a7ce56378338071c035d1125352c6be7a5047ade2e6ee6ac7e219134d595d4"
+  },
+  {
+    "result": "results/final_compare.json",
+    "name": "retained",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a6215d9c69fb9e91ef0edda568736c6d/kernel.cubin",
+    "sha256": "8e548049470e6c8daff5d3f24675d9e77a958d066e487d022462f9427f938074"
+  },
+  {
+    "result": "results/final_compare.json",
+    "name": "legacy_output",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/5b172615496478425aba007356a352dc/kernel.cubin",
+    "sha256": "4f1bf839112ce1770797ff22200a4d0a6ba4a1ccebd5688ed6d338299ed71cb3"
+  },
+  {
+    "result": "results/final_compare.json",
+    "name": "bulk_scale_output_u4",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/91973e598cba3aa9bc4742f56d490338/kernel.cubin",
+    "sha256": "9bce803c73fd45431ae7a433718179b017469a96ccb4ca4c5a9148b64065a671"
+  },
+  {
+    "result": "results/check_seed_20261204.json",
+    "name": "original",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/fc2f024c10793fb511766f47c2ba9a33/kernel.cubin",
+    "sha256": "a2a7ce56378338071c035d1125352c6be7a5047ade2e6ee6ac7e219134d595d4"
+  },
+  {
+    "result": "results/check_seed_20261204.json",
+    "name": "legacy_output",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/5b172615496478425aba007356a352dc/kernel.cubin",
+    "sha256": "4f1bf839112ce1770797ff22200a4d0a6ba4a1ccebd5688ed6d338299ed71cb3"
+  },
+  {
+    "result": "results/initial.json",
+    "name": "retained",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a6215d9c69fb9e91ef0edda568736c6d/kernel.cubin",
+    "sha256": "8e548049470e6c8daff5d3f24675d9e77a958d066e487d022462f9427f938074"
+  },
+  {
+    "result": "results/initial.json",
+    "name": "probe_off",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/2ed0e0ac8ab90e55c0470731cfbfc7b9/kernel.cubin",
+    "sha256": "1accde7aa4d179e704420c9e0cbd668e5a08f6c6559ff58bee555a8699aa05ba"
+  },
+  {
+    "result": "results/initial.json",
+    "name": "probe_empty",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/6dad7f4edfdabef6ec15481c698b50ea/kernel.cubin",
+    "sha256": "355f5ce9d0f50b89d5d7e2d7385c7a7f5fe7a241f5500879eaa0236d2f907193"
+  },
+  {
+    "result": "results/initial.json",
+    "name": "stage_total",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/c24311e20c895df788cf7a1640e4afb4/kernel.cubin",
+    "sha256": "b3fbc955db85719c094ab9ee74cea91ad57725fba3a1c88e8fb87dee2592d3a4"
+  },
+  {
+    "result": "results/b_prefetch_1.json",
+    "name": "legacy_output",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/5b172615496478425aba007356a352dc/kernel.cubin",
+    "sha256": "4f1bf839112ce1770797ff22200a4d0a6ba4a1ccebd5688ed6d338299ed71cb3"
+  },
+  {
+    "result": "results/b_prefetch_1.json",
+    "name": "b_prefetch_1",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/9fa3569c74454d0a06abac3dacfcb2f8/kernel.cubin",
+    "sha256": "c5536657be53daf90789790a20a22267d5c6d76dc1edbbb46cf35743ceecdc0f"
+  },
+  {
+    "result": "results/b_prefetch_1.json",
+    "name": "b_prefetch_2",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/71856c7514c54052726ef387ed3a1b8f/kernel.cubin",
+    "sha256": "89ce756e4d16ff4495a78aa8f7e92e9e081a4e70eb1533a84a7404a7b28fe2a8"
+  },
+  {
+    "result": "results/b_prefetch_1.json",
+    "name": "b_prefetch_4",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/aec48106f9e1f6449471709060123ae6/kernel.cubin",
+    "sha256": "2d62ee805c75188e5a2a538d446fa8a0401791537e798974b152a0dc5c8579d3"
+  },
+  {
+    "result": "results/check_prefetch_synccheck.json",
+    "name": "original",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/fc2f024c10793fb511766f47c2ba9a33/kernel.cubin",
+    "sha256": "a2a7ce56378338071c035d1125352c6be7a5047ade2e6ee6ac7e219134d595d4"
+  },
+  {
+    "result": "results/check_prefetch_synccheck.json",
+    "name": "b_prefetch_1",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/9fa3569c74454d0a06abac3dacfcb2f8/kernel.cubin",
+    "sha256": "c5536657be53daf90789790a20a22267d5c6d76dc1edbbb46cf35743ceecdc0f"
+  },
+  {
+    "result": "results/check_seed_20261205.json",
+    "name": "original",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/fc2f024c10793fb511766f47c2ba9a33/kernel.cubin",
+    "sha256": "a2a7ce56378338071c035d1125352c6be7a5047ade2e6ee6ac7e219134d595d4"
+  },
+  {
+    "result": "results/check_seed_20261205.json",
+    "name": "legacy_output",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/5b172615496478425aba007356a352dc/kernel.cubin",
+    "sha256": "4f1bf839112ce1770797ff22200a4d0a6ba4a1ccebd5688ed6d338299ed71cb3"
+  },
+  {
+    "result": "results/gap_clean_1.json",
+    "name": "retained",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a6215d9c69fb9e91ef0edda568736c6d/kernel.cubin",
+    "sha256": "8e548049470e6c8daff5d3f24675d9e77a958d066e487d022462f9427f938074"
+  },
+  {
+    "result": "results/gap_clean_1.json",
+    "name": "mma_gap",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a86691940a2bdeaf6499792448fd8aa3/kernel.cubin",
+    "sha256": "4b90e333d4310ab399048f92ff6258fcd95c31c2c5fae91cd8a3b9d53fcf2c12"
+  },
+  {
+    "result": "results/joint.json",
+    "name": "retained",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a6215d9c69fb9e91ef0edda568736c6d/kernel.cubin",
+    "sha256": "8e548049470e6c8daff5d3f24675d9e77a958d066e487d022462f9427f938074"
+  },
+  {
+    "result": "results/joint.json",
+    "name": "probe_empty",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/b553821eecf210e948cc4a134037db43/kernel.cubin",
+    "sha256": "a0dd203d7795d761806d2ab99447b9585add86eaa9db26b17cb8721edb140f52"
+  },
+  {
+    "result": "results/joint.json",
+    "name": "joint_consumer",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/0d3a603abc8a3343cf9f37481bec0ebf/kernel.cubin",
+    "sha256": "6426ce31c2509a4c45ad5d17df126ddecffaa4f9c4d47cd1fe996d0612d9890a"
+  },
+  {
+    "result": "results/joint.json",
+    "name": "joint_producer",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a712d45dcf69dc5d3c3df03e5f038ca1/kernel.cubin",
+    "sha256": "c29f88d0ad6bb6f76342bb3cb95151a56631fc4fda13ec647298bed833c6a4b1"
+  },
+  {
+    "result": "results/register_output.json",
+    "name": "retained",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a6215d9c69fb9e91ef0edda568736c6d/kernel.cubin",
+    "sha256": "8e548049470e6c8daff5d3f24675d9e77a958d066e487d022462f9427f938074"
+  },
+  {
+    "result": "results/register_output.json",
+    "name": "legacy_output",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/5b172615496478425aba007356a352dc/kernel.cubin",
+    "sha256": "4f1bf839112ce1770797ff22200a4d0a6ba4a1ccebd5688ed6d338299ed71cb3"
+  },
+  {
+    "result": "results/register_output.json",
+    "name": "register_output_u1",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/b7b08fc088b3be313c154c9c753d0157/kernel.cubin",
+    "sha256": "89cea2c507ab80fee7890edcbb5e8577232a117b1820b3be247a826dbdae3155"
+  },
+  {
+    "result": "results/register_output.json",
+    "name": "register_output_u4",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/19bc7ac0c953d0061330745b9ac0b608/kernel.cubin",
+    "sha256": "7e837b532e0310427d791967452f6c813d42e8ed1bb1fde602957d5ebff43212"
+  },
+  {
+    "result": "results/check_prefetch_seed_20261204.json",
+    "name": "original",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/fc2f024c10793fb511766f47c2ba9a33/kernel.cubin",
+    "sha256": "a2a7ce56378338071c035d1125352c6be7a5047ade2e6ee6ac7e219134d595d4"
+  },
+  {
+    "result": "results/check_prefetch_seed_20261204.json",
+    "name": "b_prefetch_1",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/9fa3569c74454d0a06abac3dacfcb2f8/kernel.cubin",
+    "sha256": "c5536657be53daf90789790a20a22267d5c6d76dc1edbbb46cf35743ceecdc0f"
+  },
+  {
+    "result": "results/check_prefetch_memcheck.json",
+    "name": "original",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/fc2f024c10793fb511766f47c2ba9a33/kernel.cubin",
+    "sha256": "a2a7ce56378338071c035d1125352c6be7a5047ade2e6ee6ac7e219134d595d4"
+  },
+  {
+    "result": "results/check_prefetch_memcheck.json",
+    "name": "b_prefetch_1",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/9fa3569c74454d0a06abac3dacfcb2f8/kernel.cubin",
+    "sha256": "c5536657be53daf90789790a20a22267d5c6d76dc1edbbb46cf35743ceecdc0f"
+  },
+  {
+    "result": "results/prefetch_final_1.json",
+    "name": "original",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/fc2f024c10793fb511766f47c2ba9a33/kernel.cubin",
+    "sha256": "a2a7ce56378338071c035d1125352c6be7a5047ade2e6ee6ac7e219134d595d4"
+  },
+  {
+    "result": "results/prefetch_final_1.json",
+    "name": "retained",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a6215d9c69fb9e91ef0edda568736c6d/kernel.cubin",
+    "sha256": "8e548049470e6c8daff5d3f24675d9e77a958d066e487d022462f9427f938074"
+  },
+  {
+    "result": "results/prefetch_final_1.json",
+    "name": "legacy_output",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/5b172615496478425aba007356a352dc/kernel.cubin",
+    "sha256": "4f1bf839112ce1770797ff22200a4d0a6ba4a1ccebd5688ed6d338299ed71cb3"
+  },
+  {
+    "result": "results/prefetch_final_1.json",
+    "name": "b_prefetch_1",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/9fa3569c74454d0a06abac3dacfcb2f8/kernel.cubin",
+    "sha256": "c5536657be53daf90789790a20a22267d5c6d76dc1edbbb46cf35743ceecdc0f"
+  },
+  {
+    "result": "results/prefetch_final_1.json",
+    "name": "b_prefetch_1_tma_output",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/71ee03d032287446b81122ec1939d465/kernel.cubin",
+    "sha256": "588181f793d14386f4da76ccd744b758576dfb2a8c51ff5979580e4067f691a3"
+  },
+  {
+    "result": "results/gap_prefetch_check.json",
+    "name": "mma_gap_prefetch",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/87e089a37c4ed724531f96b36b3a05fe/kernel.cubin",
+    "sha256": "f085cb87c2b0a4cf96a1305db903530047c98d967cf4419f87b6b397bf26843c"
+  },
+  {
+    "result": "results/forced_prefetch_1.json",
+    "name": "legacy_output",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/5b172615496478425aba007356a352dc/kernel.cubin",
+    "sha256": "4f1bf839112ce1770797ff22200a4d0a6ba4a1ccebd5688ed6d338299ed71cb3"
+  },
+  {
+    "result": "results/forced_prefetch_1.json",
+    "name": "b_prefetch_1",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/9fa3569c74454d0a06abac3dacfcb2f8/kernel.cubin",
+    "sha256": "c5536657be53daf90789790a20a22267d5c6d76dc1edbbb46cf35743ceecdc0f"
+  },
+  {
+    "result": "results/forced_prefetch_1.json",
+    "name": "b_prefetch_forced",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/067e58aee3da377f931e58306af1ba9b/kernel.cubin",
+    "sha256": "90509b7ed8354b3abc4c478817336ab9599ec2dbf44ca75989e161cf0cb539f1"
+  },
+  {
+    "result": "results/final_clean_1.json",
+    "name": "original",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/fc2f024c10793fb511766f47c2ba9a33/kernel.cubin",
+    "sha256": "a2a7ce56378338071c035d1125352c6be7a5047ade2e6ee6ac7e219134d595d4"
+  },
+  {
+    "result": "results/final_clean_1.json",
+    "name": "retained",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a6215d9c69fb9e91ef0edda568736c6d/kernel.cubin",
+    "sha256": "8e548049470e6c8daff5d3f24675d9e77a958d066e487d022462f9427f938074"
+  },
+  {
+    "result": "results/final_clean_1.json",
+    "name": "legacy_output",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/5b172615496478425aba007356a352dc/kernel.cubin",
+    "sha256": "4f1bf839112ce1770797ff22200a4d0a6ba4a1ccebd5688ed6d338299ed71cb3"
+  },
+  {
+    "result": "results/final_clean_1.json",
+    "name": "bulk_scale_output_u4",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/91973e598cba3aa9bc4742f56d490338/kernel.cubin",
+    "sha256": "9bce803c73fd45431ae7a433718179b017469a96ccb4ca4c5a9148b64065a671"
+  },
+  {
+    "result": "results/targeted.json",
+    "name": "retained",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a6215d9c69fb9e91ef0edda568736c6d/kernel.cubin",
+    "sha256": "8e548049470e6c8daff5d3f24675d9e77a958d066e487d022462f9427f938074"
+  },
+  {
+    "result": "results/targeted.json",
+    "name": "elect_tma",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/4b4e9c4d833ff838c43f30d499d584a8/kernel.cubin",
+    "sha256": "af6604c6d3127f19ab57ec1c295d7bef0b5e5d0d75e7c5b2c9050e09d48cdfa8"
+  },
+  {
+    "result": "results/targeted.json",
+    "name": "serialize_ready",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/bb0b281190068a8c3b66ccaa88fc0759/kernel.cubin",
+    "sha256": "bc9a42b027ca79f2154061bd3d9a998ba4ecbb444e6e2400052453b820d50016"
+  },
+  {
+    "result": "results/targeted.json",
+    "name": "elect_tma_unroll4",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/550dafecab18970f5fe5b11b8f79e6e5/kernel.cubin",
+    "sha256": "05f624add48365627fd32451d6493d5f7d3db17d86d7964ae04e22fad3a4ae06"
+  },
+  {
+    "result": "results/targeted.json",
+    "name": "direct_output",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/5b172615496478425aba007356a352dc/kernel.cubin",
+    "sha256": "4f1bf839112ce1770797ff22200a4d0a6ba4a1ccebd5688ed6d338299ed71cb3"
+  },
+  {
+    "result": "results/bulk_scale.json",
+    "name": "retained",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a6215d9c69fb9e91ef0edda568736c6d/kernel.cubin",
+    "sha256": "8e548049470e6c8daff5d3f24675d9e77a958d066e487d022462f9427f938074"
+  },
+  {
+    "result": "results/bulk_scale.json",
+    "name": "bulk_scale_c1_u1",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/0b7073a14b7506423934ab5ea1ca855c/kernel.cubin",
+    "sha256": "7f2713091017eb16df171237a44ddb71e430b479c4935365c314da8cfa7d2a6c"
+  },
+  {
+    "result": "results/bulk_scale.json",
+    "name": "bulk_scale_c1_u4",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/891d9e27aac46e01c8029ede867532a5/kernel.cubin",
+    "sha256": "d680d6426a12169102be2f8c292873bffa9fd343a45d83b3f527173f9bb3d6eb"
+  },
+  {
+    "result": "results/bulk_scale.json",
+    "name": "bulk_scale_c0_u1",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/f58adceac3fb7845d2c4fdca47980217/kernel.cubin",
+    "sha256": "38bb69f3bf6f04c409fa3805507866345ca3409adce93933f9c6e91771e05ba7"
+  },
+  {
+    "result": "results/bulk_scale.json",
+    "name": "bulk_scale_c0_u4",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/91973e598cba3aa9bc4742f56d490338/kernel.cubin",
+    "sha256": "9bce803c73fd45431ae7a433718179b017469a96ccb4ca4c5a9148b64065a671"
+  },
+  {
+    "result": "results/bulk_scale.json",
+    "name": "one_warp_same_resources",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/84f1b952ba946f04c4659ba92b58bdee/kernel.cubin",
+    "sha256": "2f9731c2ef392697ecc5e6a677b3ea99422f0f2ed12055648c55c3b96448e1a1"
+  },
+  {
+    "result": "results/bulk_scale.json",
+    "name": "one_warp_same_resources_unroll4",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/bdfe45b563fc7c75e91f93cab9b10fdd/kernel.cubin",
+    "sha256": "781d6f33c5b683d1e097103516e86cd6c4d3dbf0bb08fcb87c62892965672979"
+  },
+  {
+    "result": "results/check_synccheck.json",
+    "name": "original",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/fc2f024c10793fb511766f47c2ba9a33/kernel.cubin",
+    "sha256": "a2a7ce56378338071c035d1125352c6be7a5047ade2e6ee6ac7e219134d595d4"
+  },
+  {
+    "result": "results/check_synccheck.json",
+    "name": "legacy_output",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/5b172615496478425aba007356a352dc/kernel.cubin",
+    "sha256": "4f1bf839112ce1770797ff22200a4d0a6ba4a1ccebd5688ed6d338299ed71cb3"
+  },
+  {
+    "result": "results/output_controls.json",
+    "name": "retained",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a6215d9c69fb9e91ef0edda568736c6d/kernel.cubin",
+    "sha256": "8e548049470e6c8daff5d3f24675d9e77a958d066e487d022462f9427f938074"
+  },
+  {
+    "result": "results/output_controls.json",
+    "name": "direct_output",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/5b172615496478425aba007356a352dc/kernel.cubin",
+    "sha256": "4f1bf839112ce1770797ff22200a4d0a6ba4a1ccebd5688ed6d338299ed71cb3"
+  },
+  {
+    "result": "results/output_controls.json",
+    "name": "producer_unroll4",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/4d25804f48789fa0e0829b5d7e7a22d0/kernel.cubin",
+    "sha256": "c72942f5df7e08b7f9e7d45eda67e1f7cc22682e79cd4f61303ea49d9cf2dfae"
+  },
+  {
+    "result": "results/extended.json",
+    "name": "retained",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a6215d9c69fb9e91ef0edda568736c6d/kernel.cubin",
+    "sha256": "8e548049470e6c8daff5d3f24675d9e77a958d066e487d022462f9427f938074"
+  },
+  {
+    "result": "results/extended.json",
+    "name": "epilogue",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/ef792abec51b44e9272ec721e06c2bc2/kernel.cubin",
+    "sha256": "04d29983305dcf1301f37d96d7cc4eff00396df6730df1d3b443d209e0574265"
+  },
+  {
+    "result": "results/extended.json",
+    "name": "prologue",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/e48210847d1a12ae3af3d1b61b346696/kernel.cubin",
+    "sha256": "1a956faab98e46b67d4e8cde601e3b0f64e694586f43091446f2fc908d041048"
+  },
+  {
+    "result": "results/extended.json",
+    "name": "tile_all",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/d2d8ea6175a345ed707b084e372a1dd1/kernel.cubin",
+    "sha256": "f3c75a61f721da77b935a47f663c42ce1708071196613b1fb22b3c822b0d1cb9"
+  },
+  {
+    "result": "results/check_prefetch_seed_20261205.json",
+    "name": "original",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/fc2f024c10793fb511766f47c2ba9a33/kernel.cubin",
+    "sha256": "a2a7ce56378338071c035d1125352c6be7a5047ade2e6ee6ac7e219134d595d4"
+  },
+  {
+    "result": "results/check_prefetch_seed_20261205.json",
+    "name": "b_prefetch_1",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/9fa3569c74454d0a06abac3dacfcb2f8/kernel.cubin",
+    "sha256": "c5536657be53daf90789790a20a22267d5c6d76dc1edbbb46cf35743ceecdc0f"
+  },
+  {
+    "result": "results/check_memcheck.json",
+    "name": "original",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/fc2f024c10793fb511766f47c2ba9a33/kernel.cubin",
+    "sha256": "a2a7ce56378338071c035d1125352c6be7a5047ade2e6ee6ac7e219134d595d4"
+  },
+  {
+    "result": "results/check_memcheck.json",
+    "name": "legacy_output",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/5b172615496478425aba007356a352dc/kernel.cubin",
+    "sha256": "4f1bf839112ce1770797ff22200a4d0a6ba4a1ccebd5688ed6d338299ed71cb3"
+  },
+  {
+    "result": "profile/pairs_clock_probe_empty_1/harness/metadata.json",
+    "name": "probe_empty",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/de6141b0dcef40cd35039f9b580d507b/kernel.cubin",
+    "sha256": "8a3b3fca334252f662dd558022d310eaf018bf1fb030573a2b3fdb4d4ad83174"
+  },
+  {
+    "result": "profile/pairs_clock_producer_free_1/harness/metadata.json",
+    "name": "producer_free",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/d67ee6eb3dede0eb02a0a9251ae90e26/kernel.cubin",
+    "sha256": "459d3f974faead3ce58c3f24033c56e3e52eb68eef10680a5e80bf31ae371856"
+  },
+  {
+    "result": "profile/pairs_clock_mma_lifetime_1/harness/metadata.json",
+    "name": "mma_lifetime",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/62ef0ce7c383825e3cfe790162101cbf/kernel.cubin",
+    "sha256": "23b5fbecd6d685b8ace6aba7b2314530d9aeb75966461098484ff2682ce7ac42"
+  },
+  {
+    "result": "profile/pairs_clock_retained_1/harness/metadata.json",
+    "name": "retained",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a6215d9c69fb9e91ef0edda568736c6d/kernel.cubin",
+    "sha256": "8e548049470e6c8daff5d3f24675d9e77a958d066e487d022462f9427f938074"
+  },
+  {
+    "result": "profile/pairs_clock_release_1/harness/metadata.json",
+    "name": "release",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/9e2d70318b4f8a94cea95a1593d7be7a/kernel.cubin",
+    "sha256": "4dc3bc6ac31c212c9be510f3355db0013e4a21d36b7a1f58811dde066000f02e"
+  },
+  {
+    "result": "profile/pairs_clock_scale_1/harness/metadata.json",
+    "name": "scale",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/4c15935d2fa20a91140c64e6905e57bc/kernel.cubin",
+    "sha256": "84babcdb43bad34b1d855b80b9b59ce94f0797a900da6384bdf24a6c89fc93e5"
+  },
+  {
+    "result": "profile/pairs_clock_raw_lds_1/harness/metadata.json",
+    "name": "raw_lds",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/3ac2d753cfa3c782b8f6b64a9510d296/kernel.cubin",
+    "sha256": "98f6e03b2fb79a6eb1c075e4f4caf43f64bb1257c99e049326b6e4d513d684e3"
+  },
+  {
+    "result": "profile/pairs_clock_tma_submit_1/harness/metadata.json",
+    "name": "tma_submit",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/e403c57c816370ed80eabe73566e56cc/kernel.cubin",
+    "sha256": "367469dd692f761da990aa356d1ba307206c192d99f99496070577e4bd4e0a56"
+  },
+  {
+    "result": "profile/final_legacy_output_1/harness/full_metadata.json",
+    "name": "legacy_output",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/5b172615496478425aba007356a352dc/kernel.cubin",
+    "sha256": "4f1bf839112ce1770797ff22200a4d0a6ba4a1ccebd5688ed6d338299ed71cb3"
+  },
+  {
+    "result": "profile/final_legacy_output_1/harness/source_metadata.json",
+    "name": "legacy_output",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/5b172615496478425aba007356a352dc/kernel.cubin",
+    "sha256": "4f1bf839112ce1770797ff22200a4d0a6ba4a1ccebd5688ed6d338299ed71cb3"
+  },
+  {
+    "result": "profile/pairs_clock_stage_total_1/harness/metadata.json",
+    "name": "stage_total",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/42f0b9fad0050b16d06451d19f92b38c/kernel.cubin",
+    "sha256": "823803052e0402bcd29f2f1534422040e18244016eb335c9a5c9b608c70141ce"
+  },
+  {
+    "result": "profile/pairs_clock_mma_gap_1/harness/metadata.json",
+    "name": "mma_gap",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a86691940a2bdeaf6499792448fd8aa3/kernel.cubin",
+    "sha256": "4b90e333d4310ab399048f92ff6258fcd95c31c2c5fae91cd8a3b9d53fcf2c12"
+  },
+  {
+    "result": "profile/pairs_clock_joint_consumer_1/harness/metadata.json",
+    "name": "joint_consumer",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/0d3a603abc8a3343cf9f37481bec0ebf/kernel.cubin",
+    "sha256": "6426ce31c2509a4c45ad5d17df126ddecffaa4f9c4d47cd1fe996d0612d9890a"
+  },
+  {
+    "result": "profile/prefetch_b_prefetch_1_1/harness/full_metadata.json",
+    "name": "b_prefetch_1",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/9fa3569c74454d0a06abac3dacfcb2f8/kernel.cubin",
+    "sha256": "c5536657be53daf90789790a20a22267d5c6d76dc1edbbb46cf35743ceecdc0f"
+  },
+  {
+    "result": "profile/prefetch_b_prefetch_1_1/harness/source_metadata.json",
+    "name": "b_prefetch_1",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/9fa3569c74454d0a06abac3dacfcb2f8/kernel.cubin",
+    "sha256": "c5536657be53daf90789790a20a22267d5c6d76dc1edbbb46cf35743ceecdc0f"
+  },
+  {
+    "result": "profile/prefetch_b_prefetch_forced_1/harness/full_metadata.json",
+    "name": "b_prefetch_forced",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/067e58aee3da377f931e58306af1ba9b/kernel.cubin",
+    "sha256": "90509b7ed8354b3abc4c478817336ab9599ec2dbf44ca75989e161cf0cb539f1"
+  },
+  {
+    "result": "profile/prefetch_b_prefetch_forced_1/harness/source_metadata.json",
+    "name": "b_prefetch_forced",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/067e58aee3da377f931e58306af1ba9b/kernel.cubin",
+    "sha256": "90509b7ed8354b3abc4c478817336ab9599ec2dbf44ca75989e161cf0cb539f1"
+  },
+  {
+    "result": "profile/pairs_baseclock_retained/harness/metadata.json",
+    "name": "retained",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a6215d9c69fb9e91ef0edda568736c6d/kernel.cubin",
+    "sha256": "8e548049470e6c8daff5d3f24675d9e77a958d066e487d022462f9427f938074"
+  },
+  {
+    "result": "profile/pairs_clock_scheduler_1/harness/metadata.json",
+    "name": "scheduler",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/261b28af4013db2011d8b878f27b4688/kernel.cubin",
+    "sha256": "5f4ff64a60eea578b0924d6f2d5d843aad098d3f93afd2d1806301f23ab3778c"
+  },
+  {
+    "result": "profile/pairs_clock_prologue_1/harness/metadata.json",
+    "name": "prologue",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/3fe371b212ace1e34fdd436a6ee5768c/kernel.cubin",
+    "sha256": "d9b2559467201a47b2733051bde0f822868eb63b9f92bafdc6c48b5986d7212b"
+  },
+  {
+    "result": "profile/pairs_clock_convert_issue_1/harness/metadata.json",
+    "name": "convert_issue",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/39b66b6f5e7f66c7a324591b1ac78f10/kernel.cubin",
+    "sha256": "e72262f87aad30f3aec0d3cb624356f1e40bb6980fd45a2808beba19fe7d0467"
+  },
+  {
+    "result": "profile/pairs_clock_epilogue_1/harness/metadata.json",
+    "name": "epilogue",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/384c72468bc169c8083070f9b7abb2f5/kernel.cubin",
+    "sha256": "7d242dc5d0c8aabacc2023a49eea843a0c1a5b2f280b441ee73cb092ef7c5359"
+  },
+  {
+    "result": "profile/pairs_clock_mma_tail_1/harness/metadata.json",
+    "name": "mma_tail",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/4aeb0f8a987fa0503cd473735e88c47f/kernel.cubin",
+    "sha256": "f903f57ff76c84c5c7d38a671ce6eb69ac3e75caca3e30238e4f89de08d95368"
+  },
+  {
+    "result": "profile/pairs_clock_tile_all_1/harness/metadata.json",
+    "name": "tile_all",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/3e0d5abf083022b279f6f00cc1d527f7/kernel.cubin",
+    "sha256": "18839a4297e0c23d350d38ae753b7d456390493a40fe24b575117812650260a2"
+  },
+  {
+    "result": "profile/pairs_clock_mma_gap_prefetch_1/harness/metadata.json",
+    "name": "mma_gap_prefetch",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/87e089a37c4ed724531f96b36b3a05fe/kernel.cubin",
+    "sha256": "f085cb87c2b0a4cf96a1305db903530047c98d967cf4419f87b6b397bf26843c"
+  },
+  {
+    "result": "profile/final_retained_1/harness/full_metadata.json",
+    "name": "retained",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a6215d9c69fb9e91ef0edda568736c6d/kernel.cubin",
+    "sha256": "8e548049470e6c8daff5d3f24675d9e77a958d066e487d022462f9427f938074"
+  },
+  {
+    "result": "profile/final_retained_1/harness/source_metadata.json",
+    "name": "retained",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a6215d9c69fb9e91ef0edda568736c6d/kernel.cubin",
+    "sha256": "8e548049470e6c8daff5d3f24675d9e77a958d066e487d022462f9427f938074"
+  },
+  {
+    "result": "profile/pairs_clock_tma_ready_1/harness/metadata.json",
+    "name": "tma_ready",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/e0aa695dc9889a8c36500113a870a532/kernel.cubin",
+    "sha256": "186eac2ed8745fa2724542b6e22e3840b26b8f03ed6248e4edd66e0d73517997"
+  },
+  {
+    "result": "profile/pairs_clock_mma_wait_1/harness/metadata.json",
+    "name": "mma_wait",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/f776817de7d35e63904b10a5e7801f90/kernel.cubin",
+    "sha256": "381ba67d22de65ed87bf577765c1b2f38f2cac14f49e850a7a45050944c1e125"
+  },
+  {
+    "result": "profile/pairs_clock_joint_producer_1/harness/metadata.json",
+    "name": "joint_producer",
+    "source": "/gxl-workspace/humming_stage_20261205/cache/a712d45dcf69dc5d3c3df03e5f038ca1/kernel.cubin",
+    "sha256": "c29f88d0ad6bb6f76342bb3cb95151a56631fc4fda13ec647298bed833c6a4b1"
+  }
+]

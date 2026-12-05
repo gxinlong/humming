@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/gxl-workspace/humming_stage_20261205/harness/extract_ncu.py", line 14, in <module>
+    im=a['inst_executed']; pcs=im.correlation_ids(); sass={pcs.as_uint64(i):a.sass_by_pc(pcs.as_uint64(i)) for i in range(im.num_instances())};(p/'analysis/sass.json').write_text(json.dumps(sass,indent=2))
+       ~^^^^^^^^^^^^^^^^^
+  File "/opt/nvidia/nsight-compute/2025.2.1/extras/python/ncu_report.py", line 2886, in __getitem__
+    raise KeyError("no metric named '{}'".format(key))
+KeyError: "no metric named 'inst_executed'"

@@ -1,0 +1,9434 @@
+[
+  {
+    "opcode": "LDC",
+    "operands": "R1,c[0x0][0x28]"
+  },
+  {
+    "opcode": "ULDC.U8",
+    "operands": "UR4,c[0x0][0x450]"
+  },
+  {
+    "opcode": "S2R",
+    "operands": "R0,SR_TID.X"
+  },
+  {
+    "opcode": "UPRMT",
+    "operands": "UR4,UR4,0x8880,URZ"
+  },
+  {
+    "opcode": "BSSY",
+    "operands": "B0,0x350",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "ULDC.64",
+    "operands": "UR28,c[0x0][0x208]"
+  },
+  {
+    "opcode": "ISETP.NE.AND",
+    "operands": "P0,PT,RZ,UR4,PT"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x200",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "S2UR",
+    "operands": "UR4,SR_CgaCtaId"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR15,0x400"
+  },
+  {
+    "opcode": "IMAD.SHL.U32",
+    "operands": "R3,R0.reuse,0x2,RZ"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R7,R0,0x180"
+  },
+  {
+    "opcode": "LDC.64",
+    "operands": "R4,c[0x0][0x430]"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P0,PT,R7.reuse,0x201,PT"
+  },
+  {
+    "opcode": "IMAD.SHL.U32",
+    "operands": "R9,R7.reuse,0x2,RZ"
+  },
+  {
+    "opcode": "IMAD.SHL.U32",
+    "operands": "R6,R7,0x4,RZ"
+  },
+  {
+    "opcode": "ULEA",
+    "operands": "UR15,UR4,UR15,0x18"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR4,UR15,0x1b884,URZ"
+  },
+  {
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R2,R3,0x4,R4"
+  },
+  {
+    "opcode": "LEA",
+    "operands": "R11,R0,UR4,0x2"
+  },
+  {
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R4,R9,0x4,R4"
+  },
+  {
+    "predicate": "@!PT",
+    "opcode": "LDS",
+    "operands": "RZ[RZ]"
+  },
+  {
+    "predicate": "@!PT",
+    "opcode": "LDS",
+    "operands": "RZ[RZ]"
+  },
+  {
+    "predicate": "@!PT",
+    "opcode": "LDS",
+    "operands": "RZ[RZ]"
+  },
+  {
+    "opcode": "LDGSTS.E.LTC256B",
+    "operands": "desc[UR28][R2.64][R11]"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R9,R6,UR4"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "BRA",
+    "operands": "0x340",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "predicate": "@!PT",
+    "opcode": "LDS",
+    "operands": "RZ[RZ]"
+  },
+  {
+    "predicate": "@!PT",
+    "opcode": "LDS",
+    "operands": "RZ[RZ]"
+  },
+  {
+    "predicate": "@!PT",
+    "opcode": "LDS",
+    "operands": "RZ[RZ]"
+  },
+  {
+    "opcode": "LDGSTS.E.LTC256B",
+    "operands": "desc[UR28][R4.64][R9]"
+  },
+  {
+    "opcode": "BRA",
+    "operands": "0x340",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "S2UR",
+    "operands": "UR4,SR_CgaCtaId"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR15,0x400"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R7,R0,0x180"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P0,PT,R7,0x201,PT"
+  },
+  {
+    "opcode": "LDC.64",
+    "operands": "R4,c[0x0][0x430]"
+  },
+  {
+    "opcode": "ULEA",
+    "operands": "UR15,UR4,UR15,0x18"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR4,UR15,0x1b884,URZ"
+  },
+  {
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R2,R0,0x4,R4"
+  },
+  {
+    "opcode": "LEA",
+    "operands": "R9,R0,UR4,0x2"
+  },
+  {
+    "opcode": "LEA",
+    "operands": "R11,R7,UR4,0x2"
+  },
+  {
+    "predicate": "@!PT",
+    "opcode": "LDS",
+    "operands": "RZ[RZ]"
+  },
+  {
+    "predicate": "@!PT",
+    "opcode": "LDS",
+    "operands": "RZ[RZ]"
+  },
+  {
+    "predicate": "@!PT",
+    "opcode": "LDS",
+    "operands": "RZ[RZ]"
+  },
+  {
+    "opcode": "LDGSTS.E.LTC256B",
+    "operands": "desc[UR28][R2.64][R9]"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "BRA",
+    "operands": "0x340",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R2,R7,0x4,R4"
+  },
+  {
+    "predicate": "@!PT",
+    "opcode": "LDS",
+    "operands": "RZ[RZ]"
+  },
+  {
+    "predicate": "@!PT",
+    "opcode": "LDS",
+    "operands": "RZ[RZ]"
+  },
+  {
+    "predicate": "@!PT",
+    "opcode": "LDS",
+    "operands": "RZ[RZ]"
+  },
+  {
+    "opcode": "LDGSTS.E.LTC256B",
+    "operands": "desc[UR28][R2.64][R11]"
+  },
+  {
+    "opcode": "BSYNC",
+    "operands": "B0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "LDGDEPBAR"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P0,PT,R0,0x1f,PT"
+  },
+  {
+    "opcode": "DEPBAR.LE",
+    "operands": "SB0,0x0"
+  },
+  {
+    "opcode": "BAR.SYNC.DEFER_BLOCKING",
+    "operands": "0x0"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "BRA",
+    "operands": "0xcf0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R4,R0.reuse,0x20"
+  },
+  {
+    "opcode": "WARPSYNC.ALL",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R2,R0,0x1"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P2,PT,R4,0x1ff,PT"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R8,R0.reuse,0x40"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R9,R0,0x80"
+  },
+  {
+    "opcode": "LEA",
+    "operands": "R6,R2,UR15,0x2"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R10,R0,0xa0"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P4,PT,R8,0x1ff,PT"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R8,R0.reuse,0x60"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P0,PT,R9,0x1ff,PT"
+  },
+  {
+    "opcode": "LDS",
+    "operands": "R2[R6+0x1b880]"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R11,R0,0xc0"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P6,PT,R10,0x1ff,PT"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R16,R0,0x100"
+  },
+  {
+    "opcode": "LDS",
+    "operands": "R3[R6+0x1b884]"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P1,PT,R8,0x1ff,PT"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P5,PT,R11,0x1ff,PT"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "LDS",
+    "operands": "R4[R6+0x1b900]"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R11,R0,0xe0"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "LDS",
+    "operands": "R5[R6+0x1b904]"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P3,PT,R11,0x1ff,PT"
+  },
+  {
+    "predicate": "@!P4",
+    "opcode": "LDS",
+    "operands": "R8[R6+0x1b980]"
+  },
+  {
+    "predicate": "@!P4",
+    "opcode": "LDS",
+    "operands": "R13[R6+0x1b984]"
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "LDS",
+    "operands": "R10[R6+0x1ba00]"
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "LDS",
+    "operands": "R15[R6+0x1ba04]"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "LDS",
+    "operands": "R17[R6+0x1ba84]"
+  },
+  {
+    "predicate": "@!P6",
+    "opcode": "LDS",
+    "operands": "R12[R6+0x1bb00]"
+  },
+  {
+    "predicate": "@!P6",
+    "opcode": "LDS",
+    "operands": "R19[R6+0x1bb04]"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R9,R3,0x1,-R2"
+  },
+  {
+    "predicate": "@!P5",
+    "opcode": "LDS",
+    "operands": "R14[R6+0x1bb80]"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R2,R9,0x5f"
+  },
+  {
+    "predicate": "@!P5",
+    "opcode": "LDS",
+    "operands": "R21[R6+0x1bb84]"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "IMAD.IADD",
+    "operands": "R5,R5,0x1,-R4"
+  },
+  {
+    "predicate": "@!P3",
+    "opcode": "LDS",
+    "operands": "R23[R6+0x1bc04]"
+  },
+  {
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R2,R2,-0x55555555,RZ"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "LDS",
+    "operands": "R4[R6+0x1ba80]"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "VIADD",
+    "operands": "R2,R5,0x5f"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R11,RZ,0x6,R3"
+  },
+  {
+    "predicate": "@!P4",
+    "opcode": "IMAD.IADD",
+    "operands": "R13,R13,0x1,-R8"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "STS",
+    "operands": "[R6+0x1b0fc],R5"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R2,R2,-0x55555555,RZ"
+  },
+  {
+    "predicate": "@!P4",
+    "opcode": "STS",
+    "operands": "[R6+0x1b17c],R13"
+  },
+  {
+    "predicate": "@!P4",
+    "opcode": "VIADD",
+    "operands": "R2,R13,0x5f"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "LEA.HI",
+    "operands": "R11,R3,R11,RZ,0x1a"
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "IMAD.IADD",
+    "operands": "R15,R15,0x1,-R10"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P2,PT,R16,0x1ff,PT"
+  },
+  {
+    "predicate": "@!P4",
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R2,R2,-0x55555555,RZ"
+  },
+  {
+    "predicate": "@!P3",
+    "opcode": "LDS",
+    "operands": "R16[R6+0x1bc00]"
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "VIADD",
+    "operands": "R2,R15,0x5f"
+  },
+  {
+    "predicate": "@!P4",
+    "opcode": "LEA.HI",
+    "operands": "R11,R3,R11,RZ,0x1a"
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "STS",
+    "operands": "[R6+0x1b1fc],R15"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P4,PT,R7,0x1ff,PT"
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R2,R2,-0x55555555,RZ"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R6+0x1b07c],R9"
+  },
+  {
+    "predicate": "@!P6",
+    "opcode": "IMAD.IADD",
+    "operands": "R19,R19,0x1,-R12"
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "LEA.HI",
+    "operands": "R11,R3,R11,RZ,0x1a"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "LDS",
+    "operands": "R8[R6+0x1bc80]"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R7,R0,0x160"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "LDS",
+    "operands": "R25[R6+0x1bc84]"
+  },
+  {
+    "predicate": "@!P5",
+    "opcode": "IMAD.IADD",
+    "operands": "R21,R21,0x1,-R14"
+  },
+  {
+    "predicate": "@!P6",
+    "opcode": "STS",
+    "operands": "[R6+0x1b2fc],R19"
+  },
+  {
+    "predicate": "@!P5",
+    "opcode": "STS",
+    "operands": "[R6+0x1b37c],R21"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "IMAD.IADD",
+    "operands": "R17,R17,0x1,-R4"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R4,R0,0x120"
+  },
+  {
+    "predicate": "@!P4",
+    "opcode": "LDS",
+    "operands": "R12[R6+0x1be80]"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "VIADD",
+    "operands": "R2,R17,0x5f"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P1,PT,R4,0x1ff,PT"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R2,R2,-0x55555555,RZ"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "STS",
+    "operands": "[R6+0x1b27c],R17"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R2,R0,0x140"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "LEA.HI",
+    "operands": "R11,R3,R11,RZ,0x1a"
+  },
+  {
+    "predicate": "@!P6",
+    "opcode": "VIADD",
+    "operands": "R4,R19,0x5f"
+  },
+  {
+    "predicate": "@!P4",
+    "opcode": "LDS",
+    "operands": "R17[R6+0x1be84]"
+  },
+  {
+    "predicate": "@!P3",
+    "opcode": "IMAD.IADD",
+    "operands": "R23,R23,0x1,-R16"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P0,PT,R2,0x1ff,PT"
+  },
+  {
+    "predicate": "@!P6",
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R4,R4,-0x55555555,RZ"
+  },
+  {
+    "predicate": "@!P3",
+    "opcode": "STS",
+    "operands": "[R6+0x1b3fc],R23"
+  },
+  {
+    "predicate": "@!P5",
+    "opcode": "VIADD",
+    "operands": "R2,R21,0x5f"
+  },
+  {
+    "predicate": "@!P6",
+    "opcode": "LEA.HI",
+    "operands": "R11,R5,R11,RZ,0x1a"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P6,PT,R7,0x1ff,PT"
+  },
+  {
+    "predicate": "@!P5",
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R2,R2,-0x55555555,RZ"
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "LDS",
+    "operands": "R4[R6+0x1bd00]"
+  },
+  {
+    "predicate": "@!P3",
+    "opcode": "VIADD",
+    "operands": "R2,R23,0x5f"
+  },
+  {
+    "predicate": "@!P5",
+    "opcode": "LEA.HI",
+    "operands": "R11,R3,R11,RZ,0x1a"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "IMAD.IADD",
+    "operands": "R25,R25,0x1,-R8"
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "LDS",
+    "operands": "R5[R6+0x1bd04]"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R7,R0,0x1a0"
+  },
+  {
+    "predicate": "@!P3",
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R2,R2,-0x55555555,RZ"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "LDS",
+    "operands": "R10[R6+0x1bd80]"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P5,PT,R7,0x1ff,PT"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "VIADD",
+    "operands": "R2,R25,0x5f"
+  },
+  {
+    "predicate": "@!P3",
+    "opcode": "LEA.HI",
+    "operands": "R11,R3,R11,RZ,0x1a"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R8,R0,0x1c0"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "LDS",
+    "operands": "R13[R6+0x1bd84]"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R2,R2,-0x55555555,RZ"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P3,PT,R8,0x1ff,PT"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R2,R0,0x1e0"
+  },
+  {
+    "predicate": "@!P6",
+    "opcode": "LDS",
+    "operands": "R8[R6+0x1be00]"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "LEA.HI",
+    "operands": "R11,R3,R11,RZ,0x1a"
+  },
+  {
+    "predicate": "@!P6",
+    "opcode": "LDS",
+    "operands": "R15[R6+0x1be04]"
+  },
+  {
+    "predicate": "@!P4",
+    "opcode": "IMAD.IADD",
+    "operands": "R17,R17,0x1,-R12"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "STS",
+    "operands": "[R6+0x1b47c],R25"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P2,PT,R2,0x1ff,PT"
+  },
+  {
+    "predicate": "@!P5",
+    "opcode": "LDS",
+    "operands": "R14[R6+0x1bf00]"
+  },
+  {
+    "predicate": "@!P5",
+    "opcode": "LDS",
+    "operands": "R19[R6+0x1bf04]"
+  },
+  {
+    "predicate": "@!P3",
+    "opcode": "LDS",
+    "operands": "R16[R6+0x1bf80]"
+  },
+  {
+    "predicate": "@!P3",
+    "opcode": "LDS",
+    "operands": "R21[R6+0x1bf84]"
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "IMAD.IADD",
+    "operands": "R7,R5,0x1,-R4"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "LDS",
+    "operands": "R18[R6+0x1c000]"
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "VIADD",
+    "operands": "R2,R7,0x5f"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "LDS",
+    "operands": "R23[R6+0x1c004]"
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R2,R2,-0x55555555,RZ"
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "STS",
+    "operands": "[R6+0x1b4fc],R7"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "IMAD.IADD",
+    "operands": "R13,R13,0x1,-R10"
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "LEA.HI",
+    "operands": "R11,R3,R11,RZ,0x1a"
+  },
+  {
+    "opcode": "ISETP.NE.AND",
+    "operands": "P1,PT,R0,RZ,PT"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "VIADD",
+    "operands": "R4,R13,0x5f"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "STS",
+    "operands": "[R6+0x1b57c],R13"
+  },
+  {
+    "predicate": "@!P6",
+    "opcode": "IMAD.IADD",
+    "operands": "R15,R15,0x1,-R8"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R4,R4,-0x55555555,RZ"
+  },
+  {
+    "predicate": "@!P4",
+    "opcode": "STS",
+    "operands": "[R6+0x1b67c],R17"
+  },
+  {
+    "predicate": "@!P6",
+    "opcode": "VIADD",
+    "operands": "R2,R15,0x5f"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "LEA.HI",
+    "operands": "R11,R5,R11,RZ,0x1a"
+  },
+  {
+    "predicate": "@!P4",
+    "opcode": "VIADD",
+    "operands": "R4,R17,0x5f"
+  },
+  {
+    "predicate": "@!P6",
+    "opcode": "STS",
+    "operands": "[R6+0x1b5fc],R15"
+  },
+  {
+    "predicate": "@!P6",
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R2,R2,-0x55555555,RZ"
+  },
+  {
+    "predicate": "@!P5",
+    "opcode": "IMAD.IADD",
+    "operands": "R19,R19,0x1,-R14"
+  },
+  {
+    "predicate": "@!P6",
+    "opcode": "LEA.HI",
+    "operands": "R11,R3,R11,RZ,0x1a"
+  },
+  {
+    "predicate": "@!P4",
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R4,R4,-0x55555555,RZ"
+  },
+  {
+    "predicate": "@!P5",
+    "opcode": "STS",
+    "operands": "[R6+0x1b6fc],R19"
+  },
+  {
+    "predicate": "@!P3",
+    "opcode": "IMAD.IADD",
+    "operands": "R21,R21,0x1,-R16"
+  },
+  {
+    "predicate": "@!P4",
+    "opcode": "LEA.HI",
+    "operands": "R11,R5,R11,RZ,0x1a"
+  },
+  {
+    "predicate": "@!P5",
+    "opcode": "VIADD",
+    "operands": "R2,R19,0x5f"
+  },
+  {
+    "predicate": "@!P3",
+    "opcode": "VIADD",
+    "operands": "R4,R21,0x5f"
+  },
+  {
+    "predicate": "@!P3",
+    "opcode": "STS",
+    "operands": "[R6+0x1b77c],R21"
+  },
+  {
+    "predicate": "@!P5",
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R2,R2,-0x55555555,RZ"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "IMAD.IADD",
+    "operands": "R23,R23,0x1,-R18"
+  },
+  {
+    "predicate": "@!P5",
+    "opcode": "LEA.HI",
+    "operands": "R11,R3,R11,RZ,0x1a"
+  },
+  {
+    "predicate": "@!P3",
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R4,R4,-0x55555555,RZ"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "STS",
+    "operands": "[R6+0x1b7fc],R23"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "VIADD",
+    "operands": "R2,R23,0x5f"
+  },
+  {
+    "predicate": "@!P3",
+    "opcode": "LEA.HI",
+    "operands": "R11,R5,R11,RZ,0x1a"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R2,R2,-0x55555555,RZ"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "LEA.HI",
+    "operands": "R11,R3,R11,RZ,0x1a"
+  },
+  {
+    "opcode": "REDUX.SUM",
+    "operands": "UR4,R11"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R2,RZ,RZ,UR4"
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "STS",
+    "operands": "[UR15+0x1b880],R2"
+  },
+  {
+    "opcode": "WARPSYNC.ALL",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "BAR.SYNC.DEFER_BLOCKING",
+    "operands": "0x0"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P1,PT,R0,0x100,PT"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,PT,PT,PT,0x80,0x0"
+  },
+  {
+    "opcode": "S2UR",
+    "operands": "UR4,SR_CTAID.X"
+  },
+  {
+    "opcode": "BSSY",
+    "operands": "B0,0x1160",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "LDS",
+    "operands": "R4[UR15+0x1b080]"
+  },
+  {
+    "opcode": "LDS",
+    "operands": "R5[UR15+0x1b880]"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R2,R4,0x5f"
+  },
+  {
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R2,R2,-0x55555555,RZ"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R2,RZ,RZ,UR4"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R3,RZ,0x6,R3"
+  },
+  {
+    "opcode": "IMAD.SHL.U32",
+    "operands": "R5,R5,0x10,RZ"
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "BRA",
+    "operands": "0x1150",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R6,R0,0xffffff00"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,PT,PT,PT,0x80,0x0"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R8,RZ,RZ,UR15"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P1,PT,R6,0x5,PT"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P2,PT,P1,PT,PT,0x8,0x0"
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "IMAD.SHL.U32",
+    "operands": "R7,R6.reuse,0x8,RZ"
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "ISETP.NE.AND",
+    "operands": "P0,PT,R6,0x5,PT"
+  },
+  {
+    "opcode": "VOTEU.ALL",
+    "operands": "UP0,P1"
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "IADD3",
+    "operands": "R7,R8,0x1c100,R7"
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "SEL",
+    "operands": "R9,RZ,0x1,!P0"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,P0,P2,PT,0xa2,0x0"
+  },
+  {
+    "predicate": "@P2",
+    "opcode": "R2UR",
+    "operands": "P0,UR4,R9"
+  },
+  {
+    "predicate": "@P2",
+    "opcode": "PLOP3.LUT",
+    "operands": "P2,PT,P0,PT,PT,0x80,0x0"
+  },
+  {
+    "predicate": "@!UP0",
+    "opcode": "UIADD3",
+    "operands": "UR4,-UR4,0x100000,URZ"
+  },
+  {
+    "predicate": "@!UP0",
+    "opcode": "USHF.L.U32",
+    "operands": "UR5,UR4,0xb,URZ"
+  },
+  {
+    "predicate": "@!UP0",
+    "opcode": "USHF.L.U32",
+    "operands": "UR4,UR4,0x1,URZ"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "IMAD.U32",
+    "operands": "R10,RZ,RZ,UR4"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "IMAD.U32",
+    "operands": "R11,RZ,RZ,UR5"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,PT,PT,PT,0x80,0x0"
+  },
+  {
+    "predicate": "@P2",
+    "opcode": "BRA.U.ANY",
+    "operands": "0xe80",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,PT,PT,PT,0x80,0x0"
+  },
+  {
+    "opcode": "VOTEU.ALL",
+    "operands": "UP0,P1"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P2,PT,P1,PT,PT,0x8,0x0"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,P0,P2,PT,0xa2,0x0"
+  },
+  {
+    "predicate": "@P2",
+    "opcode": "R2UR",
+    "operands": "P0,UR4,R10"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,P0,P2,PT,0xa2,0x0"
+  },
+  {
+    "predicate": "@P2",
+    "opcode": "R2UR.OR",
+    "operands": "P0,UR5,R11"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,P0,P2,PT,0xa2,0x0"
+  },
+  {
+    "predicate": "@P2",
+    "opcode": "R2UR.OR",
+    "operands": "P0,UR6,R7"
+  },
+  {
+    "predicate": "@P2",
+    "opcode": "PLOP3.LUT",
+    "operands": "P2,PT,P0,PT,PT,0x80,0x0"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,PT,PT,PT,0x80,0x0"
+  },
+  {
+    "opcode": "FENCE.VIEW.ASYNC.S"
+  },
+  {
+    "predicate": "@!UP0",
+    "opcode": "SYNCS.EXCH.64",
+    "operands": "URZ[UR6],UR4"
+  },
+  {
+    "predicate": "@P2",
+    "opcode": "BRA.U.ANY",
+    "operands": "0xf60",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P2,PT,R6,0x4,PT"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR4,0x100"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,PT,PT,PT,0x8,0x0"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P1,PT,PT,PT,PT,0x80,0x0"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P3,PT,P2,PT,PT,0x8,0x0"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "IMAD.SHL.U32",
+    "operands": "R6,R6,0x8,RZ"
+  },
+  {
+    "opcode": "VOTEU.ALL",
+    "operands": "UP0,P2"
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "IADD3",
+    "operands": "R6,R8,0x1c130,R6"
+  },
+  {
+    "predicate": "@!UP0",
+    "opcode": "UIADD3",
+    "operands": "UR4,-UR4,0x100000,URZ"
+  },
+  {
+    "predicate": "@!UP0",
+    "opcode": "USHF.L.U32",
+    "operands": "UR5,UR4,0xb,URZ"
+  },
+  {
+    "predicate": "@!UP0",
+    "opcode": "USHF.L.U32",
+    "operands": "UR4,UR4,0x1,URZ"
+  },
+  {
+    "opcode": "VOTEU.ALL",
+    "operands": "UP0,P2"
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P1,PT,P1,P3,PT,0xa2,0x0"
+  },
+  {
+    "predicate": "@P3",
+    "opcode": "R2UR",
+    "operands": "P1,UR6,R6"
+  },
+  {
+    "predicate": "@P3",
+    "opcode": "PLOP3.LUT",
+    "operands": "P3,PT,P1,PT,PT,0x80,0x0"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P1,PT,PT,PT,PT,0x80,0x0"
+  },
+  {
+    "opcode": "FENCE.VIEW.ASYNC.S"
+  },
+  {
+    "predicate": "@!UP0",
+    "opcode": "SYNCS.EXCH.64",
+    "operands": "URZ[UR6],UR4"
+  },
+  {
+    "predicate": "@P3",
+    "opcode": "BRA.U.ANY",
+    "operands": "0x10e0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BSYNC",
+    "operands": "B0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BAR.SYNC.DEFER_BLOCKING",
+    "operands": "0x0"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "BRA",
+    "operands": "0x25d0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "WARPSYNC.ALL",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "USETMAXREG.DEALLOC.CTAPOOL",
+    "operands": "0x28"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P0,PT,R2,R5,PT"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "BRA",
+    "operands": "0x79b0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R4,R0,0x1f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R8,SRZ"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R6,RZ,RZ,RZ"
+  },
+  {
+    "opcode": "ULDC",
+    "operands": "UR30,c[0x0][0xc]"
+  },
+  {
+    "opcode": "ULDC.64",
+    "operands": "UR22,c[0x0][0x198]"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR31,0x1"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR7,URZ"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R11,RZ,0x4,R2"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R10,R2,UR30"
+  },
+  {
+    "opcode": "IADD3",
+    "operands": "R8,R8,R11,-R6"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P0,PT,R8,R3,PT"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x1700",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R12,R4.reuse,0x1,R9"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P1,PT,R4.reuse,0x2,PT"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R3,RZ,RZ,RZ"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P2,PT,R4,0x4,PT"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P0,PT,R12,0x1ff,PT"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P3,PT,R4.reuse,0x8,PT"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P4,PT,R4,0x10,PT"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "LEA",
+    "operands": "R12,R12,UR15,0x2"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "LDS",
+    "operands": "R3[R12+0x1b080]"
+  },
+  {
+    "opcode": "ISETP.NE.AND",
+    "operands": "P0,PT,R4,RZ,PT"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R3,R3,0x5f"
+  },
+  {
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R6,R3,-0x55555555,RZ"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R14,RZ,0x6,R7"
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "PT,R3,R14,0x1,RZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R3,R3,RZ,P0"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R3,R3,0x1,R14"
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "PT,R6,R3,0x2,RZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R6,R6,RZ,P1"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R6,R3,0x1,R6"
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "PT,R7,R6,0x4,RZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R7,R7,RZ,P2"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R7,R6,0x1,R7"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R6,RZ,RZ,R14"
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "PT,R12,R7,0x8,RZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R12,R12,RZ,P3"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R12,R7,0x1,R12"
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "PT,R3,R12,0x10,RZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R3,R3,RZ,P4"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R3,R12,0x1,R3"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P5,PT,R8,R3,PT"
+  },
+  {
+    "opcode": "VOTE.ANY",
+    "operands": "R13,PT,!P5"
+  },
+  {
+    "opcode": "ISETP.NE.AND",
+    "operands": "P5,PT,R13,RZ,PT"
+  },
+  {
+    "predicate": "@P5",
+    "opcode": "BRA",
+    "operands": "0x1690",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R9,R9,0x20"
+  },
+  {
+    "opcode": "SHFL.IDX",
+    "operands": "PT,R3,R3,0x1f,0x1f"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R6,RZ,RZ,RZ"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R13,R4,0x1,R9"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P5,PT,R13,0x1ff,PT"
+  },
+  {
+    "predicate": "@!P5",
+    "opcode": "LEA",
+    "operands": "R13,R13,UR15,0x2"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R8,R8,0x1,-R3"
+  },
+  {
+    "predicate": "@!P5",
+    "opcode": "LDS",
+    "operands": "R6[R13+0x1b080]"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R6,R6,0x5f"
+  },
+  {
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R6,R6,-0x55555555,RZ"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R15,RZ,0x6,R7"
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "PT,R6,R15,0x1,RZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R6,R6,RZ,P0"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R6,R6,0x1,R15"
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "PT,R7,R6,0x2,RZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R7,R7,RZ,P1"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R7,R6,0x1,R7"
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "PT,R12,R7,0x4,RZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R12,R12,RZ,P2"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R12,R7,0x1,R12"
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "PT,R13,R12,0x8,RZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R13,R13,RZ,P3"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R13,R12,0x1,R13"
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "PT,R14,R13,0x10,RZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R14,R14,RZ,P4"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R3,R13,0x1,R14"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P5,PT,R8,R3,PT"
+  },
+  {
+    "opcode": "VOTE.ANY",
+    "operands": "R13,PT,!P5"
+  },
+  {
+    "opcode": "ISETP.NE.AND",
+    "operands": "P5,PT,R13,RZ,PT"
+  },
+  {
+    "predicate": "@!P5",
+    "opcode": "BRA",
+    "operands": "0x14a0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R6,RZ,RZ,R15"
+  },
+  {
+    "opcode": "BREV",
+    "operands": "R13,R13"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R12,R3,0x1,-R6"
+  },
+  {
+    "opcode": "FLO.U32.SH",
+    "operands": "R7,R13"
+  },
+  {
+    "opcode": "SHFL.IDX",
+    "operands": "PT,R15,R12,R7,0x1f"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R9,R7,0x1,R9"
+  },
+  {
+    "opcode": "SHFL.IDX",
+    "operands": "PT,R3,R6,R7,0x1f"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R8,R8,0x1,-R15"
+  },
+  {
+    "opcode": "LEA",
+    "operands": "R6,R9.reuse,UR15,0x2"
+  },
+  {
+    "opcode": "BSSY",
+    "operands": "B0,0x18e0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "R2UR",
+    "operands": "UR5,R2"
+  },
+  {
+    "opcode": "R2UR",
+    "operands": "UR6,R9"
+  },
+  {
+    "opcode": "LDS",
+    "operands": "R6[R6+0x1b884]"
+  },
+  {
+    "opcode": "R2UR",
+    "operands": "UR21,R8"
+  },
+  {
+    "opcode": "ISETP.NE.AND",
+    "operands": "P1,PT,R0,0x100,PT"
+  },
+  {
+    "opcode": "USHF.L.U32",
+    "operands": "UR13,UR5,0x4,URZ"
+  },
+  {
+    "opcode": "USHF.L.U32",
+    "operands": "UR5,UR5,0x3,URZ"
+  },
+  {
+    "opcode": "USHF.L.U32",
+    "operands": "UR14,UR6,0x6,URZ"
+  },
+  {
+    "opcode": "USHF.L.U32",
+    "operands": "UR6,UR6,0x5,URZ"
+  },
+  {
+    "opcode": "ULOP3.LUT",
+    "operands": "UR13,UR13,0xf0,URZ,0xc0,!UPT"
+  },
+  {
+    "opcode": "ULOP3.LUT",
+    "operands": "UR5,UR5,0x78,URZ,0xc0,!UPT"
+  },
+  {
+    "opcode": "R2UR",
+    "operands": "UR4,R6"
+  },
+  {
+    "opcode": "UIMAD",
+    "operands": "UR21,UR21,0x60,UR4"
+  },
+  {
+    "predicate": "@P1",
+    "opcode": "BRA",
+    "operands": "0x18d0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR8,UP0,UR22,0x30,URZ"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR10,UP1,UR22,0xb0,URZ"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR16,UP2,UR22,0x170,URZ"
+  },
+  {
+    "opcode": "UIADD3.X",
+    "operands": "UR9,URZ,UR23,URZ,UP0,!UPT"
+  },
+  {
+    "opcode": "UIADD3.X",
+    "operands": "UR11,URZ,UR23,URZ,UP1,!UPT"
+  },
+  {
+    "opcode": "UIADD3.X",
+    "operands": "UR17,URZ,UR23,URZ,UP2,!UPT"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR20,URZ"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR12,URZ"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR4,URZ"
+  },
+  {
+    "opcode": "UTMAPF.L2.2D",
+    "operands": "[UR20][UR8]"
+  },
+  {
+    "opcode": "UTMAPF.L2.3D",
+    "operands": "[UR12][UR10]"
+  },
+  {
+    "opcode": "UTMAPF.L2.3D",
+    "operands": "[UR4][UR16]"
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "BSYNC",
+    "operands": "B0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "ULEA",
+    "operands": "UR4,UR7,UR15,0x3"
+  },
+  {
+    "opcode": "ISETP.NE.AND",
+    "operands": "P0,PT,RZ,UR31,PT"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR4,UR4,0x1c130,URZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R6,RZ,0x1,!P0"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R6,R6,-0x80000000,RZ"
+  },
+  {
+    "opcode": "SYNCS.PHASECHK.TRANS64.TRYWAIT",
+    "operands": "P0[UR4],R6"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x79f0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BAR.SYNC.DEFER_BLOCKING",
+    "operands": "0x2,0x80"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR26,0x80"
+  },
+  {
+    "opcode": "BSSY",
+    "operands": "B0,0x1c20",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "predicate": "@P1",
+    "opcode": "BRA",
+    "operands": "0x1c10",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR8,UP0,UR22,0x30,URZ"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,PT,PT,PT,0x80,0x0"
+  },
+  {
+    "opcode": "ULEA",
+    "operands": "UR17,UR7,UR15,0x3"
+  },
+  {
+    "opcode": "UIMAD",
+    "operands": "UR16,UR7,0x5400,UR15"
+  },
+  {
+    "opcode": "UIADD3.X",
+    "operands": "UR9,URZ,UR23,URZ,UP0,!UPT"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR17,UR17,0x1c100,URZ"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR18,URZ"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "ELECT",
+    "operands": "P2,URZ,PT",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR19,UR21"
+  },
+  {
+    "opcode": "UTMALDG.2D",
+    "operands": "[UR16][UR8]"
+  },
+  {
+    "predicate": "@P2",
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,P2,PT,PT,0x8,0x0"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P2,PT,PT,PT,PT,0x8,0x0"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "BRA.U.ANY",
+    "operands": "0x1a00",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR18,UP0,UR22,0xb0,URZ"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,PT,PT,PT,0x80,0x0"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR8,UR16,0x3000,URZ"
+  },
+  {
+    "opcode": "UIADD3.X",
+    "operands": "UR19,URZ,UR23,URZ,UP0,!UPT"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR10,URZ"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "ELECT",
+    "operands": "P2,URZ,PT",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR9,UR17"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR11,UR13"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR12,UR14"
+  },
+  {
+    "opcode": "UTMALDG.3D",
+    "operands": "[UR8][UR18]"
+  },
+  {
+    "predicate": "@P2",
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,P2,PT,PT,0x8,0x0"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P2,PT,PT,PT,PT,0x8,0x0"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "BRA.U.ANY",
+    "operands": "0x1ab0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR18,UP0,UR22,0x170,URZ"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,PT,PT,PT,0x80,0x0"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR8,UR16,0x5000,URZ"
+  },
+  {
+    "opcode": "UIADD3.X",
+    "operands": "UR19,URZ,UR23,URZ,UP0,!UPT"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "ELECT",
+    "operands": "P2,URZ,PT",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR9,UR17"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR11,UR5"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR12,UR6"
+  },
+  {
+    "opcode": "UTMALDG.3D",
+    "operands": "[UR8][UR18]"
+  },
+  {
+    "predicate": "@P2",
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,P2,PT,PT,0x8,0x0"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P2,PT,PT,PT,PT,0x8,0x0"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "BRA.U.ANY",
+    "operands": "0x1b70",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R2,RZ,RZ,0x5100"
+  },
+  {
+    "opcode": "SYNCS.ARRIVE.TRANS64",
+    "operands": "RZ[UR17],R2"
+  },
+  {
+    "opcode": "BSYNC",
+    "operands": "B0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR7,UR7,0x1,URZ"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R2,RZ,RZ,0x1"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR32,UP1,UR22,0xb0,URZ"
+  },
+  {
+    "opcode": "UISETP.NE.AND",
+    "operands": "UP0,UPT,UR7,0x4,UPT"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR34,UP2,UR22,0x170,URZ"
+  },
+  {
+    "opcode": "USEL",
+    "operands": "UR4,URZ,0x1,UP0"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR20,UR6,0x1,URZ"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR12,UR14,0x2,URZ"
+  },
+  {
+    "opcode": "UIADD3.X",
+    "operands": "UR33,URZ,UR23,URZ,UP1,!UPT"
+  },
+  {
+    "opcode": "UIADD3.X",
+    "operands": "UR35,URZ,UR23,URZ,UP2,!UPT"
+  },
+  {
+    "opcode": "USEL",
+    "operands": "UR7,UR7,URZ,UP0"
+  },
+  {
+    "opcode": "ULOP3.LUT",
+    "operands": "UR31,UR31,UR4,URZ,0x3c,!UPT"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR10,URZ"
+  },
+  {
+    "opcode": "ULEA",
+    "operands": "UR4,UR7,UR15,0x3"
+  },
+  {
+    "opcode": "ISETP.NE.AND",
+    "operands": "P0,PT,RZ,UR31,PT"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR4,UR4,0x1c130,URZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R6,RZ,0x1,!P0"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R6,R6,-0x80000000,RZ"
+  },
+  {
+    "opcode": "SYNCS.PHASECHK.TRANS64.TRYWAIT",
+    "operands": "P0[UR4],R6"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x7a60",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BAR.SYNC.DEFER_BLOCKING",
+    "operands": "0x2,0x80"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,PT,PT,PT,0x8,0x0"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P2,PT,P1,PT,PT,0x8,0x0"
+  },
+  {
+    "opcode": "VOTEU.ALL",
+    "operands": "UP1,P1"
+  },
+  {
+    "predicate": "@!UP1",
+    "opcode": "UIADD3",
+    "operands": "UR8,UP0,UR22,0x30,URZ"
+  },
+  {
+    "predicate": "@!UP1",
+    "opcode": "ULEA",
+    "operands": "UR25,UR7,UR15,0x3"
+  },
+  {
+    "predicate": "@!UP1",
+    "opcode": "UIADD3.X",
+    "operands": "UR9,URZ,UR23,URZ,UP0,!UPT"
+  },
+  {
+    "predicate": "@!UP1",
+    "opcode": "UIMAD",
+    "operands": "UR24,UR7,0x5400,UR15"
+  },
+  {
+    "predicate": "@!UP1",
+    "opcode": "UIADD3",
+    "operands": "UR25,UR25,0x1c100,URZ"
+  },
+  {
+    "opcode": "VOTEU.ALL",
+    "operands": "UP0,P1"
+  },
+  {
+    "predicate": "@P2",
+    "opcode": "ELECT",
+    "operands": "P0,URZ,PT",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR27,UR21"
+  },
+  {
+    "predicate": "@!UP0",
+    "opcode": "UTMALDG.2D",
+    "operands": "[UR24][UR8]"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "PLOP3.LUT",
+    "operands": "P2,PT,P0,PT,PT,0x8,0x0"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,PT,PT,PT,0x8,0x0"
+  },
+  {
+    "predicate": "@P2",
+    "opcode": "BRA.U.ANY",
+    "operands": "0x1e00",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR26,UR26,0x80,URZ"
+  },
+  {
+    "opcode": "BSSY",
+    "operands": "B0,0x2010",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "predicate": "@P1",
+    "opcode": "BRA",
+    "operands": "0x2000",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "ULEA",
+    "operands": "UR9,UR7,UR15,0x3"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,PT,PT,PT,0x80,0x0"
+  },
+  {
+    "opcode": "UIMAD",
+    "operands": "UR16,UR7,0x5400,UR15"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR9,UR9,0x1c100,URZ"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR8,UR16,0x3000,URZ"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "ELECT",
+    "operands": "P2,URZ,PT",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR11,UR13"
+  },
+  {
+    "opcode": "UTMALDG.3D",
+    "operands": "[UR8][UR32]"
+  },
+  {
+    "predicate": "@P2",
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,P2,PT,PT,0x8,0x0"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P2,PT,PT,PT,PT,0x8,0x0"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "BRA.U.ANY",
+    "operands": "0x1ee0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,PT,PT,PT,0x80,0x0"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR16,UR16,0x5000,URZ"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "ELECT",
+    "operands": "P2,URZ,PT",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR17,UR9"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR18,UR10"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR19,UR5"
+  },
+  {
+    "opcode": "UTMALDG.3D",
+    "operands": "[UR16][UR34]"
+  },
+  {
+    "predicate": "@P2",
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,P2,PT,PT,0x8,0x0"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P2,PT,PT,PT,PT,0x8,0x0"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "BRA.U.ANY",
+    "operands": "0x1f60",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R6,RZ,RZ,0x5100"
+  },
+  {
+    "opcode": "SYNCS.ARRIVE.TRANS64",
+    "operands": "RZ[UR9],R6"
+  },
+  {
+    "opcode": "BSYNC",
+    "operands": "B0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R2,R2,0x1"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR7,UR7,0x1,URZ"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR20,UR20,0x1,URZ"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P0,PT,R2,0x3,PT"
+  },
+  {
+    "opcode": "UISETP.NE.AND",
+    "operands": "UP0,UPT,UR7,0x4,UPT"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR12,UR12,0x2,URZ"
+  },
+  {
+    "opcode": "USEL",
+    "operands": "UR4,URZ,0x1,UP0"
+  },
+  {
+    "opcode": "USEL",
+    "operands": "UR7,UR7,URZ,UP0"
+  },
+  {
+    "opcode": "ULOP3.LUT",
+    "operands": "UR31,UR31,UR4,URZ,0x3c,!UPT"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x1cf0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR32,UP0,UR22,0x30,URZ"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R2,RZ,RZ,RZ"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR34,UP1,UR22,0xb0,URZ"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR36,UP2,UR22,0x170,URZ"
+  },
+  {
+    "opcode": "UIADD3.X",
+    "operands": "UR33,URZ,UR23,URZ,UP0,!UPT"
+  },
+  {
+    "opcode": "UIADD3.X",
+    "operands": "UR35,URZ,UR23,URZ,UP1,!UPT"
+  },
+  {
+    "opcode": "UIADD3.X",
+    "operands": "UR37,URZ,UR23,URZ,UP2,!UPT"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR10,URZ"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR18,URZ"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R7,RZ,RZ,-0x4"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R12,RZ,RZ,RZ"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R13,R2.reuse,R7,0x20"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R2,R2,0x1"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P2,PT,R2,0x8,PT"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R6,R13,0x1,-R12"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R12,R12,0x1"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P0,PT,R6,0x4,PT"
+  },
+  {
+    "opcode": "ISETP.NE.AND",
+    "operands": "P3,PT,R12,0x4,PT"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x2560",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "ULEA",
+    "operands": "UR4,UR7,UR15,0x3"
+  },
+  {
+    "opcode": "ISETP.NE.AND",
+    "operands": "P0,PT,RZ,UR31,PT"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR4,UR4,0x1c130,URZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R6,RZ,0x1,!P0"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R6,R6,-0x80000000,RZ"
+  },
+  {
+    "opcode": "SYNCS.PHASECHK.TRANS64.TRYWAIT",
+    "operands": "P0[UR4],R6"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x7ad0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BAR.SYNC.DEFER_BLOCKING",
+    "operands": "0x2,0x80"
+  },
+  {
+    "opcode": "BSSY",
+    "operands": "B0,0x23e0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "predicate": "@P1",
+    "opcode": "BRA",
+    "operands": "0x23d0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "ULEA",
+    "operands": "UR25,UR7,UR15,0x3"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,PT,PT,PT,0x80,0x0"
+  },
+  {
+    "opcode": "UIMAD",
+    "operands": "UR24,UR7,0x5400,UR15"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR25,UR25,0x1c100,URZ"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "ELECT",
+    "operands": "P4,URZ,PT",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR27,UR21"
+  },
+  {
+    "opcode": "UTMALDG.2D",
+    "operands": "[UR24][UR32]"
+  },
+  {
+    "predicate": "@P4",
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,P4,PT,PT,0x8,0x0"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P4,PT,PT,PT,PT,0x8,0x0"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "BRA.U.ANY",
+    "operands": "0x22c0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "ULEA",
+    "operands": "UR9,UR7,UR15,0x3"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,PT,PT,PT,0x80,0x0"
+  },
+  {
+    "opcode": "UIMAD",
+    "operands": "UR8,UR7,0x5400,UR15"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR9,UR9,0x1c100,URZ"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR8,UR8,0x3000,URZ"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "ELECT",
+    "operands": "P4,URZ,PT",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR11,UR13"
+  },
+  {
+    "opcode": "UTMALDG.3D",
+    "operands": "[UR8][UR34]"
+  },
+  {
+    "predicate": "@P4",
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,P4,PT,PT,0x8,0x0"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P4,PT,PT,PT,PT,0x8,0x0"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "BRA.U.ANY",
+    "operands": "0x2370",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BSYNC",
+    "operands": "B0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BSSY",
+    "operands": "B0,0x24e0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "predicate": "@P1",
+    "opcode": "BRA",
+    "operands": "0x24d0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "ULEA",
+    "operands": "UR17,UR7,UR15,0x3"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,PT,PT,PT,0x80,0x0"
+  },
+  {
+    "opcode": "UIMAD",
+    "operands": "UR16,UR7,0x5400,UR15"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR17,UR17,0x1c100,URZ"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR16,UR16,0x5000,URZ"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "ELECT",
+    "operands": "P4,URZ,PT",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR19,UR5"
+  },
+  {
+    "opcode": "UTMALDG.3D",
+    "operands": "[UR16][UR36]"
+  },
+  {
+    "predicate": "@P4",
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,P4,PT,PT,0x8,0x0"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P4,PT,PT,PT,PT,0x8,0x0"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "BRA.U.ANY",
+    "operands": "0x2450",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R6,RZ,RZ,0x5100"
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "SYNCS.ARRIVE.TRANS64",
+    "operands": "RZ[UR17],R6"
+  },
+  {
+    "opcode": "BSYNC",
+    "operands": "B0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR7,UR7,0x1,URZ"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR26,UR26,0x80,URZ"
+  },
+  {
+    "opcode": "UISETP.NE.AND",
+    "operands": "UP0,UPT,UR7,0x4,UPT"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR12,UR12,0x2,URZ"
+  },
+  {
+    "opcode": "USEL",
+    "operands": "UR4,URZ,0x1,UP0"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR20,UR20,0x1,URZ"
+  },
+  {
+    "opcode": "USEL",
+    "operands": "UR7,UR7,URZ,UP0"
+  },
+  {
+    "opcode": "ULOP3.LUT",
+    "operands": "UR31,UR31,UR4,URZ,0x3c,!UPT"
+  },
+  {
+    "predicate": "@P3",
+    "opcode": "BRA",
+    "operands": "0x2190",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "BRA",
+    "operands": "0x2140",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P0,PT,R10,R5,PT"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R6,RZ,RZ,R11"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R2,RZ,RZ,R10"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x1240",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BRA",
+    "operands": "0x79b0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "WARPSYNC.ALL",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "USETMAXREG.TRY_ALLOC.CTAPOOL",
+    "operands": "UP0,0xe8"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,PT,PT,UP0,0x80,0x0"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x25d0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BAR.SYNC.DEFER_BLOCKING",
+    "operands": "0x1,0x100"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P0,PT,R2,R5,PT"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "BRA",
+    "operands": "0x79b0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R19,R0.reuse,0x7f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "S2UR",
+    "operands": "UR5,SR_CgaCtaId"
+  },
+  {
+    "opcode": "IMAD.SHL.U32",
+    "operands": "R18,R0,0x10,RZ"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR4,0x400"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R6,R19.reuse,0x200,RZ,0xfc,!PT"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R22,RZ,RZ,RZ"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R7,R19.reuse,0x280,RZ,0xfc,!PT"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R20,RZ,RZ,RZ"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R6,RZ,0x3,R6"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R9,RZ,RZ,RZ"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R21,RZ,0x3,R7"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R130,RZ,RZ,RZ"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R17,R19.reuse,0x80,RZ,0xfc,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R7,R6,0xaaab,RZ"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R16,R19,0x100,RZ,0xfc,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R8,R21,0xaaab,RZ"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R18,R18,0xff0,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R7,RZ,0x16,R7"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R8,RZ,0x16,R8"
+  },
+  {
+    "opcode": "PRMT",
+    "operands": "R7,R7,0x9910,RZ"
+  },
+  {
+    "opcode": "PRMT",
+    "operands": "R8,R8,0x9910,RZ"
+  },
+  {
+    "opcode": "ULEA",
+    "operands": "UR4,UR5,UR4,0x18"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R17,RZ,0x3,R17"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R7,R7,0x60,RZ"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R16,RZ,0x3,R16"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R8,R8,0x60,RZ"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR7,UR4,0x1c100,URZ"
+  },
+  {
+    "opcode": "IMAD.MOV",
+    "operands": "R7,RZ,RZ,-R7"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR9,UR4,0x1c108,URZ"
+  },
+  {
+    "opcode": "IMAD.MOV",
+    "operands": "R8,RZ,RZ,-R8"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR10,UR4,0x1c130,URZ"
+  },
+  {
+    "opcode": "PRMT",
+    "operands": "R23,R7,0x7710,RZ"
+  },
+  {
+    "opcode": "PRMT",
+    "operands": "R8,R8,0x7710,RZ"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R7,R19,0x180,RZ,0xfc,!PT"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R23,R6,0x1,R23"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R19,RZ,0x3,R19"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R21,R21,0x1,R8"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R7,RZ,0x3,R7"
+  },
+  {
+    "opcode": "LEA.HI",
+    "operands": "R9,R2,-R9,RZ,0x1c"
+  },
+  {
+    "opcode": "BSSY",
+    "operands": "B0,0x2e20",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R22,R9,0x1,R22"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P0,PT,R22,R3,PT"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x2e10",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R13,R0,0x1f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R6,RZ,RZ,RZ"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR5,0xffffffff"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R3,R20,0x1,R13"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P0,PT,R3,0x1ff,PT"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "LEA",
+    "operands": "R3,R3,UR4,0x2"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "LDS",
+    "operands": "R6[R3+0x1b080]"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R8,R6,0x5f"
+  },
+  {
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R8,R8,-0x55555555,RZ"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R10,RZ,0x6,R9"
+  },
+  {
+    "opcode": "BRA.DIV",
+    "operands": "UR5,0x7b40",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "PT,R3,R10,0x1,RZ"
+  },
+  {
+    "opcode": "ISETP.NE.AND",
+    "operands": "P5,PT,R13.reuse,RZ,PT"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P4,PT,R13.reuse,0x2,PT"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P3,PT,R13.reuse,0x4,PT"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P2,PT,R13.reuse,0x8,PT"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P1,PT,R13,0x10,PT"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R3,R3,RZ,P5"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R3,R3,0x1,R10"
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "PT,R4,R3,0x2,RZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R4,R4,RZ,P4"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R4,R3,0x1,R4"
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "PT,R8,R4,0x4,RZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R9,R8,RZ,P3"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R9,R4,0x1,R9"
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "PT,R8,R9,0x8,RZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R8,R8,RZ,P2"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R3,R9,0x1,R8"
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "PT,R8,R3,0x10,RZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R8,R8,RZ,P1"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R3,R3,0x1,R8"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R8,RZ,RZ,R10"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P0,PT,R22,R3,PT"
+  },
+  {
+    "opcode": "VOTE.ANY",
+    "operands": "R4,PT,!P0"
+  },
+  {
+    "opcode": "ISETP.NE.AND",
+    "operands": "P0,PT,R4,RZ,PT"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "BRA",
+    "operands": "0x2d60",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR5,0xffffffff"
+  },
+  {
+    "opcode": "BRA.DIV",
+    "operands": "UR5,0x7ea0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R20,R20,0x20"
+  },
+  {
+    "opcode": "SHFL.IDX",
+    "operands": "PT,R3,R3,0x1f,0x1f"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R6,RZ,RZ,RZ"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R10,R20,0x1,R13"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P0,PT,R10,0x1ff,PT"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "LEA",
+    "operands": "R10,R10,UR4,0x2"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R22,R22,0x1,-R3"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "LDS",
+    "operands": "R10[R10+0x1b080]"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R6,RZ,RZ,R10"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R8,R6,0x5f"
+  },
+  {
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R8,R8,-0x55555555,RZ"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R15,RZ,0x6,R9"
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "PT,R4,R15,0x1,RZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R4,R4,RZ,P5"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R4,R4,0x1,R15"
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "PT,R8,R4,0x2,RZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R9,R8,RZ,P4"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R9,R4,0x1,R9"
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "PT,R8,R9,0x4,RZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R8,R8,RZ,P3"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R8,R9,0x1,R8"
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "PT,R10,R8,0x8,RZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R11,R10,RZ,P2"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R11,R8,0x1,R11"
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "PT,R10,R11,0x10,RZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R10,R10,RZ,P1"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R3,R11,0x1,R10"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P0,PT,R22,R3,PT"
+  },
+  {
+    "opcode": "VOTE.ANY",
+    "operands": "R4,PT,!P0"
+  },
+  {
+    "opcode": "ISETP.NE.AND",
+    "operands": "P0,PT,R4,RZ,PT"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x2b40",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R8,RZ,RZ,R15"
+  },
+  {
+    "opcode": "BREV",
+    "operands": "R4,R4"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR5,0xffffffff"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R10,R3,0x1,-R8"
+  },
+  {
+    "opcode": "FLO.U32.SH",
+    "operands": "R9,R4"
+  },
+  {
+    "opcode": "BRA.DIV",
+    "operands": "UR5,0x82f0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "SHFL.IDX",
+    "operands": "PT,R3,R10,R9,0x1f"
+  },
+  {
+    "opcode": "SHFL.IDX",
+    "operands": "PT,R4,R6,R9,0x1f"
+  },
+  {
+    "opcode": "SHFL.IDX",
+    "operands": "PT,R8,R8,R9,0x1f"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R22,R22,0x1,-R3"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R20,R9,0x1,R20"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R3,RZ,RZ,R8"
+  },
+  {
+    "opcode": "BSYNC",
+    "operands": "B0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "LDC.64",
+    "operands": "R8,c[0x0][0x348]"
+  },
+  {
+    "opcode": "ISETP.NE.AND",
+    "operands": "P0,PT,R130,RZ,PT"
+  },
+  {
+    "opcode": "LEA",
+    "operands": "R10,R20,UR4,0x2"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R12,RZ,0x1,!P0"
+  },
+  {
+    "opcode": "LDS",
+    "operands": "R11[R10+0x1b884]"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R12,R12,-0x80000000,RZ"
+  },
+  {
+    "opcode": "LDG.E",
+    "operands": "R6,desc[UR28][R8.64]"
+  },
+  {
+    "opcode": "SYNCS.PHASECHK.TRANS64.TRYWAIT",
+    "operands": "P0[UR7],R12"
+  },
+  {
+    "opcode": "BSSY",
+    "operands": "B0,0x2ed0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x8460",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BSYNC",
+    "operands": "B0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "LDS.128",
+    "operands": "R12[R18+UR4+0x3000]"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R8,RZ,0x5,R0.reuse"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R131,RZ,RZ,RZ"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R10,RZ,0x2,R0.reuse"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R77,RZ,RZ,RZ"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R9,R8,0x3,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R8,R22,0x60,R11.reuse"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R84,SRZ"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R11,R4,0x1,R11"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R9,R9,0x1c,R0,0xf8,!PT"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R78,SRZ"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R86,SRZ"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R88,SRZ"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R10,R9,0x20,R10,0xf8,!PT"
+  },
+  {
+    "opcode": "IMAD.SHL.U32",
+    "operands": "R9,R2,0x10,RZ"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P0,PT,R11.reuse,R8.reuse,PT"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R90,SRZ"
+  },
+  {
+    "opcode": "VIADDMNMX.U32",
+    "operands": "R80,R11,-R8,0x60,PT"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R92,SRZ"
+  },
+  {
+    "opcode": "VIMNMX.U32",
+    "operands": "R82,R8,R11,PT"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R94,SRZ"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R9,R9,0xf0,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R96,SRZ"
+  },
+  {
+    "opcode": "LEA",
+    "operands": "R81,R10,UR4,0x2"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R98,SRZ"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R100,SRZ"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R82,R82,0x100,R9"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R102,SRZ"
+  },
+  {
+    "opcode": "LDS",
+    "operands": "R83[R81+0x5000]"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R104,SRZ"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R106,SRZ"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R108,SRZ"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R110,SRZ"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R112,SRZ"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R114,SRZ"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R116,SRZ"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R118,SRZ"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R120,SRZ"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R122,SRZ"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R124,SRZ"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R8,RZ,0x3,R12"
+  },
+  {
+    "opcode": "CS2R",
+    "operands": "R126,SRZ"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R72,R12,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R128,RZ,RZ,RZ"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R11,R8,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R24,RZ,0x4,R12"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R25,RZ,0x3,R13.reuse"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R72,R11,0x79,R72"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R74,R13,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LDS.128",
+    "operands": "R8[R18+UR4+0x4000]"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R26,RZ,0x4,R13.reuse"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R12,RZ,0x7,R12"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R13,RZ,0x7,R13"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R24,R24,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R73,R12,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R25,R25,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R26,R26,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R73,R73,0x79,R24"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R13,R13,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R74,R25,0x79,R74"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R80,R80,RZ,P0"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R75,R13,0x79,R26"
+  },
+  {
+    "opcode": "WARPSYNC.ALL",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "USHF.R.U32.HI",
+    "operands": "UR5,URZ,0x4,UR4"
+  },
+  {
+    "opcode": "WARPGROUP.ARRIVE"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR19,0x40000040"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R12,RZ,0x3,R14"
+  },
+  {
+    "opcode": "ULOP3.LUT",
+    "operands": "UR6,UR5,0x3fff,URZ,0xc0,!UPT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R13,R14,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "BSSY",
+    "operands": "B0,0x3830",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R76,RZ,0x4,R15"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR8,UR6,0x2,URZ"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R12,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR18,UR6"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R76,R76,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "QGMMA.64x96x32.F32.E4M3.E4M3",
+    "operands": "R24,R72,gdesc[UR16],RZ,!UPT,gsb0"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR19,0x40000040"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR18,UR8"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR8,UR6,0x4,URZ"
+  },
+  {
+    "opcode": "ISETP.NE.AND",
+    "operands": "P0,PT,R130,RZ,PT"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR6,UR6,0x6,URZ"
+  },
+  {
+    "opcode": "WARPGROUP.DEPBAR.LE",
+    "operands": "gsb0,0x0"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R72,RZ,0x4,R14"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R74,RZ,0x3,R15.reuse"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R75,R15,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R14,RZ,0x7,R14"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R15,RZ,0x7,R15"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R74,R74,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R73,R72,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R72,R12,0x79,R13"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R14,R14,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R74,R74,0x79,R75"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R15,R15,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R12,RZ,0x3,R8"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R73,R14,0x79,R73"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R13,R8,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R75,R15,0x79,R76"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R14,RZ,0x4,R8.reuse"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R8,RZ,0x7,R8"
+  },
+  {
+    "opcode": "WARPGROUP.ARRIVE"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R15,RZ,0x3,R9"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R12,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R14,R14,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "QGMMA.64x96x32.F32.E4M3.E4M3",
+    "operands": "R24,R72,gdesc[UR16],R24,gsb0"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R15,R15,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR18,UR8"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR19,0x40000040"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R76,RZ,0x1,!P0"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R76,R76,-0x80000000,RZ"
+  },
+  {
+    "opcode": "WARPGROUP.DEPBAR.LE",
+    "operands": "gsb0,0x0"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R74,R9,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R72,RZ,0x4,R9.reuse"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R9,RZ,0x7,R9"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R74,R15,0x79,R74"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R73,R8,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R75,R72,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R72,R12,0x79,R13"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R8,R9,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R73,R73,0x79,R14"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R9,R10,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R12,RZ,0x4,R10.reuse"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R75,R8,0x79,R75"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R8,RZ,0x3,R10.reuse"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R13,RZ,0x3,R11.reuse"
+  },
+  {
+    "opcode": "WARPGROUP.ARRIVE"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R14,RZ,0x4,R11"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R10,RZ,0x7,R10"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R8,R8,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "QGMMA.64x96x32.F32.E4M3.E4M3",
+    "operands": "R24,R72,gdesc[UR16],R24,gsb0"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R12,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR18,UR6"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R13,R13,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR19,0x40000040"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R14,R14,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "WARPGROUP.DEPBAR.LE",
+    "operands": "gsb0,0x0"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R74,R11,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R72,R8,0x79,R9"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R11,RZ,0x7,R11"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R73,R10,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R74,R13,0x79,R74"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R11,R11,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R73,R73,0x79,R12"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R75,R11,0x79,R14"
+  },
+  {
+    "opcode": "WARPGROUP.ARRIVE"
+  },
+  {
+    "opcode": "QGMMA.64x96x32.F32.E4M3.E4M3",
+    "operands": "R24,R72,gdesc[UR16],R24,gsb0"
+  },
+  {
+    "opcode": "WARPGROUP.DEPBAR.LE",
+    "operands": "gsb0,0x0"
+  },
+  {
+    "opcode": "SYNCS.PHASECHK.TRANS64.TRYWAIT",
+    "operands": "P0[UR9],R76"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x84e0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BSYNC",
+    "operands": "B0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "LDS.128",
+    "operands": "R12[R18+UR4+0x8400]"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R132,R83.reuse,0x10000,RZ"
+  },
+  {
+    "opcode": "PRMT",
+    "operands": "R83,R83,0x7632,R83"
+  },
+  {
+    "opcode": "LDS",
+    "operands": "R129[R81+0xa400]"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R127,R24,R132,R127"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R126,R25,R132.reuse,R126"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R83,R83,0x10000,RZ"
+  },
+  {
+    "opcode": "LDS.128",
+    "operands": "R8[R18+UR4+0x9400]"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R123,R28,R132,R123"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R122,R29,R132.reuse,R122"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R119,R32,R132,R119"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R118,R33,R132.reuse,R118"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R115,R36,R132,R115"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R114,R37,R132.reuse,R114"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R111,R40,R132,R111"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R110,R41,R132.reuse,R110"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R107,R44,R132,R107"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R106,R45,R132.reuse,R106"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R103,R48,R132,R103"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R102,R49,R132.reuse,R102"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R99,R52,R132,R99"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R98,R53,R132.reuse,R98"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R95,R56,R132,R95"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R94,R57,R132.reuse,R94"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R91,R60,R132,R91"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R90,R61,R132.reuse,R90"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R87,R64,R132,R87"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R86,R65,R132.reuse,R86"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R85,R68,R132,R85"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R84,R69,R132,R84"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R125,R26,R83,R125"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R124,R27,R83.reuse,R124"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R121,R30,R83,R121"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R120,R31,R83.reuse,R120"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R117,R34,R83,R117"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R116,R35,R83.reuse,R116"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R113,R38,R83,R113"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R112,R39,R83.reuse,R112"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R109,R42,R83,R109"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R24,RZ,0x3,R12"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R108,R43,R83,R108"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R72,R12,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R105,R46,R83,R105"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R25,R24,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R104,R47,R83,R104"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R24,RZ,0x4,R12"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R12,RZ,0x7,R12"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R72,R25,0x79,R72"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R25,RZ,0x3,R13.reuse"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R73,R12,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R74,R13,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R12,RZ,0x4,R13"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R24,R24,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R13,RZ,0x7,R13"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R25,R25,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R73,R73,0x79,R24"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R12,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R13,R13,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R74,R25,0x79,R74"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R75,R13,0x79,R12"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R74,R73,R72,0xfe,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R12,R75,RZ,0xfc,!PT"
+  },
+  {
+    "opcode": "ISETP.NE.U32.AND",
+    "operands": "P0,PT,R12,-0x1,PT"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x3c50",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "WARPSYNC.ALL",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "SYNCS.ARRIVE.TRANS64.A1T0",
+    "operands": "RZ[UR10],RZ"
+  },
+  {
+    "opcode": "WARPSYNC.ALL",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R101,R50,R83,R101"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R100,R51,R83.reuse,R100"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R97,R54,R83,R97"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R96,R55,R83.reuse,R96"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R93,R58,R83,R93"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R92,R59,R83.reuse,R92"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R89,R62,R83,R89"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R88,R63,R83.reuse,R88"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R79,R66,R83,R79"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R78,R67,R83.reuse,R78"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R77,R70,R83,R77"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R128,R71,R83,R128"
+  },
+  {
+    "opcode": "PRMT",
+    "operands": "R83,R129,0x7632,R83"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR5,UR4,0x5400,URZ"
+  },
+  {
+    "opcode": "WARPGROUP.ARRIVE"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR19,0x40000040"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R12,RZ,0x3,R14"
+  },
+  {
+    "opcode": "USHF.R.U32.HI",
+    "operands": "UR5,URZ,0x4,UR5"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R132,RZ,0x4,R15"
+  },
+  {
+    "opcode": "BSSY",
+    "operands": "B0,0x42a0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R13,R12,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "ULOP3.LUT",
+    "operands": "UR6,UR5,0x3fff,URZ,0xc0,!UPT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R132,R132,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R12,RZ,0x3,R8"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR8,UR6,0x2,URZ"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR18,UR6"
+  },
+  {
+    "opcode": "QGMMA.64x96x32.F32.E4M3.E4M3",
+    "operands": "R24,R72,gdesc[UR16],RZ,!UPT,gsb0"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR19,0x40000040"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR18,UR8"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR8,UR6,0x4,URZ"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR6,UR6,0x6,URZ"
+  },
+  {
+    "opcode": "WARPGROUP.DEPBAR.LE",
+    "operands": "gsb0,0x0"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R72,R14,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R73,RZ,0x4,R14"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R75,RZ,0x3,R15.reuse"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R72,R13,0x79,R72"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R74,R15,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R14,RZ,0x7,R14"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R15,RZ,0x7,R15"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R75,R75,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R73,R73,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R14,R14,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R74,R75,0x79,R74"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R15,R15,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R13,RZ,0x4,R8"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R73,R14,0x79,R73"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R14,RZ,0x3,R9.reuse"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R75,R15,0x79,R132"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R132,RZ,0x7,R9"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R13,R13,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "WARPGROUP.ARRIVE"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R15,R14,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R132,R132,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R14,RZ,0x4,R11"
+  },
+  {
+    "opcode": "QGMMA.64x96x32.F32.E4M3.E4M3",
+    "operands": "R24,R72,gdesc[UR16],R24,gsb0"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR18,UR8"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR19,0x40000040"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R14,R14,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "WARPGROUP.DEPBAR.LE",
+    "operands": "gsb0,0x0"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R72,R8,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R8,RZ,0x7,R8"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R73,RZ,0x4,R9"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R74,R9,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R9,R12,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R8,R8,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R74,R15,0x79,R74"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R75,R73,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R72,R9,0x79,R72"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R12,RZ,0x4,R10.reuse"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R73,R8,0x79,R13"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R8,RZ,0x3,R10"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R75,R132,0x79,R75"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R13,RZ,0x3,R11"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R9,R8,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "WARPGROUP.ARRIVE"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R12,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R13,R13,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "QGMMA.64x96x32.F32.E4M3.E4M3",
+    "operands": "R24,R72,gdesc[UR16],R24,gsb0"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR18,UR6"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR19,0x40000040"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR6,UR4,0x1c110,URZ"
+  },
+  {
+    "opcode": "WARPGROUP.DEPBAR.LE",
+    "operands": "gsb0,0x0"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R72,R10,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R74,R11,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R10,RZ,0x7,R10"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R72,R9,0x79,R72"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R11,RZ,0x7,R11"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R74,R13,0x79,R74"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R73,R10,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R11,R11,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R73,R73,0x79,R12"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R75,R11,0x79,R14"
+  },
+  {
+    "opcode": "WARPGROUP.ARRIVE"
+  },
+  {
+    "opcode": "QGMMA.64x96x32.F32.E4M3.E4M3",
+    "operands": "R24,R72,gdesc[UR16],R24,gsb0"
+  },
+  {
+    "opcode": "WARPGROUP.DEPBAR.LE",
+    "operands": "gsb0,0x0"
+  },
+  {
+    "opcode": "SYNCS.PHASECHK.TRANS64.TRYWAIT",
+    "operands": "P0[UR6],R76"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x8560",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BSYNC",
+    "operands": "B0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "LDS.128",
+    "operands": "R12[R18+UR4+0xd800]"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R129,R129,0x10000,RZ"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R83,R83,0x10000,RZ"
+  },
+  {
+    "opcode": "LDS",
+    "operands": "R132[R81+0xf800]"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R127,R24,R129,R127"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R123,R28,R129.reuse,R123"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R122,R29,R129,R122"
+  },
+  {
+    "opcode": "LDS.128",
+    "operands": "R8[R18+UR4+0xe800]"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R126,R25,R129,R126"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R119,R32,R129.reuse,R119"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R118,R33,R129,R118"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R115,R36,R129.reuse,R115"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R114,R37,R129,R114"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R111,R40,R129.reuse,R111"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R110,R41,R129,R110"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R107,R44,R129.reuse,R107"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R106,R45,R129,R106"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R103,R48,R129.reuse,R103"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R102,R49,R129,R102"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R99,R52,R129.reuse,R99"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R98,R53,R129,R98"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R95,R56,R129.reuse,R95"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R94,R57,R129,R94"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R91,R60,R129.reuse,R91"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R90,R61,R129,R90"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R87,R64,R129.reuse,R87"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R86,R65,R129,R86"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R85,R68,R129.reuse,R85"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R134,R69,R129,R84"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R133,R26,R83.reuse,R125"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R124,R27,R83,R124"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R129,R30,R83.reuse,R121"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R120,R31,R83,R120"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R24,RZ,0x3,R12"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R72,R12,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R28,RZ,0x4,R12.reuse"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R12,RZ,0x7,R12"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R29,RZ,0x3,R13"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R73,R12,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R74,R13,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R12,RZ,0x4,R13.reuse"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R25,R24,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R28,R28,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R13,RZ,0x7,R13"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R72,R25,0x79,R72"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R29,R29,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R73,R73,0x79,R28"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R12,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R13,R13,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R74,R29,0x79,R74"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R75,R13,0x79,R12"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R74,R73,R72,0xfe,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R12,R75,RZ,0xfc,!PT"
+  },
+  {
+    "opcode": "ISETP.NE.U32.AND",
+    "operands": "P0,PT,R12,-0x1,PT"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x4630",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "WARPSYNC.ALL",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR5,UR4,0x1c138,URZ"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R125,R34,R83,R117"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R121,R38,R83.reuse,R113"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R117,R42,R83,R109"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R113,R46,R83.reuse,R105"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R109,R50,R83,R101"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R105,R54,R83.reuse,R97"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R101,R58,R83,R93"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R97,R62,R83,R89"
+  },
+  {
+    "opcode": "SYNCS.ARRIVE.TRANS64.A1T0",
+    "operands": "RZ[UR5],RZ"
+  },
+  {
+    "opcode": "WARPSYNC.ALL",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R116,R35,R83,R116"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R112,R39,R83.reuse,R112"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R108,R43,R83,R108"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R104,R47,R83.reuse,R104"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R100,R51,R83,R100"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R96,R55,R83.reuse,R96"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R92,R59,R83,R92"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R88,R63,R83.reuse,R88"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R93,R66,R83,R79"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R84,R67,R83.reuse,R78"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R89,R70,R83,R77"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R128,R71,R83,R128"
+  },
+  {
+    "opcode": "PRMT",
+    "operands": "R135,R132,0x7632,R135"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR5,UR4,0xa800,URZ"
+  },
+  {
+    "opcode": "WARPGROUP.ARRIVE"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR19,0x40000040"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R12,RZ,0x3,R14"
+  },
+  {
+    "opcode": "USHF.R.U32.HI",
+    "operands": "UR5,URZ,0x4,UR5"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R77,RZ,0x4,R15"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR11,UR4,0x1c118,URZ"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R13,R12,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "ULOP3.LUT",
+    "operands": "UR6,UR5,0x3fff,URZ,0xc0,!UPT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R77,R77,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "BSSY",
+    "operands": "B0,0x4d10",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR8,UR6,0x2,URZ"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR18,UR6"
+  },
+  {
+    "opcode": "QGMMA.64x96x32.F32.E4M3.E4M3",
+    "operands": "R24,R72,gdesc[UR16],RZ,!UPT,gsb0"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR19,0x40000040"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR18,UR8"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR8,UR6,0x4,URZ"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR6,UR6,0x6,URZ"
+  },
+  {
+    "opcode": "WARPGROUP.DEPBAR.LE",
+    "operands": "gsb0,0x0"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R72,R14,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R73,RZ,0x4,R14"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R75,RZ,0x3,R15.reuse"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R72,R13,0x79,R72"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R74,R15,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R14,RZ,0x7,R14"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R15,RZ,0x7,R15"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R75,R75,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R73,R73,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R14,R14,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R74,R75,0x79,R74"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R15,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R13,RZ,0x4,R8.reuse"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R73,R14,0x79,R73"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R14,RZ,0x3,R9"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R75,R12,0x79,R77"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R12,RZ,0x3,R8"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R77,RZ,0x7,R9"
+  },
+  {
+    "opcode": "WARPGROUP.ARRIVE"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R13,R13,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R15,R14,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R14,RZ,0x4,R11"
+  },
+  {
+    "opcode": "QGMMA.64x96x32.F32.E4M3.E4M3",
+    "operands": "R24,R72,gdesc[UR16],R24,gsb0"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR18,UR8"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR19,0x40000040"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R14,R14,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "WARPGROUP.DEPBAR.LE",
+    "operands": "gsb0,0x0"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R72,R8,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R8,RZ,0x7,R8"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R73,RZ,0x4,R9"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R74,R9,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R9,R12,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R8,R8,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R74,R15,0x79,R74"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R75,R73,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R72,R9,0x79,R72"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R77,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R73,R8,0x79,R13"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R8,RZ,0x3,R10"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R13,RZ,0x3,R11"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R75,R12,0x79,R75"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R12,RZ,0x4,R10"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R9,R8,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "WARPGROUP.ARRIVE"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R12,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R13,R13,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "QGMMA.64x96x32.F32.E4M3.E4M3",
+    "operands": "R24,R72,gdesc[UR16],R24,gsb0"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR18,UR6"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR19,0x40000040"
+  },
+  {
+    "opcode": "WARPGROUP.DEPBAR.LE",
+    "operands": "gsb0,0x0"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R72,R10,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R74,R11,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R10,RZ,0x7,R10"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R72,R9,0x79,R72"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R11,RZ,0x7,R11"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R74,R13,0x79,R74"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R73,R10,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R11,R11,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R73,R73,0x79,R12"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R75,R11,0x79,R14"
+  },
+  {
+    "opcode": "WARPGROUP.ARRIVE"
+  },
+  {
+    "opcode": "QGMMA.64x96x32.F32.E4M3.E4M3",
+    "operands": "R24,R72,gdesc[UR16],R24,gsb0"
+  },
+  {
+    "opcode": "WARPGROUP.DEPBAR.LE",
+    "operands": "gsb0,0x0"
+  },
+  {
+    "opcode": "SYNCS.PHASECHK.TRANS64.TRYWAIT",
+    "operands": "P0[UR11],R76"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x85e0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BSYNC",
+    "operands": "B0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "LDS.128",
+    "operands": "R12[R18+UR4+0x12c00]"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R132,R132,0x10000,RZ"
+  },
+  {
+    "opcode": "LDS",
+    "operands": "R83[R81+0x14c00]"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R127,R24,R132,R127"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R123,R28,R132.reuse,R123"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R122,R29,R132,R122"
+  },
+  {
+    "opcode": "LDS.128",
+    "operands": "R8[R18+UR4+0x13c00]"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R126,R25,R132,R126"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R119,R32,R132.reuse,R119"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R118,R33,R132,R118"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R115,R36,R132.reuse,R115"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R114,R37,R132,R114"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R111,R40,R132.reuse,R111"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R110,R41,R132,R110"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R107,R44,R132.reuse,R107"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R106,R45,R132,R106"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R103,R48,R132.reuse,R103"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R102,R49,R132,R102"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R99,R52,R132.reuse,R99"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R98,R53,R132,R98"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R95,R56,R132.reuse,R95"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R94,R57,R132,R94"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R91,R60,R132.reuse,R91"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R90,R61,R132,R90"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R87,R64,R132.reuse,R87"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R86,R65,R132,R86"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R85,R68,R132.reuse,R85"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R134,R69,R132,R134"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R24,RZ,0x3,R12"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R76,R12,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R28,RZ,0x4,R12.reuse"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R12,RZ,0x7,R12"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R29,RZ,0x3,R13"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R77,R12,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R78,R13,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R12,RZ,0x4,R13.reuse"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R25,R24,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R28,R28,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R13,RZ,0x7,R13"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R76,R25,0x79,R76"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R29,R29,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R77,R77,0x79,R28"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R12,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R13,R13,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R78,R29,0x79,R78"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R79,R13,0x79,R12"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R78,R77,R76,0xfe,!PT"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R13,R135,0x10000,RZ"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R12,R79,RZ,0xfc,!PT"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R153,R26,R13,R133"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R124,R27,R13.reuse,R124"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R151,R30,R13,R129"
+  },
+  {
+    "opcode": "ISETP.NE.U32.AND",
+    "operands": "P0,PT,R12,-0x1,PT"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R120,R31,R13,R120"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R149,R34,R13,R125"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x50b0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "WARPSYNC.ALL",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR5,UR4,0x1c140,URZ"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R116,R35,R13,R116"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R147,R38,R13.reuse,R121"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R112,R39,R13,R112"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R145,R42,R13.reuse,R117"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R108,R43,R13,R108"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R143,R46,R13.reuse,R113"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R104,R47,R13,R104"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R141,R50,R13,R109"
+  },
+  {
+    "opcode": "SYNCS.ARRIVE.TRANS64.A1T0",
+    "operands": "RZ[UR5],RZ"
+  },
+  {
+    "opcode": "WARPSYNC.ALL",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR5,UR4,0xfc00,URZ"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R100,R51,R13.reuse,R100"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R139,R54,R13,R105"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R96,R55,R13.reuse,R96"
+  },
+  {
+    "opcode": "USHF.R.U32.HI",
+    "operands": "UR5,URZ,0x4,UR5"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R137,R58,R13.reuse,R101"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R92,R59,R13,R92"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R135,R62,R13.reuse,R97"
+  },
+  {
+    "opcode": "ULOP3.LUT",
+    "operands": "UR6,UR5,0x3fff,URZ,0xc0,!UPT"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R88,R63,R13.reuse,R88"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R133,R66,R13,R93"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R132,R67,R13.reuse,R84"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R129,R70,R13,R89"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R128,R71,R13,R128"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR19,0x40000040"
+  },
+  {
+    "opcode": "WARPGROUP.ARRIVE"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR18,UR6"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R73,RZ,0x4,R14.reuse"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR8,UR6,0x2,URZ"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R74,RZ,0x7,R14"
+  },
+  {
+    "opcode": "QGMMA.64x96x32.F32.E4M3.E4M3",
+    "operands": "R24,R76,gdesc[UR16],RZ,!UPT,gsb0"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R12,RZ,0x3,R14"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR19,0x40000040"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R84,RZ,0x3,R15.reuse"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR18,UR8"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R89,RZ,0x4,R15.reuse"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR8,UR6,0x4,URZ"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R93,RZ,0x7,R15"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR6,UR6,0x6,URZ"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R73,R73,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R74,R74,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R75,R15,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R13,R12,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R73,R74,0x79,R73"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R84,R84,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R72,R14,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R89,R89,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R74,R84,0x79,R75"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R93,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R72,R13,0x79,R72"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R84,RZ,0x3,R9"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R93,RZ,0x7,R9"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R75,R12,0x79,R89"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R12,RZ,0x3,R8"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R89,RZ,0x4,R9"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R13,R12,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R84,R84,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R89,R89,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R93,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R93,RZ,0x7,R11"
+  },
+  {
+    "opcode": "WARPGROUP.DEPBAR.LE",
+    "operands": "gsb0,0x0"
+  },
+  {
+    "opcode": "WARPGROUP.ARRIVE"
+  },
+  {
+    "opcode": "QGMMA.64x96x32.F32.E4M3.E4M3",
+    "operands": "R24,R72,gdesc[UR16],R24,gsb0"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR18,UR8"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR19,0x40000040"
+  },
+  {
+    "opcode": "WARPGROUP.DEPBAR.LE",
+    "operands": "gsb0,0x0"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R73,RZ,0x4,R8.reuse"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R74,RZ,0x7,R8"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R73,R73,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R74,R74,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R75,R9,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R72,R8,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R73,R74,0x79,R73"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R74,R84,0x79,R75"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R84,RZ,0x3,R11"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R72,R13,0x79,R72"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R75,R12,0x79,R89"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R12,RZ,0x3,R10"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R89,RZ,0x4,R11"
+  },
+  {
+    "opcode": "WARPGROUP.ARRIVE"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R13,R12,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R84,R84,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R89,R89,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "QGMMA.64x96x32.F32.E4M3.E4M3",
+    "operands": "R24,R72,gdesc[UR16],R24,gsb0"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R93,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR18,UR6"
+  },
+  {
+    "opcode": "UMOV",
+    "operands": "UR19,0x40000040"
+  },
+  {
+    "opcode": "LEA",
+    "operands": "R93,R131,0x4,0x2"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P0,PT,R93,0x20,PT"
+  },
+  {
+    "opcode": "WARPGROUP.DEPBAR.LE",
+    "operands": "gsb0,0x0"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R73,RZ,0x4,R10.reuse"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R74,RZ,0x7,R10"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R73,R73,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R74,R74,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R75,R11,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R72,R10,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R73,R74,0x79,R73"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R74,R84,0x79,R75"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R72,R13,0x79,R72"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R75,R12,0x79,R89"
+  },
+  {
+    "opcode": "WARPGROUP.ARRIVE"
+  },
+  {
+    "opcode": "QGMMA.64x96x32.F32.E4M3.E4M3",
+    "operands": "R24,R72,gdesc[UR16],R24,gsb0"
+  },
+  {
+    "opcode": "WARPGROUP.DEPBAR.LE",
+    "operands": "gsb0,0x0"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R72,RZ,RZ,R76"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R73,RZ,RZ,R77"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R74,RZ,RZ,R78"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R75,RZ,RZ,R79"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x57c0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "WARPSYNC.ALL",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "BRA",
+    "operands": "0x59d0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "ISETP.NE.AND",
+    "operands": "P0,PT,R130,0x1,PT"
+  },
+  {
+    "opcode": "BSSY",
+    "operands": "B0,0x5830",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R8,RZ,0x1,!P0"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R8,R8,-0x80000000,RZ"
+  },
+  {
+    "opcode": "SYNCS.PHASECHK.TRANS64.TRYWAIT",
+    "operands": "P0[UR7],R8"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x8650",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BSYNC",
+    "operands": "B0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "LDS.128",
+    "operands": "R12[R18+UR4+0x3000]"
+  },
+  {
+    "opcode": "LDS.128",
+    "operands": "R8[R18+UR4+0x4000]"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R77,RZ,0x3,R12.reuse"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R76,R12,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R78,RZ,0x4,R12.reuse"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R12,RZ,0x7,R12"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R89,RZ,0x3,R13.reuse"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R77,R77,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R79,R12,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R84,R13,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R76,R77,0x79,R76"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R78,R78,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R12,RZ,0x4,R13"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R13,RZ,0x7,R13"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R77,R79,0x79,R78"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R89,R89,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R12,0xf0f0f0f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R13,R13,0x1010101,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R78,R89,0x79,R84"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R79,R13,0x79,R12"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R78,R77,R76,0xfe,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R12,R79,RZ,0xfc,!PT"
+  },
+  {
+    "opcode": "ISETP.NE.U32.AND",
+    "operands": "P0,PT,R12,-0x1,PT"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x59d0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "WARPSYNC.ALL",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P0,PT,R93,0x1f,PT"
+  },
+  {
+    "opcode": "LDC",
+    "operands": "R13,c[0x0][0xc]"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R131,R131,0x1"
+  },
+  {
+    "opcode": "PRMT",
+    "operands": "R12,R83.reuse,0x7632,R12"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R84,R83,0x10000,RZ"
+  },
+  {
+    "opcode": "UIADD3",
+    "operands": "UR5,UR4,0x1c148,URZ"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R130,R130,0x1,RZ,0x3c,!PT"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R12,R12,0x10000,RZ"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R127,R24,R84,R127"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R126,R25,R84.reuse,R126"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R123,R28,R84,R123"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R122,R29,R84,R122"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "LDS",
+    "operands": "R83[R81+0x5000]"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R75,RZ,RZ,R79"
+  },
+  {
+    "opcode": "SYNCS.ARRIVE.TRANS64.A1T0",
+    "operands": "RZ[UR5],RZ"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R74,RZ,RZ,R78"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R119,R32,R84.reuse,R119"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R73,RZ,RZ,R77"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R118,R33,R84.reuse,R118"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R72,RZ,RZ,R76"
+  },
+  {
+    "opcode": "ISETP.NE.AND",
+    "operands": "P0,PT,R131,0x8,PT"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R115,R36,R84,R115"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R114,R37,R84.reuse,R114"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R111,R40,R84,R111"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R110,R41,R84.reuse,R110"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R107,R44,R84,R107"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R106,R45,R84.reuse,R106"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R103,R48,R84,R103"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R102,R49,R84.reuse,R102"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R99,R52,R84,R99"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R98,R53,R84.reuse,R98"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R95,R56,R84,R95"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R94,R57,R84.reuse,R94"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R91,R60,R84,R91"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R90,R61,R84.reuse,R90"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R87,R64,R84,R87"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R86,R65,R84.reuse,R86"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R85,R68,R84,R85"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R84,R69,R84,R134"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R125,R26,R12,R153"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R124,R27,R12.reuse,R124"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R121,R30,R12,R151"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R120,R31,R12.reuse,R120"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R117,R34,R12,R149"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R116,R35,R12.reuse,R116"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R113,R38,R12,R147"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R112,R39,R12.reuse,R112"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R109,R42,R12,R145"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R108,R43,R12.reuse,R108"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R105,R46,R12,R143"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R104,R47,R12.reuse,R104"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R101,R50,R12,R141"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R100,R51,R12.reuse,R100"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R97,R54,R12,R139"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R96,R55,R12.reuse,R96"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R93,R58,R12,R137"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R92,R59,R12.reuse,R92"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R89,R62,R12,R135"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R88,R63,R12.reuse,R88"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R79,R66,R12,R133"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R78,R67,R12.reuse,R132"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R77,R70,R12,R129"
+  },
+  {
+    "opcode": "FFMA",
+    "operands": "R128,R71,R12,R128"
+  },
+  {
+    "predicate": "@P0",
+    "opcode": "BRA",
+    "operands": "0x32b0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "P5,RZ,R0,0x4,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "WARPSYNC.ALL",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R12,R122,R123,!P5"
+  },
+  {
+    "opcode": "IMAD.SHL.U32",
+    "operands": "R31,R0,0x2,RZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R8,R126,R127,!P5"
+  },
+  {
+    "opcode": "BSSY",
+    "operands": "B0,0x72c0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R33,R94,R95,!P5"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R12,R12,0x4,0x1f"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R14,R118,R119,!P5"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R24,R114,R115,!P5"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R10,R8,0x4,0x1f"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R26,R110,R111,!P5"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R28,R106,R107,!P5"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R33,R33,0x4,0x1f"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R30,R102,R103,!P5"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R32,R98,R99,!P5"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R14,R14,0x4,0x1f"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R34,R90,R91,!P5"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R8,R0,0x4,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R24,R24,0x4,0x1f"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R31,R31,0x6,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R42,RZ,0x5,R0"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R26,R26,0x4,0x1f"
+  },
+  {
+    "opcode": "LEA.HI",
+    "operands": "R8,R8,R31,RZ,0x1e"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R31,R0,0x1f,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R28,R28,0x4,0x1f"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R123,R123,R12,!P5"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R37,R12,R122,!P5"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R30,R30,0x4,0x1f"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R12,R86,R87,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R123,R6,R123"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R127,R127,R10,!P5"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R32,R32,0x4,0x1f"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R35,R10,R126,!P5"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R10,R42,0x4,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R34,R34,0x4,0x1f"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R31,RZ,0x3,R31"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R127,R6,R127"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R10,RZ,0x2,R10"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R12,R12,0x4,0x1f"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R95,R95,R33,!P5"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R51,R33,R94,!P5"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R10,R10,0xc00,R31"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R31,R108,R109,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R95,R6,R95"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R33,R100,R101,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R50,R6,R51"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R119,R119,R14,!P5"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R31,R31,0x4,0x1f"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R39,R14,R118,!P5"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R115,R115,R24,!P5"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R33,R33,0x4,0x1f"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R41,R24,R114,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R119,R6.reuse,R119"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R111,R111,R26,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R115,R6,R115"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R43,R26,R110,!P5"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R107,R107,R28,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R111,R6,R111"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R45,R28,R106,!P5"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R103,R103,R30,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R107,R6,R107"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R47,R30,R102,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R44,R6.reuse,R45"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R99,R99,R32,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R103,R6,R103"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R49,R32,R98,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R46,R6.reuse,R47"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R91,R91,R34,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R99,R6,R99"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R53,R34,R90,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R48,R6.reuse,R49"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R87,R87,R12,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R91,R6,R91"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R55,R12,R86,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R52,R6,R53"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R14,R84,R85,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R87,R6,R87"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R24,R124,R125,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R54,R6,R55"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R26,R120,R121,!P5"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R28,R116,R117,!P5"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R14,R14,0x4,0x1f"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R30,R112,R113,!P5"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R32,R104,R105,!P5"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R24,R24,0x4,0x1f"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R34,R96,R97,!P5"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R36,R92,R93,!P5"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R26,R26,0x4,0x1f"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R38,R88,R89,!P5"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R12,R78,R79,!P5"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R28,R28,0x4,0x1f"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R40,R128,R77,!P5"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R109,R109,R31,!P5"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R30,R30,0x4,0x1f"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R67,R31,R108,!P5"
+  },
+  {
+    "opcode": "IMAD.SHL.U32",
+    "operands": "R31,R42,0x2,RZ"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R101,R101,R33,!P5"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R32,R32,0x4,0x1f"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R71,R33,R100,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R42,R6.reuse,R43"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R31,R31,0x6,RZ,0xe2,!PT"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R34,R34,0x4,0x1f"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R29,R19,0xff,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R109,R6.reuse,R109"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R33,R31.reuse,R8,RZ,0x3c,!PT"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R36,R36,0x4,0x1f"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R31,R31,0x1"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R27,R17,0xff,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R66,R6,R67"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R38,R38,0x4,0x1f"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R25,R16,0xff,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R101,R6.reuse,R101"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R15,R7,0xff,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R12,R12,0x4,0x1f"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R11,R23,0xff,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R70,R6,R71"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R9,R21,0xff,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "SHFL.BFLY",
+    "operands": "PT,R40,R40,0x4,0x1f"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R85,R85,R14,!P5"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R33,R33,0x4,R10.reuse"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R57,R14,R84,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R14,R6.reuse,R37"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R125,R125,R24,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R85,R6,R85"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R59,R24,R124,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R56,R6.reuse,R57"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R121,R121,R26,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R125,R6,R125"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R61,R26,R120,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R58,R6.reuse,R59"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R117,R117,R28,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R121,R6,R121"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R63,R28,R116,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R60,R6.reuse,R61"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R113,R113,R30,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R117,R6,R117"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R65,R30,R112,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R62,R6.reuse,R63"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R105,R105,R32,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R113,R6,R113"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R69,R32,R104,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R64,R6.reuse,R65"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R97,R97,R34,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R105,R6,R105"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R73,R34,R96,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R68,R6.reuse,R69"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R93,R93,R36,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R97,R6,R97"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R75,R36,R92,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R72,R6.reuse,R73"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R89,R89,R38,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R93,R6,R93"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R81,R38,R88,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R38,R6.reuse,R39"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R79,R79,R12,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R74,R6,R75"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R83,R12,R78,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R12,R6.reuse,R35"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R77,R77,R40,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R89,R6,R89"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R129,R40,R128,!P5"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R40,R6,R41"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P6,PT,R80,R29,PT"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R76,R6,R81"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P0,PT,R80,R27,PT"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R79,R6,R79"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P1,PT,R80,R25,PT"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R78,R6,R83"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P2,PT,R80,R15,PT"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R77,R6,R77"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P3,PT,R80,R11,PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R35,R8,0x20,R33"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P4,PT,R80,R9,PT"
+  },
+  {
+    "opcode": "FMUL",
+    "operands": "R80,R6,R129"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R31,R31,R8,RZ,0x3c,!PT"
+  },
+  {
+    "opcode": "IMAD.SHL.U32",
+    "operands": "R6,R8,0x20,RZ"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R127,R12,R127"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R84,RZ,RZ,UR4"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R123,R14,R123"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R31,R31,0x4,R10"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R8,RZ,0x7,R0"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R36,R6,0x100"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R38,R38,R119"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R34,R6,0x200"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R40,R40,R115"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R32,R6,0x300"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R42,R42,R111"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R30,R6,0x400"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R127,R127,512,512"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R28,R6,0x500"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R44,R44,R107"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R26,R6.reuse,0x600"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R123,R123,512,512"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R24,R6,0x700"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R46,R46,R103"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R14,R6,0x800"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R38,R38,512,512"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R12,R6,0x900"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R48,R48,R99"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R10,R6.reuse,0xb00"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R40,R40,512,512"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R6,R6,0xa00"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R50,R50,R95"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R37,R33,0x1,R36"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R42,R42,512,512"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R39,R33.reuse,0x1,R34"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R52,R52,R91"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R41,R33.reuse,0x1,R32"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R44,R44,512,512"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R43,R33.reuse,0x1,R30"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R54,R54,R87"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R45,R33,0x1,R28"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R46,R46,512,512"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R47,R33.reuse,0x1,R26"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R56,R56,R85"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R49,R33.reuse,0x1,R24"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R48,R48,512,512"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R51,R33.reuse,0x1,R14"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R58,R58,R125"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R53,R33,0x1,R12"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R50,R50,512,512"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R55,R33.reuse,0x1,R6"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R60,R60,R121"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R33,R33,0x1,R10.reuse"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R52,R52,512,512"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R10,R31.reuse,0x1,R10"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R62,R62,R117"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R36,R31,0x1,R36"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R54,R54,512,512"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R34,R31.reuse,0x1,R34"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R64,R64,R113"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R32,R31.reuse,0x1,R32"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R56,R56,512,512"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R30,R31.reuse,0x1,R30"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R66,R66,R109"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R28,R31,0x1,R28"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R58,R58,512,512"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R26,R31.reuse,0x1,R26"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R68,R68,R105"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R24,R31.reuse,0x1,R24"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R60,R60,512,512"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R67,R31.reuse,0x1,R14"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R70,R70,R101"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R69,R31,0x1,R12"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R62,R62,512,512"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R31,R31,0x1,R6"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R72,R72,R97"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R6,R8,0x3"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R64,R64,512,512"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R84,R84,0x15000"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R74,R74,R93"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R66,R66,512,512"
+  },
+  {
+    "opcode": "BAR.SYNC.DEFER_BLOCKING",
+    "operands": "R6,0x80"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R12,R35,0x4,R84.reuse"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R76,R76,R89"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R14,R37,0x4,R84"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R68,R68,512,512"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R39,R39,0x4,R84.reuse"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R78,R78,R79"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R41,R41,0x4,R84.reuse"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R70,R70,512,512"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R43,R43,0x4,R84.reuse"
+  },
+  {
+    "opcode": "F2FP.BF16.F32.PACK_AB",
+    "operands": "R77,R80,R77"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R45,R45,0x4,R84"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R72,R72,512,512"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R47,R47,0x4,R84.reuse"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R74,R74,512,512"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R49,R49,0x4,R84.reuse"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R76,R76,512,512"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R51,R51,0x4,R84"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R78,R78,512,512"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R53,R53,0x4,R84.reuse"
+  },
+  {
+    "opcode": "HMUL2.BF16_V2",
+    "operands": "R77,R77,512,512"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R55,R55,0x4,R84.reuse"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R33,R33,0x4,R84.reuse"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R12],R127"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R71,R31,0x4,R84"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R35,R36,0x4,R84.reuse"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R14],R123"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R37,R34,0x4,R84.reuse"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R57,R32,0x4,R84.reuse"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R39],R38"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R59,R30,0x4,R84.reuse"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R12,R10.reuse,0x4,R84"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R41],R40"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R10,R10,0xfffff500"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R61,R28,0x4,R84.reuse"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R43],R42"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R31,R10,0x4,R84.reuse"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R63,R26,0x4,R84.reuse"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R45],R44"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R65,R24,0x4,R84.reuse"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R67,R67,0x4,R84.reuse"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R47],R46"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R69,R69,0x4,R84"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R49],R48"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R51],R50"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R53],R52"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R55],R54"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R33],R56"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R31],R58"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R35],R60"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R37],R62"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R57],R64"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R59],R66"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R61],R68"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R63],R70"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R65],R72"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R67],R74"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R69],R76"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R71],R78"
+  },
+  {
+    "opcode": "STS",
+    "operands": "[R12],R77"
+  },
+  {
+    "opcode": "BAR.SYNC.DEFER_BLOCKING",
+    "operands": "R6,0x80"
+  },
+  {
+    "predicate": "@!P6",
+    "opcode": "BRA",
+    "operands": "0x72b0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R10,R8,0x1,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "ULDC.64",
+    "operands": "UR12,c[0x0][0x340]"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R31,R19,0xff,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R29,R10,0x60,R29"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R10,R29.reuse,R0,RZ,0x3c,!PT"
+  },
+  {
+    "opcode": "IMAD.SHL.U32",
+    "operands": "R29,R29,0x8,RZ"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R10,R29,0xfffffff8,R10,0xe2,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R29,RZ,0x4,R0"
+  },
+  {
+    "opcode": "LEA",
+    "operands": "R12,R10,UR4,0x4"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R10,R0,0x7,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LDS.128",
+    "operands": "R32[R12+0x15000]"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R10,R10,0x8,R29,0xf8,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R31,R31,0x100,R10"
+  },
+  {
+    "opcode": "IADD3",
+    "operands": "R31,P5,R82,R31,RZ"
+  },
+  {
+    "opcode": "IMAD.X",
+    "operands": "R10,RZ,RZ,RZ,P5"
+  },
+  {
+    "opcode": "LEA",
+    "operands": "R28,P5,R31,UR12,0x4"
+  },
+  {
+    "opcode": "LEA.HI.X",
+    "operands": "R29,R31,UR13,R10,0x4,P5"
+  },
+  {
+    "opcode": "STG.E.128",
+    "operands": "desc[UR28][R28.64],R32"
+  },
+  {
+    "opcode": "BSYNC",
+    "operands": "B0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BSSY",
+    "operands": "B0,0x7410",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x7400",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R10,R8,0x1,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "ULDC.64",
+    "operands": "UR12,c[0x0][0x340]"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R14,R0,0x7,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R17,0xff,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R27,R10,0x60,R27"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R10,R27.reuse,R0,RZ,0x3c,!PT"
+  },
+  {
+    "opcode": "IMAD.SHL.U32",
+    "operands": "R27,R27,0x8,RZ"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R10,R27,0xfffffff8,R10,0xe2,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R27,RZ,0x4,R0"
+  },
+  {
+    "opcode": "LEA",
+    "operands": "R10,R10,UR4,0x4"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R27,R14,0x8,R27,0xf8,!PT"
+  },
+  {
+    "opcode": "LDS.128",
+    "operands": "R28[R10+0x15000]"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R27,R12,0x100,R27"
+  },
+  {
+    "opcode": "IADD3",
+    "operands": "R27,P0,R82,R27,RZ"
+  },
+  {
+    "opcode": "IMAD.X",
+    "operands": "R12,RZ,RZ,RZ,P0"
+  },
+  {
+    "opcode": "LEA",
+    "operands": "R26,P0,R27,UR12,0x4"
+  },
+  {
+    "opcode": "LEA.HI.X",
+    "operands": "R27,R27,UR13,R12,0x4,P0"
+  },
+  {
+    "opcode": "STG.E.128",
+    "operands": "desc[UR28][R26.64],R28"
+  },
+  {
+    "opcode": "BSYNC",
+    "operands": "B0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BSSY",
+    "operands": "B0,0x7560",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "predicate": "@!P1",
+    "opcode": "BRA",
+    "operands": "0x7550",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R10,R8,0x1,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "ULDC.64",
+    "operands": "UR12,c[0x0][0x340]"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R14,R0,0x7,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R16,0xff,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R25,R10,0x60,R25"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R10,R25.reuse,R0,RZ,0x3c,!PT"
+  },
+  {
+    "opcode": "IMAD.SHL.U32",
+    "operands": "R25,R25,0x8,RZ"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R10,R25,0xfffffff8,R10,0xe2,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R25,RZ,0x4,R0"
+  },
+  {
+    "opcode": "LEA",
+    "operands": "R10,R10,UR4,0x4"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R25,R14,0x8,R25,0xf8,!PT"
+  },
+  {
+    "opcode": "LDS.128",
+    "operands": "R28[R10+0x15000]"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R25,R12,0x100,R25"
+  },
+  {
+    "opcode": "IADD3",
+    "operands": "R25,P0,R82,R25,RZ"
+  },
+  {
+    "opcode": "IMAD.X",
+    "operands": "R12,RZ,RZ,RZ,P0"
+  },
+  {
+    "opcode": "LEA",
+    "operands": "R24,P0,R25,UR12,0x4"
+  },
+  {
+    "opcode": "LEA.HI.X",
+    "operands": "R25,R25,UR13,R12,0x4,P0"
+  },
+  {
+    "opcode": "STG.E.128",
+    "operands": "desc[UR28][R24.64],R28"
+  },
+  {
+    "opcode": "BSYNC",
+    "operands": "B0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BSSY",
+    "operands": "B0,0x76b0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "predicate": "@!P2",
+    "opcode": "BRA",
+    "operands": "0x76a0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R10,R8,0x1,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "ULDC.64",
+    "operands": "UR12,c[0x0][0x340]"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R14,R0,0x7,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R12,R7,0xff,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R15,R10,0x60,R15"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R10,R15.reuse,R0,RZ,0x3c,!PT"
+  },
+  {
+    "opcode": "IMAD.SHL.U32",
+    "operands": "R15,R15,0x8,RZ"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R10,R15,0xfffffff8,R10,0xe2,!PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R15,RZ,0x4,R0"
+  },
+  {
+    "opcode": "LEA",
+    "operands": "R10,R10,UR4,0x4"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R15,R14,0x8,R15,0xf8,!PT"
+  },
+  {
+    "opcode": "LDS.128",
+    "operands": "R24[R10+0x15000]"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R15,R12,0x100,R15"
+  },
+  {
+    "opcode": "IADD3",
+    "operands": "R15,P0,R82,R15,RZ"
+  },
+  {
+    "opcode": "IMAD.X",
+    "operands": "R12,RZ,RZ,RZ,P0"
+  },
+  {
+    "opcode": "LEA",
+    "operands": "R14,P0,R15,UR12,0x4"
+  },
+  {
+    "opcode": "LEA.HI.X",
+    "operands": "R15,R15,UR13,R12,0x4,P0"
+  },
+  {
+    "opcode": "STG.E.128",
+    "operands": "desc[UR28][R14.64],R24"
+  },
+  {
+    "opcode": "BSYNC",
+    "operands": "B0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BSSY",
+    "operands": "B0,0x7800",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "predicate": "@!P3",
+    "opcode": "BRA",
+    "operands": "0x77f0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R10,R8,0x1,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "ULDC.64",
+    "operands": "UR12,c[0x0][0x340]"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R14,RZ,0x4,R0"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R11,R10,0x60,R11"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R10,R11.reuse,R0,RZ,0x3c,!PT"
+  },
+  {
+    "opcode": "IMAD.SHL.U32",
+    "operands": "R11,R11,0x8,RZ"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R10,R11,0xfffffff8,R10,0xe2,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R11,R0,0x7,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LEA",
+    "operands": "R12,R10,UR4,0x4"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R10,R23,0xff,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R11,R11,0x8,R14,0xf8,!PT"
+  },
+  {
+    "opcode": "LDS.128",
+    "operands": "R24[R12+0x15000]"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R11,R10,0x100,R11"
+  },
+  {
+    "opcode": "IADD3",
+    "operands": "R11,P0,R82,R11,RZ"
+  },
+  {
+    "opcode": "IMAD.X",
+    "operands": "R14,RZ,RZ,RZ,P0"
+  },
+  {
+    "opcode": "LEA",
+    "operands": "R10,P0,R11,UR12,0x4"
+  },
+  {
+    "opcode": "LEA.HI.X",
+    "operands": "R11,R11,UR13,R14,0x4,P0"
+  },
+  {
+    "opcode": "STG.E.128",
+    "operands": "desc[UR28][R10.64],R24"
+  },
+  {
+    "opcode": "BSYNC",
+    "operands": "B0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BSSY",
+    "operands": "B0,0x7960",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R26,R13,0x1,R2"
+  },
+  {
+    "predicate": "@!P4",
+    "opcode": "BRA",
+    "operands": "0x7950",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R8,R8,0x1,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "ULDC.64",
+    "operands": "UR12,c[0x0][0x340]"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R24,RZ,0x4,R0"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R9,R8,0x60,R9"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R8,R9.reuse,R0,RZ,0x3c,!PT"
+  },
+  {
+    "opcode": "IMAD.SHL.U32",
+    "operands": "R9,R9,0x8,RZ"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R8,R9,0xfffffff8,R8,0xe2,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R9,R0,0x7,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LEA",
+    "operands": "R10,R8,UR4,0x4"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R8,R21,0xff,RZ,0xc0,!PT"
+  },
+  {
+    "opcode": "LOP3.LUT",
+    "operands": "R9,R9,0x8,R24,0xf8,!PT"
+  },
+  {
+    "opcode": "LDS.128",
+    "operands": "R12[R10+0x15000]"
+  },
+  {
+    "opcode": "IMAD",
+    "operands": "R9,R8,0x100,R9"
+  },
+  {
+    "opcode": "IADD3",
+    "operands": "R9,P0,R82,R9,RZ"
+  },
+  {
+    "opcode": "IMAD.X",
+    "operands": "R24,RZ,RZ,RZ,P0"
+  },
+  {
+    "opcode": "LEA",
+    "operands": "R8,P0,R9,UR12,0x4"
+  },
+  {
+    "opcode": "LEA.HI.X",
+    "operands": "R9,R9,UR13,R24,0x4,P0"
+  },
+  {
+    "opcode": "STG.E.128",
+    "operands": "desc[UR28][R8.64],R12"
+  },
+  {
+    "opcode": "BSYNC",
+    "operands": "B0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BAR.SYNC.DEFER_BLOCKING",
+    "operands": "R6,0x80"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P0,PT,R26,R5,PT"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R9,RZ,0x4,R2"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R2,RZ,RZ,R26"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x28b0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "WARPSYNC.ALL",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "BAR.SYNC.DEFER_BLOCKING",
+    "operands": "0x0"
+  },
+  {
+    "opcode": "EXIT",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R13,RZ,RZ,UR4"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R7,RZ,RZ,R6"
+  },
+  {
+    "opcode": "SYNCS.PHASECHK.TRANS64.TRYWAIT",
+    "operands": "P0[R13+URZ],R7"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "NANOSLEEP.SYNCS",
+    "operands": "0x989680",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "SYNCS.PHASECHK.TRANS64",
+    "operands": "P0[R13+URZ],R7"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x7a10",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BRA",
+    "operands": "0x1950",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R13,RZ,RZ,UR4"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R7,RZ,RZ,R6"
+  },
+  {
+    "opcode": "SYNCS.PHASECHK.TRANS64.TRYWAIT",
+    "operands": "P0[R13+URZ],R7"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "NANOSLEEP.SYNCS",
+    "operands": "0x989680",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "SYNCS.PHASECHK.TRANS64",
+    "operands": "P0[R13+URZ],R7"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x7a80",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BRA",
+    "operands": "0x1d60",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R15,RZ,RZ,UR4"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R7,RZ,RZ,R6"
+  },
+  {
+    "opcode": "SYNCS.PHASECHK.TRANS64.TRYWAIT",
+    "operands": "P0[R15+URZ],R7"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "NANOSLEEP.SYNCS",
+    "operands": "0x989680",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "SYNCS.PHASECHK.TRANS64",
+    "operands": "P0[R15+URZ],R7"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x7af0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BRA",
+    "operands": "0x2250",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R25,RZ,RZ,R10"
+  },
+  {
+    "opcode": "ISETP.NE.AND",
+    "operands": "P5,PT,R13.reuse,RZ,PT"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R24,RZ,RZ,0x1"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P4,PT,R13.reuse,0x2,PT"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R27,RZ,RZ,RZ"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P3,PT,R13.reuse,0x4,PT"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R12,RZ,RZ,-0x1"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P2,PT,R13.reuse,0x8,PT"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P1,PT,R13,0x10,PT"
+  },
+  {
+    "opcode": "WARPSYNC.COLLECTIVE",
+    "operands": "R12,0x7c00",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "P0,R14,R25,R24,R27"
+  },
+  {
+    "opcode": "ENDCOLLECTIVE",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R24,RZ,RZ,0x2"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R3,RZ,RZ,R14"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R3,R3,RZ,P5"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R3,R3,0x1,R10"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R25,RZ,RZ,R3"
+  },
+  {
+    "opcode": "WARPSYNC.COLLECTIVE",
+    "operands": "R12,0x7c80",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "P0,R14,R25,R24,R27"
+  },
+  {
+    "opcode": "ENDCOLLECTIVE",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R24,RZ,RZ,0x4"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R4,RZ,RZ,R14"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R4,R4,RZ,P4"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R4,R3,0x1,R4"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R25,RZ,RZ,R4"
+  },
+  {
+    "opcode": "WARPSYNC.COLLECTIVE",
+    "operands": "R12,0x7d00",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "P0,R14,R25,R24,R27"
+  },
+  {
+    "opcode": "ENDCOLLECTIVE",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R24,RZ,RZ,0x8"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R8,RZ,RZ,R14"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R9,R8,RZ,P3"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R9,R4,0x1,R9"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R25,RZ,RZ,R9"
+  },
+  {
+    "opcode": "WARPSYNC.COLLECTIVE",
+    "operands": "R12,0x7d80",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "P0,R14,R25,R24,R27"
+  },
+  {
+    "opcode": "ENDCOLLECTIVE",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R24,RZ,RZ,0x10"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R8,RZ,RZ,R14"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R8,R8,RZ,P2"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R3,R9,0x1,R8"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R25,RZ,RZ,R3"
+  },
+  {
+    "opcode": "WARPSYNC.COLLECTIVE",
+    "operands": "R12,0x7e00",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "P0,R14,R25,R24,R27"
+  },
+  {
+    "opcode": "ENDCOLLECTIVE",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R8,RZ,RZ,R14"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R8,R8,RZ,P1"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R3,R3,0x1,R8"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R8,RZ,RZ,R10"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P0,PT,R22,R3,PT"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,P0,PT,PT,0x8,0x0"
+  },
+  {
+    "opcode": "WARPSYNC.COLLECTIVE",
+    "operands": "R12,0x7e90",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "VOTE.ANY",
+    "operands": "R4,PT,P0"
+  },
+  {
+    "opcode": "ENDCOLLECTIVE",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BRA",
+    "operands": "0x2b20",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R20,R20,0x20"
+  },
+  {
+    "opcode": "BSSY",
+    "operands": "B1,0x7fd0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R6,RZ,RZ,RZ"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R10,R20,0x1,R13"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R11,RZ,RZ,R3"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R14,RZ,RZ,0x1f"
+  },
+  {
+    "opcode": "ISETP.GT.U32.AND",
+    "operands": "P0,PT,R10,0x1ff,PT"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R12,RZ,RZ,-0x1"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "LEA",
+    "operands": "R10,R10,UR4,0x2"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "LDS",
+    "operands": "R10[R10+0x1b080]"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R6,RZ,RZ,R10"
+  },
+  {
+    "opcode": "VIADD",
+    "operands": "R8,R6,0x5f"
+  },
+  {
+    "opcode": "IMAD.WIDE.U32",
+    "operands": "R8,R8,-0x55555555,RZ"
+  },
+  {
+    "opcode": "SHF.R.U32.HI",
+    "operands": "R15,RZ,0x6,R9"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R9,RZ,RZ,0x1f"
+  },
+  {
+    "opcode": "WARPSYNC.COLLECTIVE",
+    "operands": "R12,0x7fc0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "SHFL.IDX",
+    "operands": "P0,R10,R11,R9,R14"
+  },
+  {
+    "opcode": "ENDCOLLECTIVE",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BSYNC",
+    "operands": "B1",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R25,RZ,RZ,R15"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R24,RZ,RZ,0x1"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R27,RZ,RZ,RZ"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R12,RZ,RZ,-0x1"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R3,RZ,RZ,R10"
+  },
+  {
+    "opcode": "WARPSYNC.COLLECTIVE",
+    "operands": "R12,0x8050",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "P0,R14,R25,R24,R27"
+  },
+  {
+    "opcode": "ENDCOLLECTIVE",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R22,R22,0x1,-R3"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R24,RZ,RZ,0x2"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R4,RZ,RZ,R14"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R4,R4,RZ,P5"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R4,R4,0x1,R15"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R25,RZ,RZ,R4"
+  },
+  {
+    "opcode": "WARPSYNC.COLLECTIVE",
+    "operands": "R12,0x80e0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "P0,R14,R25,R24,R27"
+  },
+  {
+    "opcode": "ENDCOLLECTIVE",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R24,RZ,RZ,0x4"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R8,RZ,RZ,R14"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R9,R8,RZ,P4"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R9,R4,0x1,R9"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R25,RZ,RZ,R9"
+  },
+  {
+    "opcode": "WARPSYNC.COLLECTIVE",
+    "operands": "R12,0x8160",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "P0,R14,R25,R24,R27"
+  },
+  {
+    "opcode": "ENDCOLLECTIVE",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R24,RZ,RZ,0x8"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R8,RZ,RZ,R14"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R8,R8,RZ,P3"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R8,R9,0x1,R8"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R25,RZ,RZ,R8"
+  },
+  {
+    "opcode": "WARPSYNC.COLLECTIVE",
+    "operands": "R12,0x81e0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "P0,R14,R25,R24,R27"
+  },
+  {
+    "opcode": "ENDCOLLECTIVE",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R24,RZ,RZ,0x10"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R10,RZ,RZ,R14"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R11,R10,RZ,P2"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R11,R8,0x1,R11"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R25,RZ,RZ,R11"
+  },
+  {
+    "opcode": "WARPSYNC.COLLECTIVE",
+    "operands": "R12,0x8260",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "SHFL.UP",
+    "operands": "P0,R14,R25,R24,R27"
+  },
+  {
+    "opcode": "ENDCOLLECTIVE",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R10,RZ,RZ,R14"
+  },
+  {
+    "opcode": "SEL",
+    "operands": "R10,R10,RZ,P1"
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R3,R11,0x1,R10"
+  },
+  {
+    "opcode": "ISETP.GE.U32.AND",
+    "operands": "P0,PT,R22,R3,PT"
+  },
+  {
+    "opcode": "PLOP3.LUT",
+    "operands": "P0,PT,P0,PT,PT,0x8,0x0"
+  },
+  {
+    "opcode": "WARPSYNC.COLLECTIVE",
+    "operands": "R12,0x82e0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "VOTE.ANY",
+    "operands": "R4,PT,P0"
+  },
+  {
+    "opcode": "ENDCOLLECTIVE",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BRA",
+    "operands": "0x2d30",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BSSY",
+    "operands": "B1,0x8370",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R11,RZ,RZ,R10"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R14,RZ,RZ,0x1f"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R12,RZ,RZ,-0x1"
+  },
+  {
+    "opcode": "WARPSYNC.COLLECTIVE",
+    "operands": "R12,0x8360",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "SHFL.IDX",
+    "operands": "P0,R10,R11,R9,R14"
+  },
+  {
+    "opcode": "ENDCOLLECTIVE",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BSYNC",
+    "operands": "B1",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R11,RZ,RZ,R6"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R14,RZ,RZ,0x1f"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R12,RZ,RZ,-0x1"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R3,RZ,RZ,R10"
+  },
+  {
+    "opcode": "WARPSYNC.COLLECTIVE",
+    "operands": "R12,0x83e0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "SHFL.IDX",
+    "operands": "P0,R10,R11,R9,R14"
+  },
+  {
+    "opcode": "ENDCOLLECTIVE",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.IADD",
+    "operands": "R22,R22,0x1,-R3"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R11,RZ,RZ,R8"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R4,RZ,RZ,R10"
+  },
+  {
+    "opcode": "WARPSYNC.COLLECTIVE",
+    "operands": "R12,0x8440",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "SHFL.IDX",
+    "operands": "P0,R10,R11,R9,R14"
+  },
+  {
+    "opcode": "ENDCOLLECTIVE",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R8,RZ,RZ,R10"
+  },
+  {
+    "opcode": "BRA",
+    "operands": "0x2df0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R8,RZ,RZ,R12.reuse"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R9,RZ,RZ,R12"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R13,RZ,RZ,UR7"
+  },
+  {
+    "opcode": "SYNCS.PHASECHK.TRANS64.TRYWAIT",
+    "operands": "P0[R13+URZ],R9"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "NANOSLEEP.SYNCS",
+    "operands": "0x989680",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "SYNCS.PHASECHK.TRANS64",
+    "operands": "P0[R13+URZ],R9"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x8480",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BRA",
+    "operands": "0x2ec0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R8,RZ,RZ,R76.reuse"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R9,RZ,RZ,R76"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R11,RZ,RZ,UR9"
+  },
+  {
+    "opcode": "SYNCS.PHASECHK.TRANS64.TRYWAIT",
+    "operands": "P0[R11+URZ],R9"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "NANOSLEEP.SYNCS",
+    "operands": "0x989680",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "SYNCS.PHASECHK.TRANS64",
+    "operands": "P0[R11+URZ],R9"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x8500",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BRA",
+    "operands": "0x3820",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R8,RZ,RZ,R76.reuse"
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R9,RZ,RZ,R76"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R11,RZ,RZ,UR6"
+  },
+  {
+    "opcode": "SYNCS.PHASECHK.TRANS64.TRYWAIT",
+    "operands": "P0[R11+URZ],R9"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "NANOSLEEP.SYNCS",
+    "operands": "0x989680",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "SYNCS.PHASECHK.TRANS64",
+    "operands": "P0[R11+URZ],R9"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x8580",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BRA",
+    "operands": "0x4290",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R77,RZ,RZ,R76"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R9,RZ,RZ,UR11"
+  },
+  {
+    "opcode": "SYNCS.PHASECHK.TRANS64.TRYWAIT",
+    "operands": "P0[R9+URZ],R77"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "NANOSLEEP.SYNCS",
+    "operands": "0x989680",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "SYNCS.PHASECHK.TRANS64",
+    "operands": "P0[R9+URZ],R77"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x85f0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BRA",
+    "operands": "0x4d00",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "IMAD.MOV.U32",
+    "operands": "R9,RZ,RZ,R8"
+  },
+  {
+    "opcode": "IMAD.U32",
+    "operands": "R11,RZ,RZ,UR7"
+  },
+  {
+    "opcode": "SYNCS.PHASECHK.TRANS64.TRYWAIT",
+    "operands": "P0[R11+URZ],R9"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "NANOSLEEP.SYNCS",
+    "operands": "0x989680",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "SYNCS.PHASECHK.TRANS64",
+    "operands": "P0[R11+URZ],R9"
+  },
+  {
+    "predicate": "@!P0",
+    "opcode": "BRA",
+    "operands": "0x8660",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BRA",
+    "operands": "0x5820",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "BRA",
+    "operands": "0x86c0",
+    "other-attributes": {
+      "control-flow": "True"
+    }
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "NOP"
+  },
+  {
+    "opcode": "NOP"
+  }
+]
