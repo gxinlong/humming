@@ -204,3 +204,7 @@ The evidence supports software dependencies, operand lifetimes, scalar work and 
 ## 2026-12-06 follow-up: wait-bound B lifetime
 
 The [first new attempt](experiments/20261206_wait_operand_lifetime/REPORT.md) binds current B operands to the wait asm, with and without a next-conversion predicate and at two allocator levels. All four variants retain 16 static WARPGROUP.DEPBAR instructions versus 4 in the control. They are rejected at the requested SASS gate; no new correctness, timing or utilization result is claimed. Production remains unchanged and the other requested lifetime, release and delayed-scale investigations remain pending.
+
+## 2026-12-06 completed follow-up
+
+The [five-attempt follow-up](FOLLOWUP_20261206.md) tests actual B lifetime, early scale prefetch, release before next-ready, no-spill 64-wide dual partials, and stage depth to shared-memory capacity. The newly retained explicit configuration uses eight stages on the original 96x128x128 tile, measuring about 1.245 ms with Tensor/DRAM activity 54.76%/62.04%. The other attempts are documented with their limitations; the 80% / 0.8 ms target remains unmet.

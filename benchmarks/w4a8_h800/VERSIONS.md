@@ -28,3 +28,13 @@ The consolidated-history commit adds README, HISTORY, WORKFLOW, this index, arch
 
 - `3b806fa`: consolidated historical records and per-attempt versioning workflow.
 - `experiments/20261206_wait_operand_lifetime`: first new SASS-gated attempt; retrieve its commit with `git log --oneline -- benchmarks/w4a8_h800/experiments/20261206_wait_operand_lifetime`.
+
+## Completed overlap/depth follow-up
+
+- `248351aa593d04a5e2f0db02be7ca161bbcff92c`: `20261206_direct_b_pingpong`.
+- `7f95b1d918880c84d8d0b9f3413abacb3efb1502`: `20261206_real_b_lifetime`.
+- `f66edfdb1d08f0af758f067594d170bf48575810`: `20261206_release_before_ready`.
+- `8ae3e39b733564ef023c5bd05c8e34dd15488751`: `20261206_dual_partial_64`.
+- `787a928d65f168bc310534bffc8803d0cdc283e3`: `20261206_pipeline_depth`.
+
+The subsequent promotion commit updates only explicit recommendation/configuration and records; use `git log --oneline -- benchmarks/w4a8_h800/configs/recommended_tuning.json` to locate it.

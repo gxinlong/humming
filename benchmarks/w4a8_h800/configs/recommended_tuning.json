@@ -10,7 +10,7 @@
     16,
     128
   ],
-  "num_stages": 4,
+  "num_stages": 8,
   "num_ctas_per_sm": 1,
   "use_warp_spec": true,
   "use_tma": true,
