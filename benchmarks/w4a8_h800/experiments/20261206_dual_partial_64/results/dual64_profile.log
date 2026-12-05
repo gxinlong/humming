@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/gxl-workspace/humming_followup_tools_20261206/profile.py", line 42, in <module>
+    raise RuntimeError(f'NCU failed for {name}: {out}/collect.log')
+RuntimeError: NCU failed for control96: /gxl-workspace/humming_overlap_followup_20261206/profile/dual64_control96/collect.log

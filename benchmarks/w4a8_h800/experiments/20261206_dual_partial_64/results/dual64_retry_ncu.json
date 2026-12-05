@@ -1,0 +1,62 @@
+[
+  {
+    "name": "control96",
+    "profile": "/gxl-workspace/humming_overlap_followup_20261206/profile/dual64_retry_control96",
+    "metrics": {
+      "gpu__time_duration.sum": 1328384.0,
+      "sm__cycles_elapsed.avg": 1875479.4696969697,
+      "sm__cycles_elapsed.avg.per_second": 1411850390.9238367,
+      "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 52.49481375045549,
+      "dram__cycles_active.avg.pct_of_peak_sustained_elapsed": 58.29912698500303,
+      "dram__bytes_read.sum": 2428763648.0,
+      "dram__bytes_write.sum": 167281664.0,
+      "smsp__issue_active.avg.per_cycle_active": 0.5406562131700802,
+      "smsp__warps_eligible.avg.per_cycle_active": 0.8568094687307192,
+      "smsp__inst_executed.sum": 523103168.0,
+      "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+      "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+      "launch__registers_per_thread": 168.0,
+      "launch__shared_mem_per_block": 116736.0
+    }
+  },
+  {
+    "name": "single64_s4",
+    "profile": "/gxl-workspace/humming_overlap_followup_20261206/profile/dual64_retry_single64_s4",
+    "metrics": {
+      "gpu__time_duration.sum": 1495168.0,
+      "sm__cycles_elapsed.avg": 2162236.090909091,
+      "sm__cycles_elapsed.avg.per_second": 1446149256.0763009,
+      "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 40.41248488114668,
+      "dram__cycles_active.avg.pct_of_peak_sustained_elapsed": 51.24328245322847,
+      "dram__bytes_read.sum": 2400618240.0,
+      "dram__bytes_write.sum": 167754240.0,
+      "smsp__issue_active.avg.per_cycle_active": 0.5452795814483493,
+      "smsp__warps_eligible.avg.per_cycle_active": 0.8878691853054154,
+      "smsp__inst_executed.sum": 617498192.0,
+      "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+      "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+      "launch__registers_per_thread": 168.0,
+      "launch__shared_mem_per_block": 92160.0
+    }
+  },
+  {
+    "name": "dual64_plain_r10_s4",
+    "profile": "/gxl-workspace/humming_overlap_followup_20261206/profile/dual64_retry_dual64_plain_r10_s4",
+    "metrics": {
+      "gpu__time_duration.sum": 1548544.0,
+      "sm__cycles_elapsed.avg": 2218531.5,
+      "sm__cycles_elapsed.avg.per_second": 1432656417.8996527,
+      "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 39.387014939086214,
+      "dram__cycles_active.avg.pct_of_peak_sustained_elapsed": 49.211281249901376,
+      "dram__bytes_read.sum": 2386654464.0,
+      "dram__bytes_write.sum": 167963648.0,
+      "smsp__issue_active.avg.per_cycle_active": 0.47451692247398725,
+      "smsp__warps_eligible.avg.per_cycle_active": 0.8178752858128817,
+      "smsp__inst_executed.sum": 550925840.0,
+      "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+      "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+      "launch__registers_per_thread": 168.0,
+      "launch__shared_mem_per_block": 92160.0
+    }
+  }
+]

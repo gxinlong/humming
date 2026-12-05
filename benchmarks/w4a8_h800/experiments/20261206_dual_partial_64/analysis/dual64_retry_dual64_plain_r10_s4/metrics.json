@@ -1,0 +1,16 @@
+{
+  "gpu__time_duration.sum": 1548544.0,
+  "sm__cycles_elapsed.avg": 2218531.5,
+  "sm__cycles_elapsed.avg.per_second": 1432656417.8996527,
+  "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 39.387014939086214,
+  "dram__cycles_active.avg.pct_of_peak_sustained_elapsed": 49.211281249901376,
+  "dram__bytes_read.sum": 2386654464.0,
+  "dram__bytes_write.sum": 167963648.0,
+  "smsp__issue_active.avg.per_cycle_active": 0.47451692247398725,
+  "smsp__warps_eligible.avg.per_cycle_active": 0.8178752858128817,
+  "smsp__inst_executed.sum": 550925840.0,
+  "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+  "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+  "launch__registers_per_thread": 168.0,
+  "launch__shared_mem_per_block": 92160.0
+}
