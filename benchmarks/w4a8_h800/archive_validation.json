@@ -1,0 +1,46 @@
+{
+  "counts": {
+    "json": 343,
+    "python": 69,
+    "patches": 122,
+    "files": 689
+  },
+  "source_hashes_unchanged": true,
+  "fixture_copies_checked": 5,
+  "largest_files": [
+    [
+      556838,
+      "stages/05_stage_timing/analysis/probe_sass_audit.json"
+    ],
+    [
+      491701,
+      "stages/01_baseline_buckets/candidate_index.json"
+    ],
+    [
+      484916,
+      "stages/04_overlap/source_overlays.json"
+    ],
+    [
+      399850,
+      "stages/01_baseline_buckets/candidates.jsonl"
+    ],
+    [
+      205624,
+      "stages/03_dispatch/source_overlays.json"
+    ],
+    [
+      167416,
+      "stages/05_stage_timing/analysis/forced_disasm.json"
+    ],
+    [
+      162058,
+      "stages/04_overlap/candidate_index.json"
+    ],
+    [
+      161805,
+      "stages/05_stage_timing/candidate_index.json"
+    ]
+  ],
+  "validation": "Archive/static integrity only; GPU benchmarks were not rerun.",
+  "phase": "Before retrospective commits and final index creation"
+}

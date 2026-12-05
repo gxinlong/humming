@@ -1,0 +1,10 @@
+# Requested next fixed-tile experiments
+
+Requested on 2026-12-06, after the historical archive was prepared. Status: planned, not yet measured or accepted. Each attempt must follow WORKFLOW.md and receive its own current-branch commit, including rejected outcomes.
+
+1. Resolve the forced-prefetch R72..R75 reuse: separate the next B register buffer from all still-live current WGMMA operands, with explicit inline-PTX/compiler lifetime constraints. Inspect the resulting SASS first; require conversion to move before current MMA completion without new DEPBAR serialization. Then run correctness and same-device paired timing.
+2. Prefetch next raw B and scale as soon as their TMA completion permits. Keep the added register set small. Preserve the current scale through its last FFMA and current B through its last asynchronous read. Measure actual overlap, allocation, spills and instruction issue rather than source order alone.
+3. Release the current shared slot after current MMA and all other current-slot reads are complete. Do not make next-stage TMA readiness, next conversion or next-scale loading a release prerequisite. Validate all participating consumers and reuse phases, then test whether producer refill starts earlier without corrupting operands.
+4. Compare delayed scale promotion with two rotating partial accumulators. Issue the first group without immediate promotion; in the next iteration overlap new MMA with previous-group scale/accumulation where disjoint destinations and operand lifetime permit. Audit the register requirement before implementation: previous partial plus its scale, a writable current MMA destination, persistent final accumulator and B buffers must coexist. Scheduling notation alone cannot remove simultaneously live values. Consider when each register set can safely be reused.
+
+Keep CTA 96x128x128, four stages, one CTA/SM, one complete-call kernel and one stream. Preserve original-Humming correctness and the explicit vector-output control. Target remains at least 80% DRAM or Tensor Core utilization, or at most 0.8 ms. No target achievement or improvement is claimed by this plan.

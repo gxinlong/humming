@@ -1,0 +1,25 @@
+# Retrospective version index
+
+Created on 2026-12-06 on `feat/0.1.18-dev`; measurements were made on 2026-12-05. These commits split previously uncommitted work by implementation and investigation stage; they do not reconstruct nonexistent historical Git checkpoints.
+
+Original base: `bb9f595d3bcecb6c241536aa0795528ffbfb7410`.
+
+| Commit | Content |
+|---|---|
+| `55c11044cef5c7f7dcc440fcc08d2498e5ffff85` | feat(gemm): version opt-in expert bucket dispatch and baseline evidence |
+| `c84b73ab4e1f8b131ada4e21ebaf4787e02f5b16` | perf(dequant): use packed IMAD for UInt4 to FP8 mapping |
+| `6acdf8e03bcf939d53e0c51462b7c4012559809b` | perf(wgmma): interleave K32 conversion with MMA issue |
+| `f1572a426aa872249156b086e753a19d97223bb5` | docs(bench): archive dual-group dispatch and SASS controls |
+| `97fc0387ea57244b6e09e3e1e5f163b6d7b0899f` | docs(bench): archive fixed-tile role and overlap experiments |
+| `41842a8e17d454761bf2d884e4eebcc94f6ed0b4` | perf(bench): select vector output for the fixed-tile W4A8 workload |
+
+The consolidated-history commit adds README, HISTORY, WORKFLOW, this index, archive metadata and the scoped AGENTS rule. Find its actual hash with `git log --oneline -- benchmarks/w4a8_h800/VERSIONS.md`; a document cannot contain its own final commit hash. No push was performed.
+
+## Installed source fingerprints at archival
+
+- `humming/config/config.py`: `974b78d17049776bf8e65a8792ad51dc2ef2be121ec295553035ba9901bc180f`
+- `humming/include/humming/datatype/dequant_single.cuh`: `a107d41a1e6560315ae2c2b7e9776819db6f4f0ac8808eac2e0aec2c7e8bab0d`
+- `humming/include/humming/mma/wgmma.cuh`: `51ae6c236de93293fd799ab92f68310eee60025177e1d9ab7661e5873b82ac34`
+- `humming/include/humming/scheduler.cuh`: `f6d8593599b9ac699c511f5638c820a5eb08e9a55e28f6244847af5cef96225b`
+- `humming/ops/__init__.py`: `6c4902c6de28effb4d95677282b55d2ad60c60db4685517a686a02a012f8fb2e`
+- `humming/ops/gemm.py`: `5aaccecbad9c11c78f50e417bf168218a4477e94efaaf3e75d9c50db3c9108d0`

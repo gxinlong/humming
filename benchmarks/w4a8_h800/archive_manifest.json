@@ -1,0 +1,44 @@
+{
+  "archived_on": "2026-12-06",
+  "measurement_date": "2026-12-05",
+  "base_commit": "bb9f595d3bcecb6c241536aa0795528ffbfb7410",
+  "branch": "feat/0.1.18-dev",
+  "stages": {
+    "01_baseline_buckets": {
+      "candidate_records": 250,
+      "source_roots": 15,
+      "patches": 15,
+      "missing_source_roots": [],
+      "profiles": 8
+    },
+    "02_fixed_tile": {
+      "candidate_records": 84,
+      "source_roots": 14,
+      "patches": 13,
+      "missing_source_roots": [],
+      "profiles": 6
+    },
+    "03_dispatch": {
+      "candidate_records": 67,
+      "source_roots": 24,
+      "patches": 23,
+      "missing_source_roots": [],
+      "profiles": 8
+    },
+    "04_overlap": {
+      "candidate_records": 99,
+      "source_roots": 56,
+      "patches": 55,
+      "missing_source_roots": [],
+      "profiles": 9
+    },
+    "05_stage_timing": {
+      "candidate_records": 99,
+      "source_roots": 17,
+      "patches": 16,
+      "missing_source_roots": [],
+      "profiles": 30
+    }
+  },
+  "raw_results_policy": "Historical records include failed, contaminated, diagnostic and duplicate runs. Only curated HISTORY.md rows are promoted performance claims."
+}
