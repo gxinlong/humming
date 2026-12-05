@@ -1,0 +1,376 @@
+{
+  "workspace": "/gxl-workspace/humming_fixedtile_20261205",
+  "ncu_reports": [
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_fixedtile_20261205/profile/base-full/reports/full.ncu-rep",
+      "size": 4045939,
+      "sha256": "f96eb4e450402095c3f47971f733fb9868e755e6a6220cd7ca0059916191056a"
+    },
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_fixedtile_20261205/profile/base_verified/reports/full.ncu-rep",
+      "size": 4041041,
+      "sha256": "b781956ec5f297c5a0d26871f2a19db4e4350eb6686b46c6493206818850579e"
+    },
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_fixedtile_20261205/profile/final_verified/reports/full.ncu-rep",
+      "size": 3825706,
+      "sha256": "ba198d9f2eb4733907fdd4bc390200d75461127dd58ddc4f0455f7e1ef214cf0"
+    },
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_fixedtile_20261205/profile/imad-full/reports/full.ncu-rep",
+      "size": 3913747,
+      "sha256": "196add735f35b1bace5b0c6e777aaa27a610080bfc6dbf9bf3b32407aaedd2f3"
+    },
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_fixedtile_20261205/profile/imad_dual_p24_usage0-full/reports/full.ncu-rep",
+      "size": 6833362,
+      "sha256": "9ea977898e3072538f76da9114e93d77f59f6577fcfde956e31251bf4ac7b1d1"
+    },
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_fixedtile_20261205/profile/imad_slab-full/reports/full.ncu-rep",
+      "size": 3818487,
+      "sha256": "b2c0b5d0d399b67e944b097483f0556a357eea2c95f8ba5a26a8e4a07d4dd29f"
+    }
+  ],
+  "candidate_cubins": [
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/b0e4661c5ac948fb00b19ece4462537f/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/0ecede55804c70d7ce8d60a2b2788952/kernel.cubin",
+      "sha256": "3ede2a951eb05136906c8a46032a88d44a738e9a05de9faba087c309ca46562e"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/f0ae94e052cda41eb03a245637561b0a/kernel.cubin",
+      "sha256": "e945125c90f9576eb3c7f8adf58f3c4c3745bb2e6c9e46ef8201837b724337f9"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/8fcb150f9ac4c7f0a901615bab82c927/kernel.cubin",
+      "sha256": "7c8a44b72168145eb44f43a57b939722c9899f2efa4b3cd0208f156de95f2209"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/9663ddf986ba39e6f36ed94859cc3804/kernel.cubin",
+      "sha256": "5143eae11c11878d81d5504773ae520f65ef1ef75fb53be5f2a67cfbe32687e6"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/02cde2c3b671ecb31a7bae1ea53ead74/kernel.cubin",
+      "sha256": "44bd07dfd15dd890a9441a1d719fc20a47fdd7cdcb73b68afdb76e24c9fa0d28"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/3a949f8cb7f084c8a98a517336b16944/kernel.cubin",
+      "sha256": "6420ce961790beefb53400c4c605b1bfdab488738ac8abf56a4d1cdfd1fbf618"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/70aad9bb8ed21fc2d14739d90852cb39/kernel.cubin",
+      "sha256": "65ee7bb746d0a435893dd6dd181b85fb443d809e6c1411ed139dc43cb0beb3f4"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/0ecede55804c70d7ce8d60a2b2788952/kernel.cubin",
+      "sha256": "3ede2a951eb05136906c8a46032a88d44a738e9a05de9faba087c309ca46562e"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/f0ae94e052cda41eb03a245637561b0a/kernel.cubin",
+      "sha256": "e945125c90f9576eb3c7f8adf58f3c4c3745bb2e6c9e46ef8201837b724337f9"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/8fcb150f9ac4c7f0a901615bab82c927/kernel.cubin",
+      "sha256": "7c8a44b72168145eb44f43a57b939722c9899f2efa4b3cd0208f156de95f2209"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/9663ddf986ba39e6f36ed94859cc3804/kernel.cubin",
+      "sha256": "5143eae11c11878d81d5504773ae520f65ef1ef75fb53be5f2a67cfbe32687e6"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/02cde2c3b671ecb31a7bae1ea53ead74/kernel.cubin",
+      "sha256": "44bd07dfd15dd890a9441a1d719fc20a47fdd7cdcb73b68afdb76e24c9fa0d28"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/3a949f8cb7f084c8a98a517336b16944/kernel.cubin",
+      "sha256": "6420ce961790beefb53400c4c605b1bfdab488738ac8abf56a4d1cdfd1fbf618"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/70aad9bb8ed21fc2d14739d90852cb39/kernel.cubin",
+      "sha256": "65ee7bb746d0a435893dd6dd181b85fb443d809e6c1411ed139dc43cb0beb3f4"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/2f5516789a0c8445c5ddee5c079ad5ad/kernel.cubin",
+      "sha256": "d149e647c6edf9e6b515ed18c28c8d73e6869267dabfc4ba171f9be5d54aa1a6"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/ba183fafeea8c29c8aae718df7470b73/kernel.cubin",
+      "sha256": "1bdc686d90bfded8ad55320023430d5746761466eca2947c51df9187b6c2139c"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/b95e9f6045e746fd412527e7db8cea91/kernel.cubin",
+      "sha256": "39eddfa8457a83b33a1c846bb0a76bcbe41901e2e270a332294f661cc629d2de"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/6d112993e29c521c8a2415f83c6b30b9/kernel.cubin",
+      "sha256": "42f64ffd90c80580763898cf1ae79413d2b9f81df95ef65203943e465ed88a6d"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/5c647c4ded5285f7c5f85d09f984f305/kernel.cubin",
+      "sha256": "e885c88482cd754933d3c0f5dac2a223b7ba6da3ab6f1c3f215b5bc4d755e4c1"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/0ecede55804c70d7ce8d60a2b2788952/kernel.cubin",
+      "sha256": "3ede2a951eb05136906c8a46032a88d44a738e9a05de9faba087c309ca46562e"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/6d32915ffc972bde286436e371d0a403/kernel.cubin",
+      "sha256": "8cd3e43c4f75dc38c3d341c7cba8441844606bedc46b6cee747649341308c79f"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/ee221f8db1293cc2309df084d67a29b7/kernel.cubin",
+      "sha256": "0276f1c79192d9bc30b5314967930fb09bc05ba8b07ece9dffd8abdfd82b5a6b"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/5efe7012e973655de47e48fcc6c013c9/kernel.cubin",
+      "sha256": "0d6b0fd344c554e0b3c5f6c4373e60a9851a10ee5dfe0a9e2684939141e5c79a"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/474d7ce2e2faf501a3953a4e67bcae40/kernel.cubin",
+      "sha256": "de1632fca6b2c829b2fa855fc2e47f6e6216cd08db0af9b17b629dfd543ba611"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/46e9c73db6b50f90704bb287b7101e22/kernel.cubin",
+      "sha256": "4f1ccdfd5ab1b6f1f2df7798526d66336c38f721f9c2183a5f276c3f40b30433"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/c26b916022085f34c17e0a049e365b80/kernel.cubin",
+      "sha256": "f6e1bc3d5298eaaa6036f87534e980df9f099224dac39aef5aac4e177603b646"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/b0e4661c5ac948fb00b19ece4462537f/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/b0e4661c5ac948fb00b19ece4462537f/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache_installed/c2235bc2d8f904681485cc088d785410/kernel.cubin",
+      "sha256": "4ef601601deb7a03cb7edc646f50e7516226e4196003e12524f20b539d866f73"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache_installed/f27156475a25d2c06845c50922a9b9e0/kernel.cubin",
+      "sha256": "134cb5ed384c530d2b0ed92f5b269ce0ecf62a9d8f697ab5821e631920962e82"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache_installed/c2235bc2d8f904681485cc088d785410/kernel.cubin",
+      "sha256": "4ef601601deb7a03cb7edc646f50e7516226e4196003e12524f20b539d866f73"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache_installed/f27156475a25d2c06845c50922a9b9e0/kernel.cubin",
+      "sha256": "134cb5ed384c530d2b0ed92f5b269ce0ecf62a9d8f697ab5821e631920962e82"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/d29ea0973842636b09867538553ae820/kernel.cubin",
+      "sha256": "4b0ff2f5804631465b4413f5ff84927cd2a876396de439801fc15523ab9c6e1e"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/ff277065ed5c78be34feec16763dbd05/kernel.cubin",
+      "sha256": "9f56d4f0d16b3c81fcf53d584bb8c7df9f11b93dc941f535a3a59dd2629dfa60"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/99514efe27da7a7c928ea5adbed111f2/kernel.cubin",
+      "sha256": "acf42076cc4422516269c1bd2e3a2dcb408bb9b1ca459a8b103e93f3ea65bdc2"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/eaeb6634669d6dc69da684559195a26f/kernel.cubin",
+      "sha256": "643cf500adafe7f3d00dfb4cd39aa45e7465a62a1e66c3f95501940f32b7806f"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/2f5516789a0c8445c5ddee5c079ad5ad/kernel.cubin",
+      "sha256": "d149e647c6edf9e6b515ed18c28c8d73e6869267dabfc4ba171f9be5d54aa1a6"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/83e334ab1c193bfab02cf29040d897c6/kernel.cubin",
+      "sha256": "2e36ab6290adf11710435c029e941709013da6071cdfd7743d663edb075eaa72"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/ba183fafeea8c29c8aae718df7470b73/kernel.cubin",
+      "sha256": "1bdc686d90bfded8ad55320023430d5746761466eca2947c51df9187b6c2139c"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/b0e4661c5ac948fb00b19ece4462537f/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/b0e4661c5ac948fb00b19ece4462537f/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/b0e4661c5ac948fb00b19ece4462537f/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/0ecede55804c70d7ce8d60a2b2788952/kernel.cubin",
+      "sha256": "3ede2a951eb05136906c8a46032a88d44a738e9a05de9faba087c309ca46562e"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/4e2462af4a0dd4d6438f0f3868ae49c1/kernel.cubin",
+      "sha256": "566eb8e9ca489b5b9ca3d27c60448e256d25f9fc1eba84d73af50f98d30889d9"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/386d3a6c47a77a8216c9ba3ab5294540/kernel.cubin",
+      "sha256": "8e681772ea1ea897fe3b9ef425879c9a28b0921694aec72f9ffcea5783d655ca"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/7229a3ad384e68f87092b891f0cbe5af/kernel.cubin",
+      "sha256": "da6da186984f159af932379e679343e1afeb345aba283aeb53f0a4284d8e79eb"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/910c0ceb9b0e73893efedc1c8fc9a27f/kernel.cubin",
+      "sha256": "f41f3c1eb9e638a81100aeec7087c43c10e619fbb910940b41d184312cfb5dd6"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/d4956705aada9fa5c137c818ee7a9406/kernel.cubin",
+      "sha256": "f264a4dc842d836c16bab5bd88e13d23f1cc17a69c80746b13b0c5c154255425"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/10e9562917a6ce394a35d94fcd20716f/kernel.cubin",
+      "sha256": "15a01992984715d870251db82364b5d385117aec30d70502f5e5a17ea0561e9c"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/ba7bdfd7054d02d81162f68b229fa990/kernel.cubin",
+      "sha256": "a200e56bbfaafa6935d81cb7e66b2eb5648a9805133be7d9b79e3cf66e874bbd"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/6be38d9ba3a2441c477c31053772c95c/kernel.cubin",
+      "sha256": "6c77c2ec3713ac0a4ad2a67d9d06582ea3328ed6a893006e54636f04a294de1a"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/a6145acc7516d1611ba479d79d48e0aa/kernel.cubin",
+      "sha256": "8dc9610f3a1b23acebb10cce3e4bcce262c5d60f8d737d3d2a8e64f91fc9d150"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/cd6f9630eee44fa3205985fd8791d5e1/kernel.cubin",
+      "sha256": "6df7c5d17ca110099fe9d152ecb0c93910d481aff85de3985190dd464a1442f3"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/0ecede55804c70d7ce8d60a2b2788952/kernel.cubin",
+      "sha256": "3ede2a951eb05136906c8a46032a88d44a738e9a05de9faba087c309ca46562e"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/4e2462af4a0dd4d6438f0f3868ae49c1/kernel.cubin",
+      "sha256": "566eb8e9ca489b5b9ca3d27c60448e256d25f9fc1eba84d73af50f98d30889d9"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/386d3a6c47a77a8216c9ba3ab5294540/kernel.cubin",
+      "sha256": "8e681772ea1ea897fe3b9ef425879c9a28b0921694aec72f9ffcea5783d655ca"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/7229a3ad384e68f87092b891f0cbe5af/kernel.cubin",
+      "sha256": "da6da186984f159af932379e679343e1afeb345aba283aeb53f0a4284d8e79eb"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/910c0ceb9b0e73893efedc1c8fc9a27f/kernel.cubin",
+      "sha256": "f41f3c1eb9e638a81100aeec7087c43c10e619fbb910940b41d184312cfb5dd6"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/d4956705aada9fa5c137c818ee7a9406/kernel.cubin",
+      "sha256": "f264a4dc842d836c16bab5bd88e13d23f1cc17a69c80746b13b0c5c154255425"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/10e9562917a6ce394a35d94fcd20716f/kernel.cubin",
+      "sha256": "15a01992984715d870251db82364b5d385117aec30d70502f5e5a17ea0561e9c"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/ba7bdfd7054d02d81162f68b229fa990/kernel.cubin",
+      "sha256": "a200e56bbfaafa6935d81cb7e66b2eb5648a9805133be7d9b79e3cf66e874bbd"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/6be38d9ba3a2441c477c31053772c95c/kernel.cubin",
+      "sha256": "6c77c2ec3713ac0a4ad2a67d9d06582ea3328ed6a893006e54636f04a294de1a"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/a6145acc7516d1611ba479d79d48e0aa/kernel.cubin",
+      "sha256": "8dc9610f3a1b23acebb10cce3e4bcce262c5d60f8d737d3d2a8e64f91fc9d150"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/cd6f9630eee44fa3205985fd8791d5e1/kernel.cubin",
+      "sha256": "6df7c5d17ca110099fe9d152ecb0c93910d481aff85de3985190dd464a1442f3"
+    },
+    {
+      "path": "/gxl-workspace/humming_fixedtile_20261205/cache/b0e4661c5ac948fb00b19ece4462537f/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    }
+  ],
+  "large_arrays_and_trace_files": "Preserved in the original workspace; not copied into Git."
+}

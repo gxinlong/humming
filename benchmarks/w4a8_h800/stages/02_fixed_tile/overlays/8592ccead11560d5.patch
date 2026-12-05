@@ -1,0 +1,22 @@
+diff --git a/humming/include/humming/kernel/humming_ws.cuh b/humming/include/humming/kernel/humming_ws.cuh
+--- a/humming/include/humming/kernel/humming_ws.cuh
++++ b/humming/include/humming/kernel/humming_ws.cuh
+@@ -165,8 +165,6 @@
+       mma.zero_accum();
+ 
+       uint32_t &slice_iters = scheduler.slice_iters;
+-      epilogue.seek(scheduler.expert_id, scheduler.m_block_id, scheduler.n_block_id, scheduler.current_shape_m, scheduler.m_offset);
+-      epilogue.set_streamk_state(scheduler.slice_count, scheduler.slice_id, scheduler.locks_offset);
+       s2r_pipe.seek(scheduler.m_offset);
+ 
+       consumer.wait_stage<true>(kNumStages);
+@@ -236,6 +234,9 @@
+       });
+ 
+ 
++      // Keep output address and scale state out of the GEMM register live range.
++      epilogue.seek(scheduler.expert_id, scheduler.m_block_id, scheduler.n_block_id, scheduler.current_shape_m, scheduler.m_offset);
++      epilogue.set_streamk_state(scheduler.slice_count, scheduler.slice_id, scheduler.locks_offset);
+       consumer.wait_channel();
+       s2r_pipe.load_channel(scheduler.slice_id);
+ 

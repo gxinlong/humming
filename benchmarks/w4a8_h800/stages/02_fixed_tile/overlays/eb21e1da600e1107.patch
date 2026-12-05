@@ -1,0 +1,251 @@
+diff --git a/humming/include/humming/arith/mainloop_arith.cuh b/humming/include/humming/arith/mainloop_arith.cuh
+--- a/humming/include/humming/arith/mainloop_arith.cuh
++++ b/humming/include/humming/arith/mainloop_arith.cuh
+@@ -476,6 +476,7 @@
+     }
+   }
+ 
++  template <uint32_t kPartialBuffer = 0, uint32_t kFinalBuffer = 1>
+   CUDA_INLINE
+   void may_apply_as_and_bs_on_wgmma_c(uint32_t *regs_c_ptr, uint32_t m, uint32_t k, uint32_t iter_id, uint32_t delta_m) {
+     if constexpr (ElementA::kBits == 16) return;
+@@ -505,7 +506,7 @@
+     bool should_apply_bs = (kApplyGroupWeightScaleOnC || kApplyBlockWeightScaleOnC) && (is_last_iter || is_bs_group_end);
+     if (!should_apply_as && !should_apply_bs) return;
+ 
+-    using CRegistersArrayType = typename MmaOpClass::CRegisters[2][WarpShape::N * 4 / MmaShape::N][WarpShape::M / MmaShape::M];
++    using CRegistersArrayType = typename MmaOpClass::CRegisters[kFinalBuffer + 1][WarpShape::N * 4 / MmaShape::N][WarpShape::M / MmaShape::M];
+     auto &regs_c = *reinterpret_cast<CRegistersArrayType *>(regs_c_ptr);
+ 
+     PRAGMA_UNROLL
+@@ -522,22 +523,22 @@
+           input_scale = reinterpret_cast<float2 *>(as[buffer_id])[inner_n];
+         float2 scale = {input_scale.x * weight_scale, input_scale.y * weight_scale};
+         if constexpr (kIsF16Accum) {
+-          scalar_t2 partial = reinterpret_cast<scalar_t2 *>(regs_c[0][m][0])[index];
+-          scalar_t2 &final = reinterpret_cast<scalar_t2 *>(regs_c[1][m][0])[index];
++          scalar_t2 partial = reinterpret_cast<scalar_t2 *>(regs_c[kPartialBuffer][m][0])[index];
++          scalar_t2 &final = reinterpret_cast<scalar_t2 *>(regs_c[kFinalBuffer][m][0])[index];
+           final = __hfma2(partial, this->float22num2(scale), final);
+         } else {
+           float2 partial;
+           if constexpr (std::is_same<ValTypeC, int32_t>::value) {
+-            int2 values = reinterpret_cast<int2 *>(regs_c[0][m][0])[index];
++            int2 values = reinterpret_cast<int2 *>(regs_c[kPartialBuffer][m][0])[index];
+             partial = {__int2float_rn(values.x), __int2float_rn(values.y)};
+-          } else partial = reinterpret_cast<float2 *>(regs_c[0][m][0])[index];
+-          float2 &final = reinterpret_cast<float2 *>(regs_c[1][m][0])[index];
++          } else partial = reinterpret_cast<float2 *>(regs_c[kPartialBuffer][m][0])[index];
++          float2 &final = reinterpret_cast<float2 *>(regs_c[kFinalBuffer][m][0])[index];
+           final.x += partial.x * scale.x;
+           final.y += partial.y * scale.y;
+         }
+       } else if constexpr (kIsF16Accum) {
+-        scalar_t2 &part_regs_c0 = reinterpret_cast<scalar_t2 *>(regs_c[0][m][0])[index];
+-        scalar_t2 &part_regs_c1 = reinterpret_cast<scalar_t2 *>(regs_c[1][delta_m + m][0])[index];
++        scalar_t2 &part_regs_c0 = reinterpret_cast<scalar_t2 *>(regs_c[kPartialBuffer][m][0])[index];
++        scalar_t2 &part_regs_c1 = reinterpret_cast<scalar_t2 *>(regs_c[kFinalBuffer][delta_m + m][0])[index];
+ 
+         scalar_t2 as_val = reinterpret_cast<scalar_t2 *>(as[buffer_id])[inner_n];
+         scalar_t2 bs_val;
+@@ -561,10 +562,10 @@
+           part_regs_c1 = __hfma2(part_regs_c0, as_val, part_regs_c1);
+         }
+       } else {
+-        int2 &part_int_regs_c0 = reinterpret_cast<int2 *>(regs_c[0][m][0])[index];
+-        int2 &part_int_regs_c1 = reinterpret_cast<int2 *>(regs_c[1][delta_m + m][0])[index];
+-        float2 &part_regs_c0 = reinterpret_cast<float2 *>(regs_c[0][m][0])[index];
+-        float2 &part_regs_c1 = reinterpret_cast<float2 *>(regs_c[1][delta_m + m][0])[index];
++        int2 &part_int_regs_c0 = reinterpret_cast<int2 *>(regs_c[kPartialBuffer][m][0])[index];
++        int2 &part_int_regs_c1 = reinterpret_cast<int2 *>(regs_c[kFinalBuffer][delta_m + m][0])[index];
++        float2 &part_regs_c0 = reinterpret_cast<float2 *>(regs_c[kPartialBuffer][m][0])[index];
++        float2 &part_regs_c1 = reinterpret_cast<float2 *>(regs_c[kFinalBuffer][delta_m + m][0])[index];
+ 
+         if constexpr (kUseIntWeightScale) {
+           static_assert(std::is_same<ValTypeC, int32_t>::value);
+diff --git a/humming/include/humming/datatype/dequant_single.cuh b/humming/include/humming/datatype/dequant_single.cuh
+--- a/humming/include/humming/datatype/dequant_single.cuh
++++ b/humming/include/humming/datatype/dequant_single.cuh
+@@ -59,7 +59,15 @@
+ 
+   constexpr uint32_t one = TargetType::kBits == 16 ? 0x00010001 : (TargetType::kBits == 8 ? 0x01010101 : 0x11111111);
+ 
+-  if constexpr (!kHasZeroPoint) {
++  if constexpr (!kHasZeroPoint && SourceType::kBits == 4 && TargetType::kBits == 8) {
++    // Four packed bytes: n + 121 * sign maps [0,7] to [0,7] and [8,15] to [129,136].
++    // Each byte stays below 256, so packed integer arithmetic has no cross-byte carry.
++    const uint32_t low = val & 0x0f0f0f0fu;
++    const uint32_t sign = (val >> 3) & 0x01010101u;
++    uint32_t result;
++    asm("mad.lo.u32 %0, %1, 121, %2;" : "=r"(result) : "r"(sign), "r"(low));
++    return result;
++  } else if constexpr (!kHasZeroPoint) {
+     constexpr uint32_t mask1 = one << (SourceType::kBits - 1);
+     constexpr uint32_t mask2 = mask1 - one;
+     constexpr uint32_t delta_bits1 = TargetType::kBits - SourceType::kBits;
+diff --git a/humming/include/humming/kernel/humming_ws.cuh b/humming/include/humming/kernel/humming_ws.cuh
+--- a/humming/include/humming/kernel/humming_ws.cuh
++++ b/humming/include/humming/kernel/humming_ws.cuh
+@@ -165,8 +165,6 @@
+       mma.zero_accum();
+ 
+       uint32_t &slice_iters = scheduler.slice_iters;
+-      epilogue.seek(scheduler.expert_id, scheduler.m_block_id, scheduler.n_block_id, scheduler.current_shape_m, scheduler.m_offset);
+-      epilogue.set_streamk_state(scheduler.slice_count, scheduler.slice_id, scheduler.locks_offset);
+       s2r_pipe.seek(scheduler.m_offset);
+ 
+       consumer.wait_stage<true>(kNumStages);
+@@ -175,6 +173,32 @@
+ 
+       constexpr uint32_t kStaticSliceIters = ProblemShape::K / BlockShape::K;
+       const uint32_t num_slice_iters = Ctx::kUseStreamK ? slice_iters : kStaticSliceIters;
++      if constexpr (MMA::kDualGroupPipeline) {
++        // Two independent group partials feed a third, ordered FP32 accumulator.
++        // The next WGMMA is in flight while the previous group's scale is merged.
++        mma.template issue<0>(consumer.get_stage_id(0), 0);
++        auto advance_group = [&](auto next_buffer, auto previous_buffer, uint32_t logical_stage) {
++          constexpr uint32_t kNext = decltype(next_buffer)::value;
++          constexpr uint32_t kPrevious = decltype(previous_buffer)::value;
++          const uint32_t current_stage = consumer.get_stage_id(logical_stage % kNumStages);
++          const uint32_t next_stage = (current_stage + 1) % kNumStages;
++          consumer.wait_stage(next_stage);
++          s2r_pipe.loader_b.load(ctx.smem.stages[next_stage].b, mma.regs_qb_as_ptr(kNext), 0);
++          s2r_pipe.loader_bs.load(ctx.smem.stages[next_stage].bs, mainloop_arith.regs_bs_as_ptr(kNext), 0);
++          mma.transform_b(kNext, 0);
++          mma.template issue<kNext>(next_stage, 0);
++          mma.template finish_group<kPrevious, 1>();
++          consumer.arrive(current_stage);
++        };
++        #pragma unroll
++        for (uint32_t group = 1; group + 1 < kStaticSliceIters; group += 2) {
++          advance_group(CompileTimeConstant<1>{}, CompileTimeConstant<0>{}, group - 1);
++          advance_group(CompileTimeConstant<0>{}, CompileTimeConstant<1>{}, group);
++        }
++        advance_group(CompileTimeConstant<1>{}, CompileTimeConstant<0>{}, kStaticSliceIters - 2);
++        mma.template finish_group<1, 0>();
++        consumer.arrive(consumer.get_stage_id((kStaticSliceIters - 1) % kNumStages));
++      } else {
+       auto consume_stage = [&](uint32_t logical_stage_id, uint32_t slice_iter) {
+         const uint32_t stage_id = consumer.get_stage_id(logical_stage_id);
+         debug_kernel_timeout_check(debug_start_clock);
+@@ -234,8 +258,12 @@
+           consume_stage(stage_id, num_full_stage_cycles * kStageCycleIters + stage_id);
+         }
+       });
+-
+-
++      }
++
++
++      // Keep output address and scale state out of the GEMM register live range.
++      epilogue.seek(scheduler.expert_id, scheduler.m_block_id, scheduler.n_block_id, scheduler.current_shape_m, scheduler.m_offset);
++      epilogue.set_streamk_state(scheduler.slice_count, scheduler.slice_id, scheduler.locks_offset);
+       consumer.wait_channel();
+       s2r_pipe.load_channel(scheduler.slice_id);
+ 
+diff --git a/humming/include/humming/mma/wgmma.cuh b/humming/include/humming/mma/wgmma.cuh
+--- a/humming/include/humming/mma/wgmma.cuh
++++ b/humming/include/humming/mma/wgmma.cuh
+@@ -47,11 +47,18 @@
+   static constexpr uint32_t kNumKSlabs = WarpShape::K / kPartMmaShapeK;
+   static constexpr uint32_t kRegsBKDim = kUsePackedKLayout ? kNumKSlabs : (kPartMmaShapeK / MmaShape::K);
+ 
++  static constexpr bool kDualGroupPipeline = Ctx::kUseWarpSpec && Ctx::kWgmmaSplitIssueWait &&
++      kUsePackedKLayout && kWarpIters == 1 && ElementA::kBits == 8 &&
++      ElementQB::kIsIntegerType && ElementQB::kBits == 4 && !Ctx::kHasZeroPoint &&
++      !Ctx::kIsGroupInputScale && Ctx::kIsGroupWeightScale && Ctx::kWeightScaleGroupSize == 128 &&
++      !Ctx::kUseStreamK && Ctx::TuningConfig::kNumStages >= 3 &&
++      Ctx::ProblemShape::K % (BlockShape::K * 2) == 0;
++
+   Ctx &ctx;
+   ArithClass &arith;
+   uint32_t regs_qb[2][kUsePackedKLayout ? kNumKSlabs * ElementQB::kBits / 2 : ElementQB::kBits * (16 / ElementA::kBits)];
+   typename MmaOpClass::BRegisters regs_b[2][kUsePackedKLayout ? 1 : (WarpShape::N * 4 / MmaShape::N / kPackedKFactor)][kRegsBKDim];
+-  alignas(16) CRegistersArrayType regs_c[2];
++  alignas(16) CRegistersArrayType regs_c[kDualGroupPipeline ? 3 : 2];
+   uint32_t smem_offset = 0;
+   uint32_t m_scale_offset = 0;
+ 
+@@ -122,11 +129,12 @@
+     }
+   };
+ 
++  template <uint32_t kRegisterBuffer = 0>
+   CUDA_INLINE
+   void issue(uint32_t stage_id, uint32_t iter_id) {
+     static_assert(WarpShape::M == MmaShape::M);
+     static_assert(kPartMmaShapeK == MmaShape::K);
+-    uint32_t buffer_id = iter_id % 2;
++    uint32_t buffer_id = kDualGroupPipeline ? kRegisterBuffer : iter_id % 2;
+ 
+     const uint32_t smem_base = cast_smem_ptr_to_uint(&ctx.smem);
+     const uint32_t stage_addr = smem_base + offsetof(SharedStorage, stages) + stage_id * sizeof(typename SharedStorage::StageStorage);
+@@ -138,7 +146,13 @@
+     uint32_t delta_m = kUsePackedKLayout ? iter_id : 0;
+     uint32_t delta_j = final_regs_c_index() == 0 ? delta_m : 0;
+ 
+-    fence_accumulators(delta_j);
++    fence_accumulators<kRegisterBuffer>(delta_j);
++    if constexpr (kDualGroupPipeline) {
++      uint32_t *operand = reinterpret_cast<uint32_t *>(regs_b[kRegisterBuffer]);
++      PRAGMA_UNROLL
++      for (uint32_t index = 0; index < sizeof(regs_b[0]) / sizeof(uint32_t); index++)
++        warpgroup_fence_operand(operand[index]);
++    }
+     wgmma_fence();
+ 
+     PRAGMA_UNROLL
+@@ -169,9 +183,9 @@
+           const uint32_t b_addr = stage_addr + offsetof(typename SharedStorage::StageStorage, b);
+           uint32_t b_start = ((b_addr + offset) >> 4) & 0x3fff;
+           uint64_t b_desc = b_start | (uint64_t(BlockShape::N) << 16) | (uint64_t(8) << 32);
+-          MmaOpClass::fma(desc, b_desc, regs_c[0][delta_j + j][0], scale_d);
++          MmaOpClass::fma(desc, b_desc, regs_c[kRegisterBuffer][delta_j + j][0], scale_d);
+         } else {
+-          MmaOpClass::fma(desc, regs_b[buffer_id][j][k], regs_c[0][delta_j + j][0], scale_d);
++          MmaOpClass::fma(desc, regs_b[buffer_id][j][k], regs_c[kRegisterBuffer][delta_j + j][0], scale_d);
+         }
+       }
+     }
+@@ -211,16 +225,32 @@
+     }
+   };
+ 
++  template <uint32_t kRegisterBuffer, uint32_t kPendingGroups>
++  CUDA_INLINE void finish_group() {
++    wgmma_wait<kPendingGroups>();
++    fence_accumulators<kRegisterBuffer>(0);
++    // Retain the asynchronous register operands until their group completes.
++    uint32_t *operand = reinterpret_cast<uint32_t *>(regs_b[kRegisterBuffer]);
++    PRAGMA_UNROLL
++    for (uint32_t index = 0; index < sizeof(regs_b[0]) / sizeof(uint32_t); index++)
++      warpgroup_fence_operand(operand[index]);
++    PRAGMA_UNROLL
++    for (uint32_t slab = 0; slab < kNumKSlabs; slab++)
++      arith.template may_apply_as_and_bs_on_wgmma_c<kRegisterBuffer, 2>(
++          regs_c_as_ptr(), 0, slab, kRegisterBuffer, 0);
++  }
++
+   CUDA_INLINE void run(uint32_t stage_id, uint32_t iter_id) {
+     issue(stage_id, iter_id);
+     wait_and_promote(stage_id, iter_id);
+   }
+ 
++  template <uint32_t kRegisterBuffer = 0>
+   CUDA_INLINE void fence_accumulators(uint32_t delta_j) {
+     constexpr uint32_t kNumIters = kUsePackedKLayout ? 1 : (WarpShape::N / (MmaShape::N / 4) / kPackedKFactor);
+     PRAGMA_UNROLL
+     for (uint32_t j = 0; j < kNumIters; j++)
+-      fence_regs(regs_c[0][delta_j + j][0]);
++      fence_regs(regs_c[kRegisterBuffer][delta_j + j][0]);
+   }
+ 
+   template <class T>
+@@ -246,6 +276,7 @@
+   };
+ 
+   static constexpr uint32_t final_regs_c_index() {
++    if constexpr (kDualGroupPipeline) return 2;
+     if constexpr (ElementA::kBits < 16 && Ctx::kInputScaleGroupSize > 0) return 1;
+     if constexpr (ElementA::kBits < 16 && !kUseFusedE8m0Scale && (Ctx::kIsGroupWeightScale || Ctx::kIsBlockWeightScale)) return 1;
+     return 0;

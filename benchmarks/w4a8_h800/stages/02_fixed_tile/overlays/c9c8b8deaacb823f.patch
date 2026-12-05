@@ -1,0 +1,138 @@
+diff --git a/humming/include/humming/datatype/dequant_single.cuh b/humming/include/humming/datatype/dequant_single.cuh
+--- a/humming/include/humming/datatype/dequant_single.cuh
++++ b/humming/include/humming/datatype/dequant_single.cuh
+@@ -59,7 +59,15 @@
+ 
+   constexpr uint32_t one = TargetType::kBits == 16 ? 0x00010001 : (TargetType::kBits == 8 ? 0x01010101 : 0x11111111);
+ 
+-  if constexpr (!kHasZeroPoint) {
++  if constexpr (!kHasZeroPoint && SourceType::kBits == 4 && TargetType::kBits == 8) {
++    // Four packed bytes: n + 121 * sign maps [0,7] to [0,7] and [8,15] to [129,136].
++    // Each byte stays below 256, so packed integer arithmetic has no cross-byte carry.
++    const uint32_t low = val & 0x0f0f0f0fu;
++    const uint32_t sign = (val >> 3) & 0x01010101u;
++    uint32_t result;
++    asm("mad.lo.u32 %0, %1, 121, %2;" : "=r"(result) : "r"(sign), "r"(low));
++    return result;
++  } else if constexpr (!kHasZeroPoint) {
+     constexpr uint32_t mask1 = one << (SourceType::kBits - 1);
+     constexpr uint32_t mask2 = mask1 - one;
+     constexpr uint32_t delta_bits1 = TargetType::kBits - SourceType::kBits;
+diff --git a/humming/include/humming/mma/wgmma.cuh b/humming/include/humming/mma/wgmma.cuh
+--- a/humming/include/humming/mma/wgmma.cuh
++++ b/humming/include/humming/mma/wgmma.cuh
+@@ -47,6 +47,15 @@
+   static constexpr uint32_t kNumKSlabs = WarpShape::K / kPartMmaShapeK;
+   static constexpr uint32_t kRegsBKDim = kUsePackedKLayout ? kNumKSlabs : (kPartMmaShapeK / MmaShape::K);
+ 
++  // Convert and issue each K32 slab before preparing the next register operand.
++  // Keep this schedule restricted to the measured SM90 W4A8 grouped-GEMM tile.
++  static constexpr bool kSlabPipeline = Ctx::kUseWarpSpec && Ctx::kWgmmaSplitIssueWait &&
++      !Ctx::kUseWgmmaSs && !Ctx::kUseLdmatrixDequant && !kUseFusedE8m0Scale &&
++      kUsePackedKLayout && kWarpIters == 1 && ElementA::kBits == 8 && ElementA::kIsFloatingPointType &&
++      ElementQB::kIsIntegerType && !ElementQB::kIsSigned && ElementQB::kBits == 4 && !Ctx::kHasZeroPoint &&
++      !Ctx::kIsGroupInputScale && Ctx::kIsGroupWeightScale && Ctx::kWeightScaleGroupSize == 128 &&
++      BlockShape::M == 96 && BlockShape::N == 128 && BlockShape::K == 128;
++
+   Ctx &ctx;
+   ArithClass &arith;
+   uint32_t regs_qb[2][kUsePackedKLayout ? kNumKSlabs * ElementQB::kBits / 2 : ElementQB::kBits * (16 / ElementA::kBits)];
+@@ -81,6 +90,11 @@
+ 
+   CUDA_INLINE
+   void transform_b(uint32_t buffer_id, uint32_t iter_id) {
++    if constexpr (!kSlabPipeline) transform_b_range(buffer_id, iter_id, 0, kUsePackedKLayout ? kNumKSlabs : (WarpShape::N / (MmaShape::N / 4)));
++  }
++
++  CUDA_INLINE
++  void transform_b_range(uint32_t buffer_id, uint32_t iter_id, uint32_t first, uint32_t last) {
+     if constexpr (Ctx::kUseWgmmaSs || Ctx::kUseLdmatrixDequant) {
+       return;
+     } else if constexpr (kUseFusedE8m0Scale) {
+@@ -92,9 +106,8 @@
+         regs_qb[buffer_id][0] = regs_qb[buffer_id][0] >> (ctx.warp_id() % 2 * (ElementA::kBits / 2));
+       }
+ 
+-      constexpr uint32_t kTransformIters = kUsePackedKLayout ? kNumKSlabs : (WarpShape::N / (MmaShape::N / 4));
+-      PRAGMA_UNROLL
+-      for (uint32_t i = 0; i < kTransformIters; i++) {
++      PRAGMA_UNROLL
++      for (uint32_t i = first; i < last; i++) {
+         uint32_t *regs_b_ptr;
+         if constexpr (kUsePackedKLayout) {
+           regs_b_ptr = reinterpret_cast<uint32_t *>(regs_b[buffer_id][0][i]);
+@@ -144,6 +157,13 @@
+     PRAGMA_UNROLL
+     for (uint32_t k = 0; k < kRunKLoop; k++) {
+       uint32_t k_slab = (kUsePackedKLayout || Ctx::kUseWgmmaSsKBatch) ? k : ((iter_id % kItersPerHalf) * kPackedKFactor + k);
++      if constexpr (kSlabPipeline) {
++        transform_b_range(buffer_id, iter_id, k, k + 1);
++        PRAGMA_UNROLL
++        for (uint32_t index = 0; index < sizeof(typename MmaOpClass::BRegisters) / sizeof(uint32_t); index++)
++          warpgroup_fence_operand(regs_b[buffer_id][0][k][index]);
++        wgmma_fence();
++      }
+       uint64_t desc = stage_desc;
+       reinterpret_cast<uint32_t *>(&desc)[0] += k_slab * 2;
+ 
+@@ -187,6 +207,12 @@
+     uint32_t delta_j = final_regs_c_index() == 0 ? delta_m : 0;
+     wgmma_wait<0>();
+     fence_accumulators(delta_j);
++    if constexpr (kSlabPipeline) {
++      // The asynchronous WGMMA register inputs must remain live through the wait.
++      PRAGMA_UNROLL
++      for (uint32_t index = 0; index < sizeof(regs_b[0]) / sizeof(uint32_t); index++)
++        warpgroup_fence_operand(reinterpret_cast<uint32_t *>(regs_b[iter_id % 2])[index]);
++    }
+ 
+     if constexpr (Ctx::kWgmmaUseLateAS) {
+       // Load AS only when this fragment's partial accumulators are promoted.
+diff --git a/humming/include/humming/scheduler.cuh b/humming/include/humming/scheduler.cuh
+--- a/humming/include/humming/scheduler.cuh
++++ b/humming/include/humming/scheduler.cuh
+@@ -149,6 +149,16 @@
+       if (dp_mn_iters) dp_mn_next_index = blockIdx.x / kCtaGroupSize;
+     }
+   };
++
++  CUDA_INLINE
++  static uint32_t filter_expert_tokens(uint32_t tokens) {
++    if constexpr (Ctx::TuningConfig::kExpertMinTokens == 0 &&
++                  Ctx::TuningConfig::kExpertMaxTokens == 2147483647)
++      return tokens;
++    const bool in_bucket = tokens >= Ctx::TuningConfig::kExpertMinTokens &&
++                           tokens <= Ctx::TuningConfig::kExpertMaxTokens;
++    return in_bucket ? tokens : 0;
++  }
+ 
+   CUDA_INLINE
+   void calc_m_blocks() {
+@@ -186,10 +196,11 @@
+             if (expert < kNumExperts) {
+               if constexpr (kIsGroupedContiguousGemm) {
+                 const uint32_t next_offset = ctx.smem.expert_offset[expert + 1];
+-                tokens = next_offset - ctx.smem.expert_offset[expert];
++                tokens = filter_expert_tokens(next_offset - ctx.smem.expert_offset[expert]);
+                 ctx.smem.expert_tokens[expert] = tokens;
+               } else {
+-                tokens = ctx.smem.expert_tokens[expert];
++                tokens = filter_expert_tokens(ctx.smem.expert_tokens[expert]);
++                ctx.smem.expert_tokens[expert] = tokens;
+               }
+             }
+             uint32_t blocks = CEIL_DIV(tokens, BlockShape::M);
+@@ -216,10 +227,11 @@
+             uint32_t expert_tokens;
+             if constexpr (kIsGroupedContiguousGemm) {
+               uint32_t next_offset = ctx.smem.expert_offset[index + 1];
+-              expert_tokens = next_offset - ctx.smem.expert_offset[index];
++              expert_tokens = filter_expert_tokens(next_offset - ctx.smem.expert_offset[index]);
+               ctx.smem.expert_tokens[index] = expert_tokens;
+             } else {
+-              expert_tokens = ctx.smem.expert_tokens[index];
++              expert_tokens = filter_expert_tokens(ctx.smem.expert_tokens[index]);
++              ctx.smem.expert_tokens[index] = expert_tokens;
+             }
+             tmp_m_blocks += CEIL_DIV(expert_tokens, BlockShape::M);
+           }

@@ -47,6 +47,15 @@ public:
   static constexpr uint32_t kNumKSlabs = WarpShape::K / kPartMmaShapeK;
   static constexpr uint32_t kRegsBKDim = kUsePackedKLayout ? kNumKSlabs : (kPartMmaShapeK / MmaShape::K);
 
+  // Convert and issue each K32 slab before preparing the next register operand.
+  // Keep this schedule restricted to the measured SM90 W4A8 grouped-GEMM tile.
+  static constexpr bool kSlabPipeline = Ctx::kUseWarpSpec && Ctx::kWgmmaSplitIssueWait &&
+      !Ctx::kUseWgmmaSs && !Ctx::kUseLdmatrixDequant && !kUseFusedE8m0Scale &&
+      kUsePackedKLayout && kWarpIters == 1 && ElementA::kBits == 8 && ElementA::kIsFloatingPointType &&
+      ElementQB::kIsIntegerType && !ElementQB::kIsSigned && ElementQB::kBits == 4 && !Ctx::kHasZeroPoint &&
+      !Ctx::kIsGroupInputScale && Ctx::kIsGroupWeightScale && Ctx::kWeightScaleGroupSize == 128 &&
+      BlockShape::M == 96 && BlockShape::N == 128 && BlockShape::K == 128;
+
   Ctx &ctx;
   ArithClass &arith;
   uint32_t regs_qb[2][kUsePackedKLayout ? kNumKSlabs * ElementQB::kBits / 2 : ElementQB::kBits * (16 / ElementA::kBits)];
@@ -81,6 +90,11 @@ public:
 
   CUDA_INLINE
   void transform_b(uint32_t buffer_id, uint32_t iter_id) {
+    if constexpr (!kSlabPipeline) transform_b_range(buffer_id, iter_id, 0, kUsePackedKLayout ? kNumKSlabs : (WarpShape::N / (MmaShape::N / 4)));
+  }
+
+  CUDA_INLINE
+  void transform_b_range(uint32_t buffer_id, uint32_t iter_id, uint32_t first, uint32_t last) {
     if constexpr (Ctx::kUseWgmmaSs || Ctx::kUseLdmatrixDequant) {
       return;
     } else if constexpr (kUseFusedE8m0Scale) {
@@ -92,9 +106,8 @@ public:
         regs_qb[buffer_id][0] = regs_qb[buffer_id][0] >> (ctx.warp_id() % 2 * (ElementA::kBits / 2));
       }
 
-      constexpr uint32_t kTransformIters = kUsePackedKLayout ? kNumKSlabs : (WarpShape::N / (MmaShape::N / 4));
       PRAGMA_UNROLL
-      for (uint32_t i = 0; i < kTransformIters; i++) {
+      for (uint32_t i = first; i < last; i++) {
         uint32_t *regs_b_ptr;
         if constexpr (kUsePackedKLayout) {
           regs_b_ptr = reinterpret_cast<uint32_t *>(regs_b[buffer_id][0][i]);
@@ -144,6 +157,13 @@ public:
     PRAGMA_UNROLL
     for (uint32_t k = 0; k < kRunKLoop; k++) {
       uint32_t k_slab = (kUsePackedKLayout || Ctx::kUseWgmmaSsKBatch) ? k : ((iter_id % kItersPerHalf) * kPackedKFactor + k);
+      if constexpr (kSlabPipeline) {
+        transform_b_range(buffer_id, iter_id, k, k + 1);
+        PRAGMA_UNROLL
+        for (uint32_t index = 0; index < sizeof(typename MmaOpClass::BRegisters) / sizeof(uint32_t); index++)
+          warpgroup_fence_operand(regs_b[buffer_id][0][k][index]);
+        wgmma_fence();
+      }
       uint64_t desc = stage_desc;
       reinterpret_cast<uint32_t *>(&desc)[0] += k_slab * 2;
 
@@ -187,6 +207,12 @@ public:
     uint32_t delta_j = final_regs_c_index() == 0 ? delta_m : 0;
     wgmma_wait<0>();
     fence_accumulators(delta_j);
+    if constexpr (kSlabPipeline) {
+      // The asynchronous WGMMA register inputs must remain live through the wait.
+      PRAGMA_UNROLL
+      for (uint32_t index = 0; index < sizeof(regs_b[0]) / sizeof(uint32_t); index++)
+        warpgroup_fence_operand(reinterpret_cast<uint32_t *>(regs_b[iter_id % 2])[index]);
+    }
 
     if constexpr (Ctx::kWgmmaUseLateAS) {
       // Load AS only when this fragment's partial accumulators are promoted.
