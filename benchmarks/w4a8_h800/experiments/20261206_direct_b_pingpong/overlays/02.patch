@@ -1,0 +1,99 @@
+diff --git a/humming/include/humming/kernel/humming_ws.cuh b/humming/include/humming/kernel/humming_ws.cuh
+--- a/humming/include/humming/kernel/humming_ws.cuh
++++ b/humming/include/humming/kernel/humming_ws.cuh
+@@ -175,6 +175,33 @@
+ 
+       constexpr uint32_t kStaticSliceIters = ProblemShape::K / BlockShape::K;
+       const uint32_t num_slice_iters = Ctx::kUseStreamK ? slice_iters : kStaticSliceIters;
++      if constexpr (MMA::kSlabPipeline) {
++        mma.transform_b_range(0, 0, 0, 1);
++        auto advance_single = [&](auto current_buffer, auto has_next) {
++          constexpr uint32_t kCurrent = decltype(current_buffer)::value;
++          constexpr uint32_t kNext = 1 - kCurrent;
++          constexpr bool kHasNext = decltype(has_next)::value;
++          const uint32_t current_stage = consumer.get_stage_id(0);
++          const uint32_t next_stage = (current_stage + 1) % kNumStages;
++          mma.template issue<kCurrent>(current_stage, 0);
++          if constexpr (kHasNext) {
++            consumer.wait_stage(next_stage);
++            s2r_pipe.loader_b.load(ctx.smem.stages[next_stage].b, mma.regs_qb_as_ptr(kNext), 0);
++            s2r_pipe.loader_bs.load(ctx.smem.stages[next_stage].bs, mainloop_arith.regs_bs_as_ptr(kNext), 0);
++            mma.transform_b_range(kNext, 0, 0, 1);
++          }
++          mma.template complete_single<kCurrent, kHasNext>();
++          consumer.arrive(current_stage);
++          mma.template promote_single<kCurrent>();
++        };
++        #pragma unroll 1
++        for (uint32_t pair = 0; pair < kStaticSliceIters / 2 - 1; pair++) {
++          advance_single(CompileTimeConstant<0>{}, CompileTimeConstant<true>{});
++          advance_single(CompileTimeConstant<1>{}, CompileTimeConstant<true>{});
++        }
++        advance_single(CompileTimeConstant<0>{}, CompileTimeConstant<true>{});
++        advance_single(CompileTimeConstant<1>{}, CompileTimeConstant<false>{});
++      } else {
+       auto consume_stage = [&](uint32_t logical_stage_id, uint32_t slice_iter) {
+         const uint32_t stage_id = consumer.get_stage_id(logical_stage_id);
+         debug_kernel_timeout_check(debug_start_clock);
+@@ -235,6 +262,7 @@
+         }
+       });
+ 
++      }
+ 
+       consumer.wait_channel();
+       s2r_pipe.load_channel(scheduler.slice_id);
+diff --git a/humming/include/humming/mma/wgmma.cuh b/humming/include/humming/mma/wgmma.cuh
+--- a/humming/include/humming/mma/wgmma.cuh
++++ b/humming/include/humming/mma/wgmma.cuh
+@@ -135,11 +135,12 @@
+     }
+   };
+ 
++  template <uint32_t kRegisterBuffer = 0>
+   CUDA_INLINE
+   void issue(uint32_t stage_id, uint32_t iter_id) {
+     static_assert(WarpShape::M == MmaShape::M);
+     static_assert(kPartMmaShapeK == MmaShape::K);
+-    uint32_t buffer_id = iter_id % 2;
++    uint32_t buffer_id = kSlabPipeline ? kRegisterBuffer : iter_id % 2;
+ 
+     const uint32_t smem_base = cast_smem_ptr_to_uint(&ctx.smem);
+     const uint32_t stage_addr = smem_base + offsetof(SharedStorage, stages) + stage_id * sizeof(typename SharedStorage::StageStorage);
+@@ -158,7 +159,7 @@
+     for (uint32_t k = 0; k < kRunKLoop; k++) {
+       uint32_t k_slab = (kUsePackedKLayout || Ctx::kUseWgmmaSsKBatch) ? k : ((iter_id % kItersPerHalf) * kPackedKFactor + k);
+       if constexpr (kSlabPipeline) {
+-        transform_b_range(buffer_id, iter_id, k, k + 1);
++        if (k != 0) transform_b_range(buffer_id, iter_id, k, k + 1);
+         PRAGMA_UNROLL
+         for (uint32_t index = 0; index < sizeof(typename MmaOpClass::BRegisters) / sizeof(uint32_t); index++)
+           warpgroup_fence_operand(regs_b[buffer_id][0][k][index]);
+@@ -199,6 +200,27 @@
+     wgmma_commit();
+   }
+ 
++  template <uint32_t kBuffer, bool kHasNext>
++  CUDA_INLINE void complete_single() {
++    static_assert(kSlabPipeline);
++    if constexpr (kHasNext) {
++      uint32_t *next = regs_b[1 - kBuffer][0][0];
++      asm volatile("{ .reg .b32 ready; .reg .pred p; or.b32 ready, %0, %1; or.b32 ready, ready, %2; or.b32 ready, ready, %3; setp.ne.u32 p, ready, 0xffffffff; @p wgmma.wait_group.sync.aligned 0; }"
++          :: "r"(next[0]), "r"(next[1]), "r"(next[2]), "r"(next[3]) : "memory");
++    } else wgmma_wait<0>();
++    fence_accumulators(0);
++    PRAGMA_UNROLL
++    for (uint32_t r = 0; r < sizeof(regs_b[0]) / sizeof(uint32_t); r++)
++      warpgroup_fence_operand(reinterpret_cast<uint32_t *>(regs_b[kBuffer])[r]);
++  }
++
++  template <uint32_t kBuffer>
++  CUDA_INLINE void promote_single() {
++    PRAGMA_UNROLL
++    for (uint32_t slab = 0; slab < kNumKSlabs; slab++)
++      arith.may_apply_as_and_bs_on_wgmma_c(regs_c_as_ptr(), 0, slab, kBuffer, 0);
++  }
++
+   CUDA_INLINE
+   void wait_and_promote(uint32_t stage_id, uint32_t iter_id) {
+     constexpr uint32_t kNumIters = kUsePackedKLayout ? 1 : (WarpShape::N / (MmaShape::N / 4) / kPackedKFactor);

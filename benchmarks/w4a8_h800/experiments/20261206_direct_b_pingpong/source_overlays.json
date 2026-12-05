@@ -1,0 +1,25 @@
+[
+  {
+    "include_root": "/gxl-workspace/humming_overlap_followup_20261206/base/include",
+    "parent": "80ddf1693f332a9d81734bd085d4af1790511fe1",
+    "modified_files": {}
+  },
+  {
+    "include_root": "/gxl-workspace/humming_overlap_followup_20261206/pingpong_b/include",
+    "parent": "80ddf1693f332a9d81734bd085d4af1790511fe1",
+    "modified_files": {
+      "humming/include/humming/kernel/humming_ws.cuh": "78596c111e3dd731e53c469706e584c89e37c610fbcc71d3c791027a53046b77",
+      "humming/include/humming/mma/wgmma.cuh": "52c46ea12325d252fb85337409fb6232cd652804741dd07b96880107157904ac"
+    },
+    "patch": "overlays/01.patch"
+  },
+  {
+    "include_root": "/gxl-workspace/humming_overlap_followup_20261206/pingpong_b_forced/include",
+    "parent": "80ddf1693f332a9d81734bd085d4af1790511fe1",
+    "modified_files": {
+      "humming/include/humming/kernel/humming_ws.cuh": "78596c111e3dd731e53c469706e584c89e37c610fbcc71d3c791027a53046b77",
+      "humming/include/humming/mma/wgmma.cuh": "b80e898d2f44a9358554397f654d80ecea62803e10d61bca66d11b2c471fae2d"
+    },
+    "patch": "overlays/02.patch"
+  }
+]
