@@ -1,0 +1,206 @@
+diff --git a/humming/include/humming/datatype/dequant_single.cuh b/humming/include/humming/datatype/dequant_single.cuh
+--- a/humming/include/humming/datatype/dequant_single.cuh
++++ b/humming/include/humming/datatype/dequant_single.cuh
+@@ -59,7 +59,15 @@
+ 
+   constexpr uint32_t one = TargetType::kBits == 16 ? 0x00010001 : (TargetType::kBits == 8 ? 0x01010101 : 0x11111111);
+ 
+-  if constexpr (!kHasZeroPoint) {
++  if constexpr (!kHasZeroPoint && SourceType::kBits == 4 && TargetType::kBits == 8) {
++    // Four packed bytes: n + 121 * sign maps [0,7] to [0,7] and [8,15] to [129,136].
++    // Each byte stays below 256, so packed integer arithmetic has no cross-byte carry.
++    const uint32_t low = val & 0x0f0f0f0fu;
++    const uint32_t sign = (val >> 3) & 0x01010101u;
++    uint32_t result;
++    asm("mad.lo.u32 %0, %1, 121, %2;" : "=r"(result) : "r"(sign), "r"(low));
++    return result;
++  } else if constexpr (!kHasZeroPoint) {
+     constexpr uint32_t mask1 = one << (SourceType::kBits - 1);
+     constexpr uint32_t mask2 = mask1 - one;
+     constexpr uint32_t delta_bits1 = TargetType::kBits - SourceType::kBits;
+diff --git a/humming/include/humming/kernel/humming_ws.cuh b/humming/include/humming/kernel/humming_ws.cuh
+--- a/humming/include/humming/kernel/humming_ws.cuh
++++ b/humming/include/humming/kernel/humming_ws.cuh
+@@ -83,12 +83,48 @@
+ 
+   auto scheduler = Scheduler(ctx);
+   if (ctx.is_load_thread()) ProducerPipeline::init_mbarrier(ctx);
++  static_assert(BlockShape::M == 96 && BlockShape::N == 128 && BlockShape::K == 128);
++  static_assert(ProblemShape::K == 4096 && kNumStages == 4 && !Ctx::kUseStreamK);
++  static_assert(!ConsumerPipeline::kHasChannelData && ProducerPipeline::kUseContinuousRing);
++  if (ctx.is_load_thread() && ctx.load_thread_id() < kNumStages)
++    __mbarrier_init(&smem.converted_mbar[ctx.load_thread_id()], 256);
+ 
+   mbarrier_init_sync<((TuningConfig::kMultiCastSizeA * TuningConfig::kMultiCastSizeB) > 1)>();
+ 
+   bool pdl_waited = false;
+ 
+-  if (ctx.is_load_thread()) {
++  if (threadIdx.x >= 384) {
++    asm volatile("setmaxnreg.dec.sync.aligned.u32 32;" ::: "memory");
++    for (uint32_t tile = blockIdx.x; tile < ctx.smem.total_m_blocks[0] * (ProblemShape::N / BlockShape::N); tile += gridDim.x) {
++      #pragma unroll 1
++      for (uint32_t cycle = 0; cycle < 8; ++cycle) {
++       PRAGMA_UNROLL
++       for (uint32_t inner = 0; inner < 4; ++inner) {
++        const uint32_t group = cycle * 4 + inner;
++        const uint32_t stage = group % kNumStages;
++        mbarrier_wait(&smem.load_mbar[stage], (group / kNumStages) & 1u,
++                      "Producer conversion waiting for TMA");
++        PRAGMA_UNROLL
++        for (uint32_t half = 0; half < 1; ++half) {
++          const uint32_t tid = threadIdx.x - 384;
++          alignas(16) uint32_t qb[8];
++          reinterpret_cast<int4 *>(qb)[0] = smem.stages[stage].b[tid];
++          reinterpret_cast<int4 *>(qb)[1] = smem.stages[stage].b[tid + 256];
++          PRAGMA_UNROLL
++          for (uint32_t slab = 0; slab < 4; ++slab) {
++            uint4 converted;
++            dequant<typename Ctx::ElementQB, typename Ctx::ElementB, false, false>(
++                qb, reinterpret_cast<uint32_t *>(&converted), slab);
++            smem.converted_b[stage][slab * 256 + tid] =
++                *reinterpret_cast<int4 *>(&converted);
++          }
++        }
++        // All 256 converters publish their completed stores.
++        mbarrier_arrive(&smem.converted_mbar[stage]);
++      }
++    }
++    }
++  } else if (ctx.is_load_thread()) {
+     asm volatile("setmaxnreg.dec.sync.aligned.u32 %0;\n" : : "n"(TuningConfig::kProducerRegisters));
+ 
+     auto producer = ProducerPipeline(ctx);
+@@ -198,17 +234,13 @@
+           }
+           const bool use_late_scale_prefetch = Ctx::kUseWgmmaLateScalePrefetch && warp_iter_id == Ctx::kWarpIters - 1;
+           const bool has_next_fragment = warp_iter_id + 1 < Ctx::kWarpIters || slice_iter + 1 < num_slice_iters;
+-          if (has_next_fragment) {
+-            if (use_late_scale_prefetch)
+-              s2r_pipe.load_stage_iter_data(stage_id, warp_iter_id + 1);
+-            else
+-              s2r_pipe.load_stage_iter(stage_id, warp_iter_id + 1);
+-          }
++          static_assert(Ctx::kUseWgmmaLateScalePrefetch);
+           if constexpr (Ctx::kWgmmaSplitIssueWait)
+             mma.wait_and_promote(stage_id, warp_iter_id);
+           else if constexpr (Ctx::kWarpIters > 1)
+             mma.run(stage_id, warp_iter_id);
+           if (has_next_fragment) {
++            s2r_pipe.load_stage_iter_data(stage_id, warp_iter_id + 1);
+             if (use_late_scale_prefetch)
+               s2r_pipe.load_stage_iter_scales(stage_id, warp_iter_id + 1);
+             mma.transform_b(
+diff --git a/humming/include/humming/memory/g2s_pipeline.cuh b/humming/include/humming/memory/g2s_pipeline.cuh
+--- a/humming/include/humming/memory/g2s_pipeline.cuh
++++ b/humming/include/humming/memory/g2s_pipeline.cuh
+@@ -473,7 +473,7 @@
+       const uint32_t next_stage = ring_stage + 1 == kNumStages ? 0 : ring_stage + 1;
+       const uint32_t wait_stage = kIsFirst ? ring_stage : next_stage;
+       const uint32_t wait_phase = ring_phase ^ (!kIsFirst && wait_stage == 0);
+-      mbarrier_wait(&ctx.smem.load_mbar[wait_stage], wait_phase, "Humming consumer waiting for ring stage");
++      mbarrier_wait(&ctx.smem.converted_mbar[wait_stage], wait_phase, "Humming consumer waiting for ring stage");
+       return;
+     }
+     stage_id = kIsFirst ? kNumStages : (stage_id % kNumStages);
+diff --git a/humming/include/humming/memory/s2r_pipeline.cuh b/humming/include/humming/memory/s2r_pipeline.cuh
+--- a/humming/include/humming/memory/s2r_pipeline.cuh
++++ b/humming/include/humming/memory/s2r_pipeline.cuh
+@@ -85,8 +85,11 @@
+     uint32_t buffer_id = iter_id % 2;
+     auto &smem = ctx.smem;
+ 
+-    if constexpr (!Ctx::kUseWgmmaSs)
+-      loader_b.load(smem.stages[stage_id].b, mma.regs_qb_as_ptr(buffer_id), iter_id);
++    static_assert(Ctx::kNumMathThreads == 256 && Ctx::kUsePackedKLayout && Ctx::kWarpIters == 1);
++    PRAGMA_UNROLL
++    for (uint32_t slab = 0; slab < 4; ++slab)
++      *reinterpret_cast<int4 *>(mma.regs_b[buffer_id][0][slab]) =
++          smem.converted_b[stage_id][slab * 256 + ctx.math_thread_id()];
+     if constexpr (!kUseWgmma && !Ctx::kUseUmma)
+       loader_a.load(smem.stages[stage_id].a, mma.regs_a_as_ptr(buffer_id), iter_id, stage_id);
+   }
+diff --git a/humming/include/humming/mma/wgmma.cuh b/humming/include/humming/mma/wgmma.cuh
+--- a/humming/include/humming/mma/wgmma.cuh
++++ b/humming/include/humming/mma/wgmma.cuh
+@@ -47,6 +47,11 @@
+   static constexpr uint32_t kNumKSlabs = WarpShape::K / kPartMmaShapeK;
+   static constexpr uint32_t kRegsBKDim = kUsePackedKLayout ? kNumKSlabs : (kPartMmaShapeK / MmaShape::K);
+ 
++  static constexpr bool kSlabPipeline = Ctx::kUseWarpSpec && Ctx::kWgmmaSplitIssueWait &&
++      kUsePackedKLayout && kWarpIters == 1 && ElementA::kBits == 8 &&
++      ElementQB::kIsIntegerType && ElementQB::kBits == 4 && !Ctx::kHasZeroPoint &&
++      !Ctx::kIsGroupInputScale && Ctx::kIsGroupWeightScale && Ctx::kWeightScaleGroupSize == 128;
++
+   Ctx &ctx;
+   ArithClass &arith;
+   uint32_t regs_qb[2][kUsePackedKLayout ? kNumKSlabs * ElementQB::kBits / 2 : ElementQB::kBits * (16 / ElementA::kBits)];
+@@ -81,6 +86,12 @@
+ 
+   CUDA_INLINE
+   void transform_b(uint32_t buffer_id, uint32_t iter_id) {
++    return;
++    if constexpr (!kSlabPipeline) transform_b_range(buffer_id, iter_id, 0, kUsePackedKLayout ? kNumKSlabs : (WarpShape::N / (MmaShape::N / 4)));
++  }
++
++  CUDA_INLINE
++  void transform_b_range(uint32_t buffer_id, uint32_t iter_id, uint32_t first, uint32_t last) {
+     if constexpr (Ctx::kUseWgmmaSs || Ctx::kUseLdmatrixDequant) {
+       return;
+     } else if constexpr (kUseFusedE8m0Scale) {
+@@ -94,7 +105,7 @@
+ 
+       constexpr uint32_t kTransformIters = kUsePackedKLayout ? kNumKSlabs : (WarpShape::N / (MmaShape::N / 4));
+       PRAGMA_UNROLL
+-      for (uint32_t i = 0; i < kTransformIters; i++) {
++      for (uint32_t i = first; i < last; i++) {
+         uint32_t *regs_b_ptr;
+         if constexpr (kUsePackedKLayout) {
+           regs_b_ptr = reinterpret_cast<uint32_t *>(regs_b[buffer_id][0][i]);
+@@ -139,6 +150,9 @@
+     uint32_t delta_j = final_regs_c_index() == 0 ? delta_m : 0;
+ 
+     fence_accumulators(delta_j);
++    PRAGMA_UNROLL
++    for (uint32_t index = 0; index < sizeof(regs_b[0]) / sizeof(uint32_t); index++)
++      warpgroup_fence_operand(reinterpret_cast<uint32_t *>(regs_b[buffer_id])[index]);
+     wgmma_fence();
+ 
+     PRAGMA_UNROLL
+@@ -187,6 +201,11 @@
+     uint32_t delta_j = final_regs_c_index() == 0 ? delta_m : 0;
+     wgmma_wait<0>();
+     fence_accumulators(delta_j);
++    if constexpr (kSlabPipeline) {
++      PRAGMA_UNROLL
++      for (uint32_t index = 0; index < sizeof(regs_b[0]) / sizeof(uint32_t); index++)
++        warpgroup_fence_operand(reinterpret_cast<uint32_t *>(regs_b[iter_id % 2])[index]);
++    }
+ 
+     if constexpr (Ctx::kWgmmaUseLateAS) {
+       // Load AS only when this fragment's partial accumulators are promoted.
+diff --git a/humming/include/humming/utils/context.cuh b/humming/include/humming/utils/context.cuh
+--- a/humming/include/humming/utils/context.cuh
++++ b/humming/include/humming/utils/context.cuh
+@@ -151,7 +151,7 @@
+   CUDA_INLINE bool is_load_thread() { return threadIdx.x >= kLoadThreadOffset; }
+ 
+   CUDA_INLINE static void sync_math_threads() { sync_part_threads<kNumMathThreads, kNumThreads, kUseWarpSpec ? 1 : 0>(); }
+-  CUDA_INLINE static void sync_load_threads() { sync_part_threads<kNumLoadThreads, kNumThreads, kUseWarpSpec ? 2 : 0>(); }
++  CUDA_INLINE static void sync_load_threads() { sync_part_threads<128, kNumThreads, kUseWarpSpec ? 2 : 0>(); }
+ };
+ 
+ 
+diff --git a/humming/include/humming/utils/storage.cuh b/humming/include/humming/utils/storage.cuh
+--- a/humming/include/humming/utils/storage.cuh
++++ b/humming/include/humming/utils/storage.cuh
+@@ -252,6 +252,9 @@
+   IF_HAS_BIAS(alignas(128) int4 bias[kBiasSize];)
+   IF_HAS_CHANNEL_INPUT_SCALE(alignas(128) int4 as_c[kChannelSizeAS];)
+ 
++  alignas(128) int4 converted_b[kNumStages][1024];
++  alignas(128) uint64_t converted_mbar[kNumStages];
++
+   union alignas(1024) {
+     StageStorage stages[kNumStages];
+     struct {

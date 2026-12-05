@@ -1,0 +1,86 @@
+{
+  "imad_slab": {
+    "tensor_pct": 50.00878400326453,
+    "dram_pct": 55.67589043143393,
+    "issue_active": 0.5133051494078399,
+    "eligible": 0.8048426782896846,
+    "occupancy_pct": 18.749785813581056,
+    "lsu_shared_pct": 37.75265630575261,
+    "instructions": 521909696.0,
+    "local_ld": 0.0,
+    "local_st": 0.0,
+    "smem_bytes": 116736
+  },
+  "producer_p64": {
+    "tensor_pct": 37.001817776581696,
+    "dram_pct": 41.06593443669807,
+    "issue_active": 0.4140743385282492,
+    "eligible": 0.577305549299366,
+    "occupancy_pct": 18.74984409100395,
+    "lsu_shared_pct": 57.239513618063285,
+    "instructions": 578536964.0,
+    "local_ld": 0.0,
+    "local_st": 0.0,
+    "smem_bytes": 183296
+  },
+  "three_role_rs": {
+    "tensor_pct": 44.645817898910586,
+    "dram_pct": 49.81995827867946,
+    "issue_active": 0.5406229507464598,
+    "eligible": 1.1599148498713847,
+    "occupancy_pct": 31.24958732697704,
+    "lsu_shared_pct": 70.35781792925209,
+    "instructions": 616853129.0,
+    "local_ld": 0.0,
+    "local_st": 0.0,
+    "smem_bytes": 183296
+  },
+  "decoupled_rs": {
+    "tensor_pct": 40.12294789830138,
+    "dram_pct": 45.399000597613814,
+    "issue_active": 0.50477233338496,
+    "eligible": 1.0399871883076675,
+    "occupancy_pct": 31.24963047718572,
+    "lsu_shared_pct": 65.5623405275232,
+    "instructions": 642138391.0,
+    "local_ld": 0.0,
+    "local_st": 0.0,
+    "smem_bytes": 184320
+  },
+  "ablate_convert": {
+    "tensor_pct": 54.694696866508586,
+    "dram_pct": 60.387356982143714,
+    "issue_active": 0.4206086201556641,
+    "eligible": 0.636474149649428,
+    "occupancy_pct": 18.749766449834603,
+    "lsu_shared_pct": 41.24804468331382,
+    "instructions": 392036416.0,
+    "local_ld": 0.0,
+    "local_st": 0.0,
+    "smem_bytes": 116736
+  },
+  "ablate_promote": {
+    "tensor_pct": 53.88442712094891,
+    "dram_pct": 59.73028962395909,
+    "issue_active": 0.412077164157936,
+    "eligible": 0.6296904535656764,
+    "occupancy_pct": 18.749770316077598,
+    "lsu_shared_pct": 39.461231390456085,
+    "instructions": 390665504.0,
+    "local_ld": 0.0,
+    "local_st": 0.0,
+    "smem_bytes": 116736
+  },
+  "ablate_both": {
+    "tensor_pct": 58.17875094835233,
+    "dram_pct": 64.81945812732988,
+    "issue_active": 0.29924163057793207,
+    "eligible": 0.41246398565178516,
+    "occupancy_pct": 18.749748534128308,
+    "lsu_shared_pct": 42.59995984544436,
+    "instructions": 260707616.0,
+    "local_ld": 0.0,
+    "local_st": 0.0,
+    "smem_bytes": 116736
+  }
+}

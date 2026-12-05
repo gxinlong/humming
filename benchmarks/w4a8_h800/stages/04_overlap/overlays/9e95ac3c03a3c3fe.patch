@@ -1,0 +1,20 @@
+diff --git a/humming/include/humming/datatype/dequant_single.cuh b/humming/include/humming/datatype/dequant_single.cuh
+--- a/humming/include/humming/datatype/dequant_single.cuh
++++ b/humming/include/humming/datatype/dequant_single.cuh
+@@ -59,7 +59,15 @@
+ 
+   constexpr uint32_t one = TargetType::kBits == 16 ? 0x00010001 : (TargetType::kBits == 8 ? 0x01010101 : 0x11111111);
+ 
+-  if constexpr (!kHasZeroPoint) {
++  if constexpr (!kHasZeroPoint && SourceType::kBits == 4 && TargetType::kBits == 8) {
++    // Four packed bytes: n + 121 * sign maps [0,7] to [0,7] and [8,15] to [129,136].
++    // Each byte stays below 256, so packed integer arithmetic has no cross-byte carry.
++    const uint32_t low = val & 0x0f0f0f0fu;
++    const uint32_t sign = (val >> 3) & 0x01010101u;
++    uint32_t result;
++    asm("mad.lo.u32 %0, %1, 121, %2;" : "=r"(result) : "r"(sign), "r"(low));
++    return result;
++  } else if constexpr (!kHasZeroPoint) {
+     constexpr uint32_t mask1 = one << (SourceType::kBits - 1);
+     constexpr uint32_t mask2 = mask1 - one;
+     constexpr uint32_t delta_bits1 = TargetType::kBits - SourceType::kBits;

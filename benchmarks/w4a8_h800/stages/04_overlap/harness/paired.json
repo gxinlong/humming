@@ -1,0 +1,208 @@
+{
+  "host": "lshb-qs-hrlt-57",
+  "device": "_CudaDeviceProperties(name='NVIDIA L20Y', major=9, minor=0, total_memory=81089MB, multi_processor_count=132, uuid=db21caf6-d7ec-b91d-2c96-e2fb5aabe6cf, pci_bus_id=14, pci_device_id=0, pci_domain_id=0, L2_cache_size=50MB)",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "humming_version": "0.1.20",
+  "python": "/gxl-workspace/github/DeepGEMM/.venv/bin/python",
+  "cutlass_libs": {
+    "/opt/sglang-cu130/lib/python3.12/site-packages/sgl_kernel/sm90/common_ops.abi3.so": "515c61ef915a78cad63ddaf0301552605641a08522236c85084a2186b7a839ef"
+  },
+  "fixture_sha256": "b7a64c0fa8f3b14d560aa0f0d25145f993ce5ebe3c1c92d2ed29873e1dfa2b54",
+  "layer": {
+    "sm_version": 90,
+    "shape_n": 2048,
+    "shape_k": 4096,
+    "pad_shape_n": 0,
+    "pad_shape_k": 0,
+    "num_experts": 512,
+    "b_dtype": "uint4",
+    "a_dtype": "float8e4m3",
+    "c_dtype": "bfloat16",
+    "bs_dtype": "bfloat16",
+    "as_dtype": "float32",
+    "input_quant_mode": "static_tensor",
+    "input_scale_group_size": 0,
+    "weight_scale_group_size": 128,
+    "weight_scale_group_size_n": 0,
+    "weight_scale_type": "group",
+    "weight_scale_2_type": "none",
+    "use_int_weight_scale": false,
+    "use_fused_e8m0_scale": false,
+    "has_zero_point": false,
+    "is_fp_zero_point": false,
+    "has_bias": false,
+    "use_packed_k_layout": true
+  },
+  "compute": {
+    "use_f16_accum": false,
+    "use_batch_invariant": false,
+    "use_m_major_input_scale": false,
+    "gemm_type": "grouped_contiguous"
+  },
+  "tune": {
+    "mma_type": "wgmma",
+    "block_shape": [
+      96,
+      128,
+      128
+    ],
+    "warp_shape": [
+      96,
+      16,
+      128
+    ],
+    "num_stages": 4,
+    "num_ctas_per_sm": 1,
+    "use_warp_spec": true,
+    "use_tma": true,
+    "use_stream_k": false,
+    "smem_reuse_mode": "none",
+    "producer_stage_unroll": 1,
+    "wgmma_split_issue_wait": true,
+    "wgmma_use_late_as": false,
+    "raster_group_m": 1
+  },
+  "check": {
+    "finite": true,
+    "relative_rmse": 4.491233391616452e-05,
+    "max_abs": 0.015625,
+    "fraction_identical": 0.9995215773582459,
+    "cutlass_vs_fp32": {
+      "sampled_output_elements": 16,
+      "max_abs_error": 0.0023905038833618164,
+      "rtol": 0.015,
+      "atol": 0.012
+    },
+    "humming_vs_fp32": {
+      "sampled_output_elements": 16,
+      "max_abs_error": 0.0023905038833618164,
+      "rtol": 0.015,
+      "atol": 0.012
+    }
+  },
+  "warmup": 10,
+  "iterations": 100,
+  "exclusive_gpu_pids": [
+    [
+      3131813
+    ],
+    [
+      3131813
+    ],
+    [
+      3131813
+    ],
+    [
+      3131813
+    ],
+    [
+      3131813
+    ],
+    [
+      3131813
+    ]
+  ],
+  "blocks": [
+    {
+      "backend": "cutlass",
+      "block_ms": 217.7908477783203,
+      "mean_us": 2177.908477783203
+    },
+    {
+      "backend": "humming",
+      "block_ms": 139.2400360107422,
+      "mean_us": 1392.4003601074219
+    },
+    {
+      "backend": "humming",
+      "block_ms": 143.61766052246094,
+      "mean_us": 1436.1766052246094
+    },
+    {
+      "backend": "cutlass",
+      "block_ms": 217.24147033691406,
+      "mean_us": 2172.4147033691406
+    },
+    {
+      "backend": "cutlass",
+      "block_ms": 218.17344665527344,
+      "mean_us": 2181.7344665527344
+    },
+    {
+      "backend": "humming",
+      "block_ms": 141.68719482421875,
+      "mean_us": 1416.8719482421875
+    }
+  ],
+  "prof": {
+    "cutlass": {
+      "activities": {
+        "void int4_fp8_get_group_gemm_starts<cutlass::float_e4m3_t, signed char, cutlass::bfloat16_t, float>(int*, cutlass::float_e4m3_t**, signed char**, cutlass::bfloat16_t**, float**, cutlass::bfloat16_t**, cutlass::float_e4m3_t*, signed char*, cutlass::bfloat16_t*, float*, cutlass::bfloat16_t*, long, long, bool, bool)": [
+          1.248,
+          1.249,
+          1.216,
+          1.248,
+          1.248,
+          1.216,
+          1.248,
+          1.216,
+          1.248,
+          1.248
+        ],
+        "_ZN7cutlass13device_kernelINS_4gemm6kernel13GemmUniversalINS1_17GroupProblemShapeIN4cute5tupleIJiiiEEEEENS1_10collective28CollectiveMmaArrayMixedInputINS1_49MainloopSm90ArrayTmaGmmaWarpSpecializedMixedInputILi3ENS6_IJNS5_1CILi1EEESD_SD_EEENS1_43KernelPtrArrayTmaWarpSpecializedCooperativeEEENS6_IJNSC_ILi128EEENSC_ILi64EEENSC_ILi512EEEEEENS6_IJNS_15integer_subbyteILi4ELb1EEENS_5ArrayINS_10bfloat16_tELi4ELb0EEEEEEPNS6_IJlSD_NSC_ILi0EEEEEENS_12float_e4m3_tEST_NS5_8TiledMMAINS5_8MMA_AtomIJNS5_4SM904GMMA30MMA_64x64x32_F32E4M3E4M3_RS_TNILNSY_7ScaleInE1ELS10_1EEEEEENS5_6LayoutINS6_IJNSC_ILi2EEESD_SD_EEENS6_IJSD_SR_SR_EEEEENS6_IJNS5_10UnderscoreES18_S18_EEEEENS5_13SM90_TMA_LOADENS5_14ComposedLayoutINS5_7SwizzleILi3ELi4ELi3EEENS5_18smem_ptr_flag_bitsILi4EEENS13_INS6_IJNSC_ILi8EEENSC_ILi256EEEEEENS6_IJS1I_SD_EEEEEEENS5_9Copy_AtomIJNS5_39AutoVectorizingCopyWithAssumedAlignmentILi128EEESM_EEENS5_8identityES1B_NS1C_IS1E_NS1F_ILi8EEENS13_INS6_IJS1H_SH_EEENS6_IJSH_SD_EEEEEEEvS1R_EENS_8epilogue10collective18CollectiveEpilogueINS1Y_30Sm90PtrArrayTmaWarpSpecializedILi3ELi2ELi16ELb1ELb0ELi2EEEJSK_NS6_IJSH_NSC_ILi32EEEEEESO_PNS6_IJSD_lSR_EEESO_S26_NS1Y_6fusion15FusionCallbacksIS22_NS27_17LinearCombinationISO_fSO_fLNS_15FloatRoundStyleE2EEESK_S24_JEEES1B_NS1C_IS1E_NS1F_ILi16EEENS13_INS6_IJSI_S1H_EEENS6_IJSD_SI_EEEEEEENS5_17SM75_U16x8_LDSM_TENS5_14SM90_TMA_STOREES2H_NS5_17SM90_U16x8_STSM_TENS1N_IJNS5_17SM90_U32x4_STSM_NENS_6half_tEEEEvEEEvvEEEEvNT_6ParamsE": [
+          2186.613,
+          2189.46,
+          2185.94,
+          2201.716,
+          2186.708,
+          2199.828,
+          2177.716,
+          2187.124,
+          2176.18,
+          2183.445
+        ]
+      },
+      "span_us": [
+        2188.1171875,
+        2190.9970703125,
+        2187.4443359375,
+        2203.251953125,
+        2188.2119140625,
+        2201.30078125,
+        2179.220703125,
+        2188.595703125,
+        2177.68359375,
+        2184.94921875
+      ]
+    },
+    "humming": {
+      "activities": {
+        "void humming<MmaOpClass, Shape<0u, 2048u, 4096u>, Shape<96u, 128u, 128u>, Shape<96u, 16u, 128u>, Shape<0u, 0u, 0u>, FloatingPointType<8u, 4u, 3u>, IntegerType<false, 4u>, FloatingPointType<16u, 8u, 7u>, FloatingPointType<16u, 8u, 7u>, LayerConfig, ComputeConfig, TuningConfig>(KernelTensorParamType<TuningConfig::kUseTmaA>::Type, KernelTensorParamType<TuningConfig::kUseTmaB>::Type, KernelTensorParamType<TuningConfig::kUseTmaC>::Type, KernelTensorParamType<TuningConfig::kUseTmaAS>::Type, KernelTensorParamType<TuningConfig::kUseTmaAS2>::Type, KernelTensorParamType<TuningConfig::kUseTmaBS>::Type, KernelTensorParamType<TuningConfig::kUseTmaBZP>::Type, KernelTensorParamType<TuningConfig::kUseTmaBias>::Type, KernelTensorParamType<TuningConfig::kUseTmaBS2>::Type, unsigned int const*, unsigned int const*, unsigned int const*, unsigned int const*, CUtensorMap_st*, int*, unsigned int, unsigned int, bool)": [
+          1302.104,
+          1302.391,
+          1289.719,
+          1298.808,
+          1294.04,
+          1292.439,
+          1291.832,
+          1294.199,
+          1290.871,
+          1297.752
+        ]
+      },
+      "span_us": [
+        1302.103515625,
+        1302.390625,
+        1289.71875,
+        1298.8076171875,
+        1294.0400390625,
+        1292.439453125,
+        1291.83203125,
+        1294.19921875,
+        1290.87109375,
+        1297.751953125
+      ]
+    }
+  }
+}

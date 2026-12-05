@@ -1,0 +1,174 @@
+[
+  {
+    "name": "base_p40",
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/base/humming/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    }
+  },
+  {
+    "name": "imad_slab",
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    }
+  },
+  {
+    "name": "ctas2_s3_p24_u0",
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 3,
+      "num_ctas_per_sm": 2,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 24
+    },
+    "register_usage_level": 0
+  },
+  {
+    "name": "ctas2_s3_p24_u10",
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 3,
+      "num_ctas_per_sm": 2,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 24
+    },
+    "register_usage_level": 10
+  },
+  {
+    "name": "ctas2_s3_p40_u0",
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 3,
+      "num_ctas_per_sm": 2,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "register_usage_level": 0
+  },
+  {
+    "name": "ctas2_s3_p40_u10",
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 3,
+      "num_ctas_per_sm": 2,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "register_usage_level": 10
+  }
+]

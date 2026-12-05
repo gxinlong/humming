@@ -1,0 +1,426 @@
+{
+  "workspace": "/gxl-workspace/humming_overlap_20261205",
+  "ncu_reports": [
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_overlap_20261205/profile/ablate_both_control/reports/full.ncu-rep",
+      "size": 3325431,
+      "sha256": "324d72f6cbd20817b39d890db26d2e4df1e3f7f51ac9049cefcfe469df7d638c"
+    },
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_overlap_20261205/profile/ablate_convert_control/reports/full.ncu-rep",
+      "size": 3593923,
+      "sha256": "cb1afa574633c9b906d9816b352c5710cf5c0cef49d13ff69f1e6020eacf33e8"
+    },
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_overlap_20261205/profile/ablate_promote_control/reports/full.ncu-rep",
+      "size": 3542281,
+      "sha256": "62572cb8aae0d7d61c17cd36ed5197cb04eb1b46bfd47bd67a6b31cfd49f4985"
+    },
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_overlap_20261205/profile/decoupled_rs_control/reports/full.ncu-rep",
+      "size": 3899245,
+      "sha256": "08bc2a3826e8697bc0a74e38910a855f2d90b6b4b853e62391639209bc13c964"
+    },
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_overlap_20261205/profile/decoupled_rs_control/reports/source.ncu-rep",
+      "size": 2102924,
+      "sha256": "1399bee396f5e207598a3439b2bda1f164901434bba91ac14aa2f2cfe85cfe76"
+    },
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_overlap_20261205/profile/producer_p64_control/reports/full.ncu-rep",
+      "size": 4068065,
+      "sha256": "9bedc609d5646e55970b23247886db540eae47d2027efe7b14629a7199475d11"
+    },
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_overlap_20261205/profile/producer_p64_control/reports/source.ncu-rep",
+      "size": 2228959,
+      "sha256": "54dfe84a5a54265faea605fccf4bac95a1907e700e5aef20421bd25ad169b653"
+    },
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_overlap_20261205/profile/three_role_rs_control/reports/full.ncu-rep",
+      "size": 3805983,
+      "sha256": "7eeae8feb027e1f96365140f20ce4d2d6d2737752db8e2bca9bd5dcb03680339"
+    },
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_overlap_20261205/profile/three_role_rs_source_retry/reports/source.ncu-rep",
+      "size": 2114872,
+      "sha256": "132975ce60d3d55c9d5ab58b66b7f3a534cd6eaec38f233474b397e02fc441b2"
+    }
+  ],
+  "candidate_cubins": [
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/2c184055319ace2c8c4fae778bff284e/kernel.cubin",
+      "sha256": "0f7b1b6ccbebf4e82b2c843c032ab371e597a725804497b4671e3d2f15bea60d"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/cfafee109ea800d65e6119af6cd7e698/kernel.cubin",
+      "sha256": "88bf4cfa2ba7891ddb6c09cdad40b24f55eb4f229679dd84d9ece042810eace4"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/a4c5ea2eb11ebf83378b26cf556fda80/kernel.cubin",
+      "sha256": "312fcfbd33b4efee9b35191b41040c77e5eaedd1fef9c7a97de6a848561b18e8"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/c2afe688c78e4e7d5a86133db38fa68f/kernel.cubin",
+      "sha256": "2309cceffefae4ae8584aca94ef415d6268200b4cc5ee62a0c884d8588822dac"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/cede8cbe9da938e993eb737cbaef4646/kernel.cubin",
+      "sha256": "56ecde60fac935d0fabb1c6af02352556f86b0d211dcfd58d7ae7bff95cd606c"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/b0e4ccbd09c1c752efdc239d10fcf9b5/kernel.cubin",
+      "sha256": "365924c5a90feca211045fdcde156ca02e70d8126e410391d0937286941f7572"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/d86391ea3b73857b358ffe7db95e9ccc/kernel.cubin",
+      "sha256": "5e70996cc40a7827eae7bdef1a4366d8c5259e0f24ac144b49ff2a696f87fdb4"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/c2afe688c78e4e7d5a86133db38fa68f/kernel.cubin",
+      "sha256": "2309cceffefae4ae8584aca94ef415d6268200b4cc5ee62a0c884d8588822dac"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/cede8cbe9da938e993eb737cbaef4646/kernel.cubin",
+      "sha256": "56ecde60fac935d0fabb1c6af02352556f86b0d211dcfd58d7ae7bff95cd606c"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/b0e4ccbd09c1c752efdc239d10fcf9b5/kernel.cubin",
+      "sha256": "365924c5a90feca211045fdcde156ca02e70d8126e410391d0937286941f7572"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/d86391ea3b73857b358ffe7db95e9ccc/kernel.cubin",
+      "sha256": "5e70996cc40a7827eae7bdef1a4366d8c5259e0f24ac144b49ff2a696f87fdb4"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/e6c87edd972114a4bc2d8eb88eae5b29/kernel.cubin",
+      "sha256": "f284fac49cf90ee1bee0cbc2263d307a7361b3c81e15acb065e23333c0b8317d"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/1054dd649f2d3b9ba18468fb4fda7407/kernel.cubin",
+      "sha256": "ca62f7cb4141a89305c82459c1deaddda7d993f4ee3acd560a7ec6baa6be7a84"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/436327b73b798b67a75d04a288f6240c/kernel.cubin",
+      "sha256": "f1229c56fbd9b5682be26b9c2053c34a8804dabadd275f97ea4200e6d267dc71"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/083a6875537f51041dee38313a4623ea/kernel.cubin",
+      "sha256": "1e6d560f23ee27d04373e176819d56bfd576ffcc73c51f76f84e22ab4ea8dc23"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/4daecd5fa6daf7732f891491211b35b0/kernel.cubin",
+      "sha256": "ca53e98b838c236311013f15f3ab4a11ae66b8f47330e1e9352c6e240c954b41"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/20583c0beff7f6cf40349e26918a6730/kernel.cubin",
+      "sha256": "3fb71595a5e46af3344fed782549ebdb7d79283cc2bffa32383267a956000c62"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/2401295c82212484d9d6f845c88c5b64/kernel.cubin",
+      "sha256": "dadcf5a7eabc8bb17a85f31c5feef5ec53cd4270f2b88b0d7e565a7c25503dbe"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/c4e58e8d31f8321937192af35ab72dcc/kernel.cubin",
+      "sha256": "cd4eb6a0823b5fc778d88383c9faebd520c2ff151370f29b3e1a70ac14dfbb59"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f9c47d9ff8c5de5928292d5bc4e2cc2c/kernel.cubin",
+      "sha256": "25b556b3547ec1ae9f06bac9fe4dd1866e098e90eb6b73149c772d78b59fb3d0"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f025a0f01b7ab8322adb4d9bfed0aca2/kernel.cubin",
+      "sha256": "702d62273faa30e6eccc16eeffd6941f64a97aefb9922a9f04460da84d944fc8"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/bb86fea0c7ee4e92e1c24415a62ecc14/kernel.cubin",
+      "sha256": "226e565a3b6569f7f39a29ba761a4fb7346da39325dc77d029d82637e13e2ee4"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/db805f5e3b7e50a98ca7258653e2c1f0/kernel.cubin",
+      "sha256": "851b97828c2594ac2cb5b101c6d0abffe9b11ff98683354aea11a51bc0781ee4"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/7a35dd8b90c0ee24466077ef1148968f/kernel.cubin",
+      "sha256": "86f5c5bdf565697ba5d762472ef4d438e575fafb3581a4a3ec351b9487abe85f"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/de13bfb0292f7facd6fb5b66641b374b/kernel.cubin",
+      "sha256": "5332ef96b5a119206c99ac774fe98785c05eafcbac3d8ed5c7c8cd26351f2193"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/e5f0ece4e163d081eca391b2e27eab89/kernel.cubin",
+      "sha256": "71fe3ee938b5923de29f512f3f92d93ca9e65aca90ee4171bb5fbaa955d63898"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/d954501edb9e38cf2d96e1e9e2192094/kernel.cubin",
+      "sha256": "37ea582735f66a0c681059ee63235089570c89cf2d70f6cc5951821785e015be"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/d38ea06819ef18a34906b19754e783b5/kernel.cubin",
+      "sha256": "b3ad824c1053552f2099d45ed92ec80100a48844f6009e5484e475e7df1caa37"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/37324c559af4c5834778646f644bfa49/kernel.cubin",
+      "sha256": "4415f15863c2f67e9b1fdc9a232d0cd53f6171eadc63d4a6508db28115eb7a50"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/0f83ca54f901d620e46ddd59c4fcd442/kernel.cubin",
+      "sha256": "c2cd8215b2d2f38d87e1bea122400897665491aee3647bd8ecdef912224efd1f"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/1a2b8fcc0b1a625058b735c7547a1e8c/kernel.cubin",
+      "sha256": "5917f3e1c94592242f613855662a6625eba167aee9ae56c1700b10db26a1fcf4"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/2fa212707f328a463957c9909ce430f8/kernel.cubin",
+      "sha256": "4749fc5f26b5748e0053431c0c315c2f3376e634014712f0867ade75f17625b2"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/8fcb150f9ac4c7f0a901615bab82c927/kernel.cubin",
+      "sha256": "7c8a44b72168145eb44f43a57b939722c9899f2efa4b3cd0208f156de95f2209"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/659f4a4d1d7e9b0d5bc727c7eabd0632/kernel.cubin",
+      "sha256": "84c280885e1984643219b9825c1babd0655d81f80d8d8a2906d7826d1bf9214e"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/db12f77a0306be87a7218a2c055cfb73/kernel.cubin",
+      "sha256": "7c8a44b72168145eb44f43a57b939722c9899f2efa4b3cd0208f156de95f2209"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/81a02a4e24812e43ac1994a912ab9a6c/kernel.cubin",
+      "sha256": "5f8c2c02119d98290206eb9fb0ba843b6e956c6cb9284d4e38189caf6fbfb777"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f02db8314ac598e90f3fe0d6df84b38d/kernel.cubin",
+      "sha256": "086dee7ea134632bc729cc2c89e095b4d4bb576bb8943f16a191caf3a69603b4"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/5fb616e8f123ebc67deb2f600dabd9ce/kernel.cubin",
+      "sha256": "fe376056af6b832b4e063d4851b2d7e80333788aacf9cec31ee4626bd40b7bec"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/8fcb150f9ac4c7f0a901615bab82c927/kernel.cubin",
+      "sha256": "7c8a44b72168145eb44f43a57b939722c9899f2efa4b3cd0208f156de95f2209"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/659f4a4d1d7e9b0d5bc727c7eabd0632/kernel.cubin",
+      "sha256": "84c280885e1984643219b9825c1babd0655d81f80d8d8a2906d7826d1bf9214e"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/db12f77a0306be87a7218a2c055cfb73/kernel.cubin",
+      "sha256": "7c8a44b72168145eb44f43a57b939722c9899f2efa4b3cd0208f156de95f2209"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/709724053324d2f5ee2d0eca6db2c625/kernel.cubin",
+      "sha256": "b6cc9caf3df57fb2d4aec57bdeb24fdf7ec44d2050af486dc7cdb2fb51b62ebc"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/486e7ac88c3657670e1fa1b5590872d7/kernel.cubin",
+      "sha256": "0163ff472ae6d8538c12009794bd19c8062b30d6f9d78c7decb3c7f63f59ea57"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/411ee5d25ed5b75a808182f4b697871f/kernel.cubin",
+      "sha256": "8aab4420a5a95906132b891ab4e028a693a55b9d2583ec64d0a43791d6acf273"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/066d40502e4ce5c0976ba64096eab474/kernel.cubin",
+      "sha256": "09cbd641ecb47babdb92b437daad3b8ce2489cc3ba1254c6230f26fe6ce582d0"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/5a5593e3cf6232a2cd8ce22d47c809ec/kernel.cubin",
+      "sha256": "225d0cc0feead73fbb9a540b7bb06bae729d4d396f8df43b8e7fa9fd75190d87"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/2b6f382bc017d31f64577ca63ff74601/kernel.cubin",
+      "sha256": "bdc43c44fcb6f1c34097ea9b921bbd583a6cbe23b8c2bf7b1da64b4503e9c76a"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/10bc799c89d1276f07c8a0b38baedbd8/kernel.cubin",
+      "sha256": "d9fd940675f0968aca467457bffff7b31a164997d2369043985f50799c6ff3a9"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/48ab922c068828c1b4a9cf121622c551/kernel.cubin",
+      "sha256": "cb7c5a26650a0babf2cd5c25f35a730d488427545da5d4a8bd27cea6d8d97995"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+      "sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+      "sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/b675713167490d844f3467d1a92d919b/kernel.cubin",
+      "sha256": "acf01d4c43d4fd78ecb975eecd1971a78a6108b43537bfad5540aedf7d6491eb"
+    },
+    {
+      "path": "/gxl-workspace/humming_overlap_20261205/cache/a69c24be1879dac6b39c6c2d55ebb8a6/kernel.cubin",
+      "sha256": "08cad3d6ad26493caf9b0d546dfeff9046d12fbc091adfc1001756ccd871c59e"
+    }
+  ],
+  "large_arrays_and_trace_files": "Preserved in the original workspace; not copied into Git."
+}

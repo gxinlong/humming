@@ -1,0 +1,5174 @@
+[
+  {
+    "record_id": "ablations:0:base_p40",
+    "result": "results/ablations.json",
+    "name": "base_p40",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/base/humming/include",
+    "cubin_sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1408.623046875,
+      1426.7362976074219,
+      1441.5423583984375,
+      1442.1603393554688,
+      1450.6877136230469
+    ],
+    "paired_mean_us": 1433.949951171875,
+    "standalone_mean_us": 1426.4253234863281,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": null,
+    "source_status": "identical_to_base_headers",
+    "header_tree_sha256": "47acfbcd1a318d6a0a6f31238625f19900716cf95cd254f51c3da7ddf28457a2"
+  },
+  {
+    "record_id": "ablations:1:imad_slab",
+    "result": "results/ablations.json",
+    "name": "imad_slab",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1313.4310913085938,
+      1306.0018920898438,
+      1330.2114868164062,
+      1333.0140686035156,
+      1315.3575134277344
+    ],
+    "paired_mean_us": 1319.6032104492188,
+    "standalone_mean_us": 1320.3352966308594,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "ablations:2:ablate_convert",
+    "result": "results/ablations.json",
+    "name": "ablate_convert",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/ablate_convert/humming/include",
+    "cubin_sha256": "0f7b1b6ccbebf4e82b2c843c032ab371e597a725804497b4671e3d2f15bea60d",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/2c184055319ace2c8c4fae778bff284e/kernel.cubin",
+    "correctness": null,
+    "error": null,
+    "paired_times_us": [
+      1212.8221130371094,
+      1236.1727905273438,
+      1234.5136260986328,
+      1232.0089721679688,
+      1237.0982360839844
+    ],
+    "paired_mean_us": 1230.5231475830078,
+    "standalone_mean_us": 1216.2360229492188,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/084c443776bcbc11.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "084c443776bcbc111e0c1fe49f4db02c2a9afabbdd2ae120bf18b15840c11d1a"
+  },
+  {
+    "record_id": "ablations:3:ablate_promote",
+    "result": "results/ablations.json",
+    "name": "ablate_promote",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/ablate_promote/humming/include",
+    "cubin_sha256": "88bf4cfa2ba7891ddb6c09cdad40b24f55eb4f229679dd84d9ece042810eace4",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/cfafee109ea800d65e6119af6cd7e698/kernel.cubin",
+    "correctness": null,
+    "error": null,
+    "paired_times_us": [
+      1245.481948852539,
+      1239.6243286132812,
+      1239.730224609375,
+      1232.9417419433594,
+      1233.0445098876953
+    ],
+    "paired_mean_us": 1238.16455078125,
+    "standalone_mean_us": 1215.7769622802734,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/2bc907f4185bfa57.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "2bc907f4185bfa579d0f0a750022f817cb57ffcfec8ddc6af4f7e15c4d7cdd71"
+  },
+  {
+    "record_id": "ablations:4:ablate_both",
+    "result": "results/ablations.json",
+    "name": "ablate_both",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/ablate_both/humming/include",
+    "cubin_sha256": "312fcfbd33b4efee9b35191b41040c77e5eaedd1fef9c7a97de6a848561b18e8",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/a4c5ea2eb11ebf83378b26cf556fda80/kernel.cubin",
+    "correctness": null,
+    "error": null,
+    "paired_times_us": [
+      1129.2310333251953,
+      1144.2396545410156,
+      1138.1731414794922,
+      1141.196517944336,
+      1152.8543853759766
+    ],
+    "paired_mean_us": 1141.1389465332031,
+    "standalone_mean_us": 1143.4965057373047,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/813b9fcfba99021d.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "813b9fcfba99021d88b03000053879e0e46708d621edff2e3f796a80942ad05f"
+  },
+  {
+    "record_id": "barrier:0:base_p40",
+    "result": "results/barrier.json",
+    "name": "base_p40",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/base/humming/include",
+    "cubin_sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": 1430.8614603678386,
+    "result_contains_failed_candidates": true,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": null,
+    "source_status": "identical_to_base_headers",
+    "header_tree_sha256": "47acfbcd1a318d6a0a6f31238625f19900716cf95cd254f51c3da7ddf28457a2"
+  },
+  {
+    "record_id": "barrier:1:imad_slab",
+    "result": "results/barrier.json",
+    "name": "imad_slab",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": 1309.1095479329426,
+    "result_contains_failed_candidates": true,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "barrier:2:warp_arrive",
+    "result": "results/barrier.json",
+    "name": "warp_arrive",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/warp_arrive/humming/include",
+    "cubin_sha256": "2309cceffefae4ae8584aca94ef415d6268200b4cc5ee62a0c884d8588822dac",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/c2afe688c78e4e7d5a86133db38fa68f/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": 1298.7167104085286,
+    "result_contains_failed_candidates": true,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/abb955640386ef49.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "abb955640386ef49f0f47c611564ca6e6c70c70f1a03d3599cc20f0fedb0e581"
+  },
+  {
+    "record_id": "barrier:3:wg_arrive",
+    "result": "results/barrier.json",
+    "name": "wg_arrive",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/wg_arrive/humming/include",
+    "cubin_sha256": "56ecde60fac935d0fabb1c6af02352556f86b0d211dcfd58d7ae7bff95cd606c",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/cede8cbe9da938e993eb737cbaef4646/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": 1304.5955912272136,
+    "result_contains_failed_candidates": true,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/fb18ac68cdb0fc29.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "fb18ac68cdb0fc29f2939e6ddf1161cf1d7d4e3bcaabc3201142e4cf048ded84"
+  },
+  {
+    "record_id": "barrier:4:wait_hint32",
+    "result": "results/barrier.json",
+    "name": "wait_hint32",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/wait_hint32/humming/include",
+    "cubin_sha256": "365924c5a90feca211045fdcde156ca02e70d8126e410391d0937286941f7572",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/b0e4ccbd09c1c752efdc239d10fcf9b5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": "([273040, 273588], 273588, 'GPU-0d751894-d656-ec9a-8dbd-6c27da830c5a')",
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": null,
+    "result_contains_failed_candidates": true,
+    "status": "candidate_error",
+    "source_overlay": "overlays/b4a0ffc2180f5beb.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "b4a0ffc2180f5beb8a8a4ea7d936d7945c440d8df9eab9dfd78929b4ede40d25"
+  },
+  {
+    "record_id": "barrier:5:wait_hint0",
+    "result": "results/barrier.json",
+    "name": "wait_hint0",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/wait_hint0/humming/include",
+    "cubin_sha256": "5e70996cc40a7827eae7bdef1a4366d8c5259e0f24ac144b49ff2a696f87fdb4",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/d86391ea3b73857b358ffe7db95e9ccc/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": "([273040, 273588], 273588, 'GPU-0d751894-d656-ec9a-8dbd-6c27da830c5a')",
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": null,
+    "result_contains_failed_candidates": true,
+    "status": "candidate_error",
+    "source_overlay": "overlays/640b2155ec1c1438.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "640b2155ec1c1438d22d26f51fb660cda441dc198fca2b44965e22a040853d28"
+  },
+  {
+    "record_id": "barrier_retry:0:base_p40",
+    "result": "results/barrier_retry.json",
+    "name": "base_p40",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/base/humming/include",
+    "cubin_sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1442.5910949707031,
+      1447.0176696777344,
+      1454.090576171875,
+      1453.0947875976562,
+      1445.5183410644531
+    ],
+    "paired_mean_us": 1448.4624938964844,
+    "standalone_mean_us": 1424.1462097167969,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": null,
+    "source_status": "identical_to_base_headers",
+    "header_tree_sha256": "47acfbcd1a318d6a0a6f31238625f19900716cf95cd254f51c3da7ddf28457a2"
+  },
+  {
+    "record_id": "barrier_retry:1:imad_slab",
+    "result": "results/barrier_retry.json",
+    "name": "imad_slab",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1317.9490661621094,
+      1301.2223815917969,
+      1295.2963256835938,
+      1322.5718688964844,
+      1329.7077941894531
+    ],
+    "paired_mean_us": 1313.3494873046875,
+    "standalone_mean_us": 1314.6602783203125,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "barrier_retry:2:warp_arrive",
+    "result": "results/barrier_retry.json",
+    "name": "warp_arrive",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/warp_arrive/humming/include",
+    "cubin_sha256": "2309cceffefae4ae8584aca94ef415d6268200b4cc5ee62a0c884d8588822dac",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/c2afe688c78e4e7d5a86133db38fa68f/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1322.0944213867188,
+      1310.2870178222656,
+      1332.4922180175781,
+      1328.8819885253906,
+      1311.4886474609375
+    ],
+    "paired_mean_us": 1321.0488586425781,
+    "standalone_mean_us": 1325.9981079101562,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/abb955640386ef49.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "abb955640386ef49f0f47c611564ca6e6c70c70f1a03d3599cc20f0fedb0e581"
+  },
+  {
+    "record_id": "barrier_retry:3:wg_arrive",
+    "result": "results/barrier_retry.json",
+    "name": "wg_arrive",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/wg_arrive/humming/include",
+    "cubin_sha256": "56ecde60fac935d0fabb1c6af02352556f86b0d211dcfd58d7ae7bff95cd606c",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/cede8cbe9da938e993eb737cbaef4646/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1289.5504760742188,
+      1337.8092956542969,
+      1327.2140502929688,
+      1335.9907531738281,
+      1331.5756225585938
+    ],
+    "paired_mean_us": 1324.4280395507812,
+    "standalone_mean_us": 1327.55615234375,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/fb18ac68cdb0fc29.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "fb18ac68cdb0fc29f2939e6ddf1161cf1d7d4e3bcaabc3201142e4cf048ded84"
+  },
+  {
+    "record_id": "barrier_retry:4:wait_hint32",
+    "result": "results/barrier_retry.json",
+    "name": "wait_hint32",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/wait_hint32/humming/include",
+    "cubin_sha256": "365924c5a90feca211045fdcde156ca02e70d8126e410391d0937286941f7572",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/b0e4ccbd09c1c752efdc239d10fcf9b5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1329.5286560058594,
+      1323.2675170898438,
+      1298.5990905761719,
+      1319.0924072265625,
+      1327.4502563476562
+    ],
+    "paired_mean_us": 1319.5875854492188,
+    "standalone_mean_us": 1320.5558471679688,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/b4a0ffc2180f5beb.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "b4a0ffc2180f5beb8a8a4ea7d936d7945c440d8df9eab9dfd78929b4ede40d25"
+  },
+  {
+    "record_id": "barrier_retry:5:wait_hint0",
+    "result": "results/barrier_retry.json",
+    "name": "wait_hint0",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/wait_hint0/humming/include",
+    "cubin_sha256": "5e70996cc40a7827eae7bdef1a4366d8c5259e0f24ac144b49ff2a696f87fdb4",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/d86391ea3b73857b358ffe7db95e9ccc/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1320.2578735351562,
+      1332.3692321777344,
+      1303.4095764160156,
+      1330.625,
+      1338.7429809570312
+    ],
+    "paired_mean_us": 1325.0809326171875,
+    "standalone_mean_us": 1316.7568054199219,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/640b2155ec1c1438.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "640b2155ec1c1438d22d26f51fb660cda441dc198fca2b44965e22a040853d28"
+  },
+  {
+    "record_id": "decoupled:0:base_p40",
+    "result": "results/decoupled.json",
+    "name": "base_p40",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/base/humming/include",
+    "cubin_sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1438.1205749511719,
+      1438.2829284667969,
+      1454.4937133789062,
+      1440.712890625,
+      1413.3952331542969
+    ],
+    "paired_mean_us": 1437.0010681152344,
+    "standalone_mean_us": 1434.5121154785156,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": null,
+    "source_status": "identical_to_base_headers",
+    "header_tree_sha256": "47acfbcd1a318d6a0a6f31238625f19900716cf95cd254f51c3da7ddf28457a2"
+  },
+  {
+    "record_id": "decoupled:1:imad_slab",
+    "result": "results/decoupled.json",
+    "name": "imad_slab",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1328.3590698242188,
+      1331.6604614257812,
+      1338.9225769042969,
+      1327.3677062988281,
+      1323.2421875
+    ],
+    "paired_mean_us": 1329.910400390625,
+    "standalone_mean_us": 1314.6759338378906,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "decoupled:2:decoupled_rs",
+    "result": "results/decoupled.json",
+    "name": "decoupled_rs",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/decoupled_rs/humming/include",
+    "cubin_sha256": "f284fac49cf90ee1bee0cbc2263d307a7361b3c81e15acb065e23333c0b8317d",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/e6c87edd972114a4bc2d8eb88eae5b29/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1563.8029479980469,
+      1585.1251220703125,
+      1594.217529296875,
+      1587.1328735351562,
+      1595.3840637207031
+    ],
+    "paired_mean_us": 1585.1325073242188,
+    "standalone_mean_us": 1562.4912109375,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/27e5ad280f5a2f7c.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "27e5ad280f5a2f7c063c212c49867392a856c2a93311038feccb438dae8067d7"
+  },
+  {
+    "record_id": "decoupled:3:decoupled_ss",
+    "result": "results/decoupled.json",
+    "name": "decoupled_ss",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/decoupled_ss/humming/include",
+    "cubin_sha256": "ca62f7cb4141a89305c82459c1deaddda7d993f4ee3acd560a7ec6baa6be7a84",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/1054dd649f2d3b9ba18468fb4fda7407/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1698.4413146972656,
+      1684.6511840820312,
+      1676.4384460449219,
+      1702.5970458984375,
+      1704.4659423828125
+    ],
+    "paired_mean_us": 1693.3187866210938,
+    "standalone_mean_us": 1673.3984375,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/7e13f33f706601b4.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "7e13f33f706601b4b19ca175048af001a7b43c037cfa5540c9d52c06cc734add"
+  },
+  {
+    "record_id": "early:0:base_p40",
+    "result": "results/early.json",
+    "name": "base_p40",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/base/humming/include",
+    "cubin_sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1431.8911743164062,
+      1409.04541015625,
+      1412.9525756835938,
+      1418.2450866699219,
+      1445.5142211914062
+    ],
+    "paired_mean_us": 1423.5296936035156,
+    "standalone_mean_us": 1424.2257690429688,
+    "result_contains_failed_candidates": true,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": null,
+    "source_status": "identical_to_base_headers",
+    "header_tree_sha256": "47acfbcd1a318d6a0a6f31238625f19900716cf95cd254f51c3da7ddf28457a2"
+  },
+  {
+    "record_id": "early:1:imad_slab",
+    "result": "results/early.json",
+    "name": "imad_slab",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1318.9840698242188,
+      1319.6258544921875,
+      1284.2008972167969,
+      1294.7337341308594,
+      1326.2966918945312
+    ],
+    "paired_mean_us": 1308.7682495117188,
+    "standalone_mean_us": 1300.0374298095703,
+    "result_contains_failed_candidates": true,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "early:2:release_first",
+    "result": "results/early.json",
+    "name": "release_first",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/release_first/humming/include",
+    "cubin_sha256": null,
+    "cubin_external_path": null,
+    "correctness": null,
+    "error": "NVRTCCompiler failed with exit code 1; source and compiler logs: /gxl-workspace/humming_overlap_20261205/cache/980e086cb2ad2e23686fc08ea2ec380d",
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": null,
+    "result_contains_failed_candidates": true,
+    "status": "candidate_error",
+    "source_overlay": "overlays/6553360ef0125f9d.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "6553360ef0125f9ddd94c9885484d1ca29eaae1ca44a6c5f022619b8f3ec8bca"
+  },
+  {
+    "record_id": "early:3:prefetch_release",
+    "result": "results/early.json",
+    "name": "prefetch_release",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/prefetch_release/humming/include",
+    "cubin_sha256": null,
+    "cubin_external_path": null,
+    "correctness": null,
+    "error": "NVRTCCompiler failed with exit code 1; source and compiler logs: /gxl-workspace/humming_overlap_20261205/cache/64c735f799c1997a73ca122263651e39",
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": null,
+    "result_contains_failed_candidates": true,
+    "status": "candidate_error",
+    "source_overlay": "overlays/0581bffa231c1405.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "0581bffa231c140587dbd40ed6420da4cd8db986509c96271b5b754a8302c282"
+  },
+  {
+    "record_id": "early_fixed:0:base_p40",
+    "result": "results/early_fixed.json",
+    "name": "base_p40",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/base/humming/include",
+    "cubin_sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1436.89208984375,
+      1441.9871520996094,
+      1452.7597045898438,
+      1451.0263061523438,
+      1435.928955078125
+    ],
+    "paired_mean_us": 1443.7188415527344,
+    "standalone_mean_us": 1437.7120056152344,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": null,
+    "source_status": "identical_to_base_headers",
+    "header_tree_sha256": "47acfbcd1a318d6a0a6f31238625f19900716cf95cd254f51c3da7ddf28457a2"
+  },
+  {
+    "record_id": "early_fixed:1:imad_slab",
+    "result": "results/early_fixed.json",
+    "name": "imad_slab",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1326.1911010742188,
+      1318.1791687011719,
+      1310.877685546875,
+      1290.5068969726562,
+      1294.1526794433594
+    ],
+    "paired_mean_us": 1307.9815063476562,
+    "standalone_mean_us": 1316.8466491699219,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "early_fixed:2:release_first",
+    "result": "results/early_fixed.json",
+    "name": "release_first",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/release_first/humming/include",
+    "cubin_sha256": "f1229c56fbd9b5682be26b9c2053c34a8804dabadd275f97ea4200e6d267dc71",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/436327b73b798b67a75d04a288f6240c/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1329.1990661621094,
+      1337.1757507324219,
+      1330.7501220703125,
+      1316.6899108886719,
+      1321.3040161132812
+    ],
+    "paired_mean_us": 1327.0237731933594,
+    "standalone_mean_us": 1308.2159423828125,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/6553360ef0125f9d.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "6553360ef0125f9ddd94c9885484d1ca29eaae1ca44a6c5f022619b8f3ec8bca"
+  },
+  {
+    "record_id": "early_fixed:3:prefetch_release",
+    "result": "results/early_fixed.json",
+    "name": "prefetch_release",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/prefetch_release/humming/include",
+    "cubin_sha256": "1e6d560f23ee27d04373e176819d56bfd576ffcc73c51f76f84e22ab4ea8dc23",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/083a6875537f51041dee38313a4623ea/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1324.4566345214844,
+      1302.2752380371094,
+      1320.6022644042969,
+      1324.7184753417969,
+      1316.2406921386719
+    ],
+    "paired_mean_us": 1317.6586608886719,
+    "standalone_mean_us": 1307.0113220214844,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/0581bffa231c1405.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "0581bffa231c140587dbd40ed6420da4cd8db986509c96271b5b754a8302c282"
+  },
+  {
+    "record_id": "producer256:0:base_p40",
+    "result": "results/producer256.json",
+    "name": "base_p40",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/base/humming/include",
+    "cubin_sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1447.8851318359375,
+      1433.0902099609375,
+      1426.5350341796875,
+      1446.2332153320312,
+      1436.3369750976562
+    ],
+    "paired_mean_us": 1438.01611328125,
+    "standalone_mean_us": 1438.8218078613281,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": null,
+    "source_status": "identical_to_base_headers",
+    "header_tree_sha256": "47acfbcd1a318d6a0a6f31238625f19900716cf95cd254f51c3da7ddf28457a2"
+  },
+  {
+    "record_id": "producer256:1:imad_slab",
+    "result": "results/producer256.json",
+    "name": "imad_slab",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1335.396728515625,
+      1336.5997314453125,
+      1325.7583618164062,
+      1314.4735717773438,
+      1319.3661499023438
+    ],
+    "paired_mean_us": 1326.3189086914062,
+    "standalone_mean_us": 1308.0643920898438,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "producer256:2:producer256_p64",
+    "result": "results/producer256.json",
+    "name": "producer256_p64",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 64
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/producer_convert256/humming/include",
+    "cubin_sha256": "ca53e98b838c236311013f15f3ab4a11ae66b8f47330e1e9352c6e240c954b41",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/4daecd5fa6daf7732f891491211b35b0/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1575.975341796875,
+      1545.1344299316406,
+      1556.5158081054688,
+      1569.9382019042969,
+      1572.0751953125
+    ],
+    "paired_mean_us": 1563.9277954101562,
+    "standalone_mean_us": 1560.3582458496094,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/bf97909120a4789d.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "bf97909120a4789df367a2bb00b7695b93583b47b0a77c4c256e8ba43db5c478"
+  },
+  {
+    "record_id": "producer256:3:producer256_p80",
+    "result": "results/producer256.json",
+    "name": "producer256_p80",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 80
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/producer_convert256/humming/include",
+    "cubin_sha256": "3fb71595a5e46af3344fed782549ebdb7d79283cc2bffa32383267a956000c62",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/20583c0beff7f6cf40349e26918a6730/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1588.0975341796875,
+      1591.7347717285156,
+      1597.8755187988281,
+      1574.7328186035156,
+      1603.8140869140625
+    ],
+    "paired_mean_us": 1591.2509460449219,
+    "standalone_mean_us": 1578.9403076171875,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/bf97909120a4789d.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "bf97909120a4789df367a2bb00b7695b93583b47b0a77c4c256e8ba43db5c478"
+  },
+  {
+    "record_id": "producer_convert:0:base_p40",
+    "result": "results/producer_convert.json",
+    "name": "base_p40",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/base/humming/include",
+    "cubin_sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1416.2844848632812,
+      1433.0867004394531,
+      1426.5472412109375,
+      1443.6703491210938,
+      1442.2930908203125
+    ],
+    "paired_mean_us": 1432.3763732910156,
+    "standalone_mean_us": 1414.3557739257812,
+    "result_contains_failed_candidates": true,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": null,
+    "source_status": "identical_to_base_headers",
+    "header_tree_sha256": "47acfbcd1a318d6a0a6f31238625f19900716cf95cd254f51c3da7ddf28457a2"
+  },
+  {
+    "record_id": "producer_convert:1:imad_slab",
+    "result": "results/producer_convert.json",
+    "name": "imad_slab",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1321.7062377929688,
+      1280.8457946777344,
+      1322.1527099609375,
+      1301.7379760742188,
+      1280.1954650878906
+    ],
+    "paired_mean_us": 1301.32763671875,
+    "standalone_mean_us": 1318.0987854003906,
+    "result_contains_failed_candidates": true,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "producer_convert:2:producer_convert_p64",
+    "result": "results/producer_convert.json",
+    "name": "producer_convert_p64",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 64
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/producer_convert/humming/include",
+    "cubin_sha256": null,
+    "cubin_external_path": null,
+    "correctness": null,
+    "error": "NVRTCCompiler failed with exit code 1; source and compiler logs: /gxl-workspace/humming_overlap_20261205/cache/28baa4521d4fb63f73195fc29f0265a0",
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": null,
+    "result_contains_failed_candidates": true,
+    "status": "candidate_error",
+    "source_overlay": "overlays/63c977b34df3039b.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "63c977b34df3039bebc0bc2ba4e416cabd70a128baffa256b7b944d6a09f10e2"
+  },
+  {
+    "record_id": "producer_convert:3:producer_convert_p96",
+    "result": "results/producer_convert.json",
+    "name": "producer_convert_p96",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 96
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/producer_convert/humming/include",
+    "cubin_sha256": null,
+    "cubin_external_path": null,
+    "correctness": null,
+    "error": "NVRTCCompiler failed with exit code 1; source and compiler logs: /gxl-workspace/humming_overlap_20261205/cache/57b358ff3ec25ca3ad101413fb81bec0",
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": null,
+    "result_contains_failed_candidates": true,
+    "status": "candidate_error",
+    "source_overlay": "overlays/63c977b34df3039b.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "63c977b34df3039bebc0bc2ba4e416cabd70a128baffa256b7b944d6a09f10e2"
+  },
+  {
+    "record_id": "producer_convert_fixed:0:base_p40",
+    "result": "results/producer_convert_fixed.json",
+    "name": "base_p40",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/base/humming/include",
+    "cubin_sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1432.2953796386719,
+      1454.6531677246094,
+      1421.7295837402344,
+      1435.3450012207031,
+      1447.623291015625
+    ],
+    "paired_mean_us": 1438.3292846679688,
+    "standalone_mean_us": 1428.3250732421875,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": null,
+    "source_status": "identical_to_base_headers",
+    "header_tree_sha256": "47acfbcd1a318d6a0a6f31238625f19900716cf95cd254f51c3da7ddf28457a2"
+  },
+  {
+    "record_id": "producer_convert_fixed:1:imad_slab",
+    "result": "results/producer_convert_fixed.json",
+    "name": "imad_slab",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1308.0831909179688,
+      1333.062744140625,
+      1320.782470703125,
+      1304.7477722167969,
+      1315.3097534179688
+    ],
+    "paired_mean_us": 1316.3971862792969,
+    "standalone_mean_us": 1315.4601135253906,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "producer_convert_fixed:2:producer_convert_p64",
+    "result": "results/producer_convert_fixed.json",
+    "name": "producer_convert_p64",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 64
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/producer_convert/humming/include",
+    "cubin_sha256": "dadcf5a7eabc8bb17a85f31c5feef5ec53cd4270f2b88b0d7e565a7c25503dbe",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/2401295c82212484d9d6f845c88c5b64/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1622.9196166992188,
+      1611.0617065429688,
+      1624.3580627441406,
+      1621.6326904296875,
+      1614.7401428222656
+    ],
+    "paired_mean_us": 1618.9424438476562,
+    "standalone_mean_us": 1615.7008056640625,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/63c977b34df3039b.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "63c977b34df3039bebc0bc2ba4e416cabd70a128baffa256b7b944d6a09f10e2"
+  },
+  {
+    "record_id": "producer_convert_fixed:3:producer_convert_p96",
+    "result": "results/producer_convert_fixed.json",
+    "name": "producer_convert_p96",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 96
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/producer_convert/humming/include",
+    "cubin_sha256": "cd4eb6a0823b5fc778d88383c9faebd520c2ff151370f29b3e1a70ac14dfbb59",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/c4e58e8d31f8321937192af35ab72dcc/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1630.3375244140625,
+      1606.4352416992188,
+      1621.4201354980469,
+      1616.5184020996094,
+      1614.2745971679688
+    ],
+    "paired_mean_us": 1617.7971801757812,
+    "standalone_mean_us": 1612.69287109375,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/63c977b34df3039b.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "63c977b34df3039bebc0bc2ba4e416cabd70a128baffa256b7b944d6a09f10e2"
+  },
+  {
+    "record_id": "producer_ss:0:base_p40",
+    "result": "results/producer_ss.json",
+    "name": "base_p40",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/base/humming/include",
+    "cubin_sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1451.1807250976562,
+      1446.5528869628906,
+      1422.6979064941406,
+      1422.6457214355469,
+      1438.8755798339844
+    ],
+    "paired_mean_us": 1436.3905639648438,
+    "standalone_mean_us": 1432.2579956054688,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": null,
+    "source_status": "identical_to_base_headers",
+    "header_tree_sha256": "47acfbcd1a318d6a0a6f31238625f19900716cf95cd254f51c3da7ddf28457a2"
+  },
+  {
+    "record_id": "producer_ss:1:imad_slab",
+    "result": "results/producer_ss.json",
+    "name": "imad_slab",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1282.8285217285156,
+      1329.5455932617188,
+      1300.3305053710938,
+      1294.21630859375,
+      1334.0512084960938
+    ],
+    "paired_mean_us": 1308.1944274902344,
+    "standalone_mean_us": 1311.5481262207031,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "producer_ss:2:producer_ss_t128_p64",
+    "result": "results/producer_ss.json",
+    "name": "producer_ss_t128_p64",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 64
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/producer_ss/humming/include",
+    "cubin_sha256": "25b556b3547ec1ae9f06bac9fe4dd1866e098e90eb6b73149c772d78b59fb3d0",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f9c47d9ff8c5de5928292d5bc4e2cc2c/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1760.2204895019531,
+      1758.5781860351562,
+      1749.0383911132812,
+      1746.0531616210938,
+      1744.4140625
+    ],
+    "paired_mean_us": 1751.6608581542969,
+    "standalone_mean_us": 1748.1562194824219,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/607914f5156a589c.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "607914f5156a589c0a5e145dee607c0e010dd7072499304c4522db29c0078f96"
+  },
+  {
+    "record_id": "producer_ss:3:producer_ss_t256_p64",
+    "result": "results/producer_ss.json",
+    "name": "producer_ss_t256_p64",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 64
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/producer_ss/humming/include",
+    "cubin_sha256": "702d62273faa30e6eccc16eeffd6941f64a97aefb9922a9f04460da84d944fc8",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f025a0f01b7ab8322adb4d9bfed0aca2/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1693.1575012207031,
+      1700.9596252441406,
+      1689.8326110839844,
+      1701.0639953613281,
+      1701.4874267578125
+    ],
+    "paired_mean_us": 1697.3002319335938,
+    "standalone_mean_us": 1694.1240539550781,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/607914f5156a589c.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "607914f5156a589c0a5e145dee607c0e010dd7072499304c4522db29c0078f96"
+  },
+  {
+    "record_id": "producer_ss:4:producer_ss_t256_p80",
+    "result": "results/producer_ss.json",
+    "name": "producer_ss_t256_p80",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 80
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/producer_ss/humming/include",
+    "cubin_sha256": "226e565a3b6569f7f39a29ba761a4fb7346da39325dc77d029d82637e13e2ee4",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/bb86fea0c7ee4e92e1c24415a62ecc14/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1743.2060241699219,
+      1728.6419677734375,
+      1739.3907165527344,
+      1733.5005187988281,
+      1738.5466003417969
+    ],
+    "paired_mean_us": 1736.6571655273438,
+    "standalone_mean_us": 1732.1130065917969,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/607914f5156a589c.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "607914f5156a589c0a5e145dee607c0e010dd7072499304c4522db29c0078f96"
+  },
+  {
+    "record_id": "role_fast:0:base_p40",
+    "result": "results/role_fast.json",
+    "name": "base_p40",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/base/humming/include",
+    "cubin_sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1451.9145202636719,
+      1433.6895751953125,
+      1451.2774658203125
+    ],
+    "paired_mean_us": 1445.6271870930989,
+    "standalone_mean_us": 1433.4775288899739,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": null,
+    "source_status": "identical_to_base_headers",
+    "header_tree_sha256": "47acfbcd1a318d6a0a6f31238625f19900716cf95cd254f51c3da7ddf28457a2"
+  },
+  {
+    "record_id": "role_fast:1:imad_slab",
+    "result": "results/role_fast.json",
+    "name": "imad_slab",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1301.1027526855469,
+      1322.7955627441406,
+      1288.7397766113281
+    ],
+    "paired_mean_us": 1304.2126973470051,
+    "standalone_mean_us": 1303.6604817708333,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "role_fast:2:three_rs_fast32",
+    "result": "results/role_fast.json",
+    "name": "three_rs_fast32",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/three_rs_fast32/humming/include",
+    "cubin_sha256": "851b97828c2594ac2cb5b101c6d0abffe9b11ff98683354aea11a51bc0781ee4",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/db805f5e3b7e50a98ca7258653e2c1f0/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1432.3004150390625,
+      1442.0223999023438,
+      1446.3465881347656
+    ],
+    "paired_mean_us": 1440.2231343587239,
+    "standalone_mean_us": 1422.8497823079426,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/f0f381c9fef519dc.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "f0f381c9fef519dc06a25b697be1ebca9102e32f611f698075f86d1246727f97"
+  },
+  {
+    "record_id": "role_fast:3:three_rs_fast48",
+    "result": "results/role_fast.json",
+    "name": "three_rs_fast48",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/three_rs_fast48/humming/include",
+    "cubin_sha256": "86f5c5bdf565697ba5d762472ef4d438e575fafb3581a4a3ec351b9487abe85f",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/7a35dd8b90c0ee24466077ef1148968f/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1436.5811157226562,
+      1441.5225219726562,
+      1453.1312561035156
+    ],
+    "paired_mean_us": 1443.7449645996094,
+    "standalone_mean_us": 1432.4053446451824,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/75ee439d90897e65.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "75ee439d90897e65caa4f187585560073eb5bd869c171235097b39c076542015"
+  },
+  {
+    "record_id": "role_fast:4:three_ss_dual32",
+    "result": "results/role_fast.json",
+    "name": "three_ss_dual32",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 24
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/three_ss_dual32/humming/include",
+    "cubin_sha256": "5332ef96b5a119206c99ac774fe98785c05eafcbac3d8ed5c7c8cd26351f2193",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/de13bfb0292f7facd6fb5b66641b374b/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1662.5996398925781,
+      1625.5477905273438,
+      1639.788818359375
+    ],
+    "paired_mean_us": 1642.6454162597656,
+    "standalone_mean_us": 1622.9726664225261,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/e244f89bae32bc78.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "e244f89bae32bc785ce30e92115fe51687bfb710be051d22354b076df3f1d5c7"
+  },
+  {
+    "record_id": "role_fast:5:three_ss_dual48",
+    "result": "results/role_fast.json",
+    "name": "three_ss_dual48",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 24
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/three_ss_dual48/humming/include",
+    "cubin_sha256": "71fe3ee938b5923de29f512f3f92d93ca9e65aca90ee4171bb5fbaa955d63898",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/e5f0ece4e163d081eca391b2e27eab89/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1775.3762817382812,
+      1785.5145263671875,
+      1788.4136962890625
+    ],
+    "paired_mean_us": 1783.1015014648438,
+    "standalone_mean_us": 1774.2138671875,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/32dd74387ac15cd1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "32dd74387ac15cd14d691d3f7bde9beb36087e9c07c4f9756d7846c64ff36f39"
+  },
+  {
+    "record_id": "rs_lifetime:0:base_p40",
+    "result": "results/rs_lifetime.json",
+    "name": "base_p40",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/base/humming/include",
+    "cubin_sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": "([280841, 281422], 281422, 'GPU-0d751894-d656-ec9a-8dbd-6c27da830c5a')",
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": null,
+    "result_contains_failed_candidates": true,
+    "status": "candidate_error",
+    "source_overlay": null,
+    "source_status": "identical_to_base_headers",
+    "header_tree_sha256": "47acfbcd1a318d6a0a6f31238625f19900716cf95cd254f51c3da7ddf28457a2"
+  },
+  {
+    "record_id": "rs_lifetime:1:imad_slab",
+    "result": "results/rs_lifetime.json",
+    "name": "imad_slab",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": "([280841, 281422], 281422, 'GPU-0d751894-d656-ec9a-8dbd-6c27da830c5a')",
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": null,
+    "result_contains_failed_candidates": true,
+    "status": "candidate_error",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "rs_lifetime:2:rs_early_free",
+    "result": "results/rs_lifetime.json",
+    "name": "rs_early_free",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/rs_early_free/humming/include",
+    "cubin_sha256": "37ea582735f66a0c681059ee63235089570c89cf2d70f6cc5951821785e015be",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/d954501edb9e38cf2d96e1e9e2192094/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0008813476261833583,
+      "max_abs": 0.6015625,
+      "fraction_identical": 0.9999815702438355,
+      "violations_atol_rtol_0_001": 1540,
+      "elements": 83886080
+    },
+    "error": "{'finite': True, 'relative_rmse': 0.0008813476261833583, 'max_abs': 0.6015625, 'fraction_identical': 0.9999815702438355, 'violations_atol_rtol_0_001': 1540, 'elements': 83886080}",
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": null,
+    "result_contains_failed_candidates": true,
+    "status": "candidate_error",
+    "source_overlay": "overlays/3920d6e5de4a526a.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "3920d6e5de4a526a4419c10e5a651946c0afd35b7c6d0c71a6c2809d07b0ae7d"
+  },
+  {
+    "record_id": "rs_lifetime:3:rs_double_b32",
+    "result": "results/rs_lifetime.json",
+    "name": "rs_double_b32",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/rs_double_b32/humming/include",
+    "cubin_sha256": "b3ad824c1053552f2099d45ed92ec80100a48844f6009e5484e475e7df1caa37",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/d38ea06819ef18a34906b19754e783b5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": "([280841, 281422], 281422, 'GPU-0d751894-d656-ec9a-8dbd-6c27da830c5a')",
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": null,
+    "result_contains_failed_candidates": true,
+    "status": "candidate_error",
+    "source_overlay": "overlays/51d1acb03e21b8eb.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "51d1acb03e21b8eb3cfdc8dfca859be66ad57fcf73f1f506f88e4e6cfd331e7c"
+  },
+  {
+    "record_id": "rs_lifetime:4:rs_double_b48",
+    "result": "results/rs_lifetime.json",
+    "name": "rs_double_b48",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/rs_double_b48/humming/include",
+    "cubin_sha256": "4415f15863c2f67e9b1fdc9a232d0cd53f6171eadc63d4a6508db28115eb7a50",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/37324c559af4c5834778646f644bfa49/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": "([280841, 281422], 281422, 'GPU-0d751894-d656-ec9a-8dbd-6c27da830c5a')",
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": null,
+    "result_contains_failed_candidates": true,
+    "status": "candidate_error",
+    "source_overlay": "overlays/da47956dcaa16cb2.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "da47956dcaa16cb2b033ceb371b80bbaaae012cba59bec524e649b3b29e787d8"
+  },
+  {
+    "record_id": "rs_lifetime_sync:0:base_p40",
+    "result": "results/rs_lifetime_sync.json",
+    "name": "base_p40",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/base/humming/include",
+    "cubin_sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1442.3721313476562,
+      1433.5763549804688,
+      1432.7871704101562
+    ],
+    "paired_mean_us": 1436.2452189127605,
+    "standalone_mean_us": 1426.142069498698,
+    "result_contains_failed_candidates": true,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": null,
+    "source_status": "identical_to_base_headers",
+    "header_tree_sha256": "47acfbcd1a318d6a0a6f31238625f19900716cf95cd254f51c3da7ddf28457a2"
+  },
+  {
+    "record_id": "rs_lifetime_sync:1:imad_slab",
+    "result": "results/rs_lifetime_sync.json",
+    "name": "imad_slab",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1333.7881469726562,
+      1324.1299438476562,
+      1304.217529296875
+    ],
+    "paired_mean_us": 1320.7118733723958,
+    "standalone_mean_us": 1311.9954935709636,
+    "result_contains_failed_candidates": true,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "rs_lifetime_sync:2:rs_early_free_sync",
+    "result": "results/rs_lifetime_sync.json",
+    "name": "rs_early_free_sync",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/rs_early_free_sync/humming/include",
+    "cubin_sha256": "c2cd8215b2d2f38d87e1bea122400897665491aee3647bd8ecdef912224efd1f",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/0f83ca54f901d620e46ddd59c4fcd442/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1531.2364196777344,
+      1547.5007629394531,
+      1540.697021484375
+    ],
+    "paired_mean_us": 1539.8114013671875,
+    "standalone_mean_us": 1514.3254089355469,
+    "result_contains_failed_candidates": true,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/830628a3f7382c7e.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "830628a3f7382c7e7ce052d66d26d608c40f071ae3ca48af5c66cd2e857b2411"
+  },
+  {
+    "record_id": "rs_lifetime_sync:3:rs_double_b32_sync",
+    "result": "results/rs_lifetime_sync.json",
+    "name": "rs_double_b32_sync",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/rs_double_b32_sync/humming/include",
+    "cubin_sha256": "5917f3e1c94592242f613855662a6625eba167aee9ae56c1700b10db26a1fcf4",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/1a2b8fcc0b1a625058b735c7547a1e8c/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1444.4709777832031,
+      1456.5737915039062,
+      1454.5440673828125
+    ],
+    "paired_mean_us": 1451.8629455566406,
+    "standalone_mean_us": 1458.4171549479167,
+    "result_contains_failed_candidates": true,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/13bb96c0d5744880.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "13bb96c0d574488056f3468c4898b2e0efeb4793ce80eeacf8e443b60d86c510"
+  },
+  {
+    "record_id": "rs_lifetime_sync:4:rs_double_b48_sync",
+    "result": "results/rs_lifetime_sync.json",
+    "name": "rs_double_b48_sync",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/rs_double_b48_sync/humming/include",
+    "cubin_sha256": "4749fc5f26b5748e0053431c0c315c2f3376e634014712f0867ade75f17625b2",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/2fa212707f328a463957c9909ce430f8/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.00014947707183809663,
+      "max_abs": 0.1875,
+      "fraction_identical": 0.999997866153717,
+      "violations_atol_rtol_0_001": 178,
+      "elements": 83886080
+    },
+    "error": "{'finite': True, 'relative_rmse': 0.00014947707183809663, 'max_abs': 0.1875, 'fraction_identical': 0.999997866153717, 'violations_atol_rtol_0_001': 178, 'elements': 83886080}",
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": null,
+    "result_contains_failed_candidates": true,
+    "status": "candidate_error",
+    "source_overlay": "overlays/3045cbae955841ef.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "3045cbae955841ef16571b4f7d4ba35647ad0ac612b91811bcd222748466deb0"
+  },
+  {
+    "record_id": "scale_early:0:base_p40",
+    "result": "results/scale_early.json",
+    "name": "base_p40",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/base/humming/include",
+    "cubin_sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": "([277356, 277942], 277942, 'GPU-0d751894-d656-ec9a-8dbd-6c27da830c5a')",
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": null,
+    "result_contains_failed_candidates": true,
+    "status": "candidate_error",
+    "source_overlay": null,
+    "source_status": "identical_to_base_headers",
+    "header_tree_sha256": "47acfbcd1a318d6a0a6f31238625f19900716cf95cd254f51c3da7ddf28457a2"
+  },
+  {
+    "record_id": "scale_early:1:imad_slab",
+    "result": "results/scale_early.json",
+    "name": "imad_slab",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": "([277356, 277942], 277942, 'GPU-0d751894-d656-ec9a-8dbd-6c27da830c5a')",
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": null,
+    "result_contains_failed_candidates": true,
+    "status": "candidate_error",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "scale_early:2:imad_dual_p24_usage0",
+    "result": "results/scale_early.json",
+    "name": "imad_dual_p24_usage0",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 24
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_dual/humming/include",
+    "cubin_sha256": "7c8a44b72168145eb44f43a57b939722c9899f2efa4b3cd0208f156de95f2209",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/8fcb150f9ac4c7f0a901615bab82c927/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": "([277356, 277942], 277942, 'GPU-0d751894-d656-ec9a-8dbd-6c27da830c5a')",
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": null,
+    "result_contains_failed_candidates": true,
+    "status": "candidate_error",
+    "source_overlay": "overlays/ff9e8976f28f1dcf.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "ff9e8976f28f1dcfa1b201814ea2eb9d536746e2ec6e54cf49b924969934aefc"
+  },
+  {
+    "record_id": "scale_early:3:scale_early_slab",
+    "result": "results/scale_early.json",
+    "name": "scale_early_slab",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/scale_early_slab/humming/include",
+    "cubin_sha256": "84c280885e1984643219b9825c1babd0655d81f80d8d8a2906d7826d1bf9214e",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/659f4a4d1d7e9b0d5bc727c7eabd0632/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": "([277356, 277942], 277942, 'GPU-0d751894-d656-ec9a-8dbd-6c27da830c5a')",
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": null,
+    "result_contains_failed_candidates": true,
+    "status": "candidate_error",
+    "source_overlay": "overlays/9b0be0e903bee547.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "9b0be0e903bee5472c95b3d0b29ea4de1cf6960745346aaf914cf9502410bf49"
+  },
+  {
+    "record_id": "scale_early:4:scale_early_dual",
+    "result": "results/scale_early.json",
+    "name": "scale_early_dual",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 24
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/scale_early_dual/humming/include",
+    "cubin_sha256": "7c8a44b72168145eb44f43a57b939722c9899f2efa4b3cd0208f156de95f2209",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/db12f77a0306be87a7218a2c055cfb73/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": "([277356, 277942], 277942, 'GPU-0d751894-d656-ec9a-8dbd-6c27da830c5a')",
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": null,
+    "result_contains_failed_candidates": true,
+    "status": "candidate_error",
+    "source_overlay": "overlays/22994d4a2d5dde70.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "22994d4a2d5dde7050f213e3cbd17b62a5fc4b9b5585949639634cbb7b475f61"
+  },
+  {
+    "record_id": "scale_early:5:dual_p32_u0",
+    "result": "results/scale_early.json",
+    "name": "dual_p32_u0",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 32
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_dual/humming/include",
+    "cubin_sha256": "5f8c2c02119d98290206eb9fb0ba843b6e956c6cb9284d4e38189caf6fbfb777",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/81a02a4e24812e43ac1994a912ab9a6c/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1353.3811950683594,
+      1346.1468505859375,
+      1339.8179626464844
+    ],
+    "paired_mean_us": 1346.4486694335938,
+    "standalone_mean_us": 1345.9454854329426,
+    "result_contains_failed_candidates": true,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/ff9e8976f28f1dcf.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "ff9e8976f28f1dcfa1b201814ea2eb9d536746e2ec6e54cf49b924969934aefc"
+  },
+  {
+    "record_id": "scale_early:6:dual_p48_u0",
+    "result": "results/scale_early.json",
+    "name": "dual_p48_u0",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 48
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_dual/humming/include",
+    "cubin_sha256": "086dee7ea134632bc729cc2c89e095b4d4bb576bb8943f16a191caf3a69603b4",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f02db8314ac598e90f3fe0d6df84b38d/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1337.5811767578125,
+      1356.3410949707031,
+      1356.4761352539062
+    ],
+    "paired_mean_us": 1350.1328023274739,
+    "standalone_mean_us": 1322.0323181152344,
+    "result_contains_failed_candidates": true,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/ff9e8976f28f1dcf.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "ff9e8976f28f1dcfa1b201814ea2eb9d536746e2ec6e54cf49b924969934aefc"
+  },
+  {
+    "record_id": "scale_early:7:dual_p64_u0",
+    "result": "results/scale_early.json",
+    "name": "dual_p64_u0",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 64
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_dual/humming/include",
+    "cubin_sha256": "fe376056af6b832b4e063d4851b2d7e80333788aacf9cec31ee4626bd40b7bec",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/5fb616e8f123ebc67deb2f600dabd9ce/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1356.3679504394531,
+      1354.4242858886719,
+      1350.4768371582031
+    ],
+    "paired_mean_us": 1353.7563578287761,
+    "standalone_mean_us": 1339.4036865234375,
+    "result_contains_failed_candidates": true,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/ff9e8976f28f1dcf.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "ff9e8976f28f1dcfa1b201814ea2eb9d536746e2ec6e54cf49b924969934aefc"
+  },
+  {
+    "record_id": "scale_early_retry:0:base_p40",
+    "result": "results/scale_early_retry.json",
+    "name": "base_p40",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/base/humming/include",
+    "cubin_sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1442.5248718261719,
+      1431.7852783203125,
+      1445.0370788574219
+    ],
+    "paired_mean_us": 1439.7824096679688,
+    "standalone_mean_us": 1419.9443054199219,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": null,
+    "source_status": "identical_to_base_headers",
+    "header_tree_sha256": "47acfbcd1a318d6a0a6f31238625f19900716cf95cd254f51c3da7ddf28457a2"
+  },
+  {
+    "record_id": "scale_early_retry:1:imad_slab",
+    "result": "results/scale_early_retry.json",
+    "name": "imad_slab",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1317.02880859375,
+      1338.4550476074219,
+      1297.5677490234375
+    ],
+    "paired_mean_us": 1317.6838684082031,
+    "standalone_mean_us": 1304.1998799641926,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "scale_early_retry:2:imad_dual_p24_usage0",
+    "result": "results/scale_early_retry.json",
+    "name": "imad_dual_p24_usage0",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 24
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_dual/humming/include",
+    "cubin_sha256": "7c8a44b72168145eb44f43a57b939722c9899f2efa4b3cd0208f156de95f2209",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/8fcb150f9ac4c7f0a901615bab82c927/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1337.0208740234375,
+      1355.2006530761719,
+      1345.8271789550781
+    ],
+    "paired_mean_us": 1346.0162353515625,
+    "standalone_mean_us": 1349.7173563639324,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/ff9e8976f28f1dcf.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "ff9e8976f28f1dcfa1b201814ea2eb9d536746e2ec6e54cf49b924969934aefc"
+  },
+  {
+    "record_id": "scale_early_retry:3:scale_early_slab",
+    "result": "results/scale_early_retry.json",
+    "name": "scale_early_slab",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/scale_early_slab/humming/include",
+    "cubin_sha256": "84c280885e1984643219b9825c1babd0655d81f80d8d8a2906d7826d1bf9214e",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/659f4a4d1d7e9b0d5bc727c7eabd0632/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1344.7538757324219,
+      1348.6492919921875,
+      1341.2675476074219
+    ],
+    "paired_mean_us": 1344.8902384440105,
+    "standalone_mean_us": 1341.5386454264324,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/9b0be0e903bee547.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "9b0be0e903bee5472c95b3d0b29ea4de1cf6960745346aaf914cf9502410bf49"
+  },
+  {
+    "record_id": "scale_early_retry:4:scale_early_dual",
+    "result": "results/scale_early_retry.json",
+    "name": "scale_early_dual",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 24
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/scale_early_dual/humming/include",
+    "cubin_sha256": "7c8a44b72168145eb44f43a57b939722c9899f2efa4b3cd0208f156de95f2209",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/db12f77a0306be87a7218a2c055cfb73/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1349.7798156738281,
+      1327.9196166992188,
+      1312.8291320800781
+    ],
+    "paired_mean_us": 1330.1761881510417,
+    "standalone_mean_us": 1335.8497111002605,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/22994d4a2d5dde70.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "22994d4a2d5dde7050f213e3cbd17b62a5fc4b9b5585949639634cbb7b475f61"
+  },
+  {
+    "record_id": "three_double:0:base_p40",
+    "result": "results/three_double.json",
+    "name": "base_p40",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/base/humming/include",
+    "cubin_sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1440.8268737792969,
+      1446.3760375976562,
+      1432.806396484375,
+      1408.7849426269531,
+      1403.0409240722656
+    ],
+    "paired_mean_us": 1426.3670349121094,
+    "standalone_mean_us": 1420.6148376464844,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": null,
+    "source_status": "identical_to_base_headers",
+    "header_tree_sha256": "47acfbcd1a318d6a0a6f31238625f19900716cf95cd254f51c3da7ddf28457a2"
+  },
+  {
+    "record_id": "three_double:1:imad_slab",
+    "result": "results/three_double.json",
+    "name": "imad_slab",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1313.656005859375,
+      1326.8460083007812,
+      1330.7286071777344,
+      1321.71142578125,
+      1318.5784912109375
+    ],
+    "paired_mean_us": 1322.3041076660156,
+    "standalone_mean_us": 1312.5880737304688,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "three_double:2:three_rs_double_b32",
+    "result": "results/three_double.json",
+    "name": "three_rs_double_b32",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/three_rs_double_b32/humming/include",
+    "cubin_sha256": "b6cc9caf3df57fb2d4aec57bdeb24fdf7ec44d2050af486dc7cdb2fb51b62ebc",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/709724053324d2f5ee2d0eca6db2c625/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1449.8573303222656,
+      1475.521240234375,
+      1468.8096618652344,
+      1457.6194763183594,
+      1467.5318908691406
+    ],
+    "paired_mean_us": 1463.867919921875,
+    "standalone_mean_us": 1444.5888977050781,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/bf865e83b116eb02.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "bf865e83b116eb029b7a86f230ce71a7d448430ec12d1a5a90e0553aac6fef22"
+  },
+  {
+    "record_id": "three_double:3:three_rs_double_b48",
+    "result": "results/three_double.json",
+    "name": "three_rs_double_b48",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/three_rs_double_b48/humming/include",
+    "cubin_sha256": "0163ff472ae6d8538c12009794bd19c8062b30d6f9d78c7decb3c7f63f59ea57",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/486e7ac88c3657670e1fa1b5590872d7/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1469.5408630371094,
+      1481.1337280273438,
+      1473.5752868652344,
+      1475.3237915039062,
+      1459.4960021972656
+    ],
+    "paired_mean_us": 1471.8139343261719,
+    "standalone_mean_us": 1458.0389404296875,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/10275c1420eb4100.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "10275c1420eb4100535be0bd97c5532c3ef141692d97fa0cfed34f6e0f797ec9"
+  },
+  {
+    "record_id": "three_role:0:base_p40",
+    "result": "results/three_role.json",
+    "name": "base_p40",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/base/humming/include",
+    "cubin_sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1451.1378479003906,
+      1438.2054138183594,
+      1454.5030212402344,
+      1451.6035461425781,
+      1449.0278625488281
+    ],
+    "paired_mean_us": 1448.8955383300781,
+    "standalone_mean_us": 1415.5240783691406,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": null,
+    "source_status": "identical_to_base_headers",
+    "header_tree_sha256": "47acfbcd1a318d6a0a6f31238625f19900716cf95cd254f51c3da7ddf28457a2"
+  },
+  {
+    "record_id": "three_role:1:imad_slab",
+    "result": "results/three_role.json",
+    "name": "imad_slab",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1323.1791687011719,
+      1294.5504760742188,
+      1326.883544921875,
+      1324.9559020996094,
+      1333.0752563476562
+    ],
+    "paired_mean_us": 1320.5288696289062,
+    "standalone_mean_us": 1315.275634765625,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "three_role:2:three_role_rs",
+    "result": "results/three_role.json",
+    "name": "three_role_rs",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/three_role_rs/humming/include",
+    "cubin_sha256": "8aab4420a5a95906132b891ab4e028a693a55b9d2583ec64d0a43791d6acf273",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/411ee5d25ed5b75a808182f4b697871f/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1441.2089538574219,
+      1457.2697448730469,
+      1440.5555725097656,
+      1435.152587890625,
+      1432.3724365234375
+    ],
+    "paired_mean_us": 1441.3118591308594,
+    "standalone_mean_us": 1438.4123840332031,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/fc5c3c5561bc07b7.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "fc5c3c5561bc07b7d071a7316fe4145dc79533733f7129e78a404d4113fd20e6"
+  },
+  {
+    "record_id": "three_role:3:three_role_ss",
+    "result": "results/three_role.json",
+    "name": "three_role_ss",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/three_role_ss/humming/include",
+    "cubin_sha256": "09cbd641ecb47babdb92b437daad3b8ce2489cc3ba1254c6230f26fe6ce582d0",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/066d40502e4ce5c0976ba64096eab474/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1595.811767578125,
+      1605.592041015625,
+      1601.5315246582031,
+      1604.0390014648438,
+      1616.297607421875
+    ],
+    "paired_mean_us": 1604.6543884277344,
+    "standalone_mean_us": 1621.9065246582031,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/404d0b829715303b.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "404d0b829715303bdbf46f7475c97b2952ca2bd522000aa75146f0cfa62c0673"
+  },
+  {
+    "record_id": "tma_orders:0:base_p40",
+    "result": "results/tma_orders.json",
+    "name": "base_p40",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/base/humming/include",
+    "cubin_sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1439.3904113769531,
+      1437.9180908203125,
+      1446.2471008300781,
+      1442.9881286621094,
+      1411.0400390625
+    ],
+    "paired_mean_us": 1435.5167541503906,
+    "standalone_mean_us": 1435.5655822753906,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": null,
+    "source_status": "identical_to_base_headers",
+    "header_tree_sha256": "47acfbcd1a318d6a0a6f31238625f19900716cf95cd254f51c3da7ddf28457a2"
+  },
+  {
+    "record_id": "tma_orders:1:imad_slab",
+    "result": "results/tma_orders.json",
+    "name": "imad_slab",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1332.4485778808594,
+      1343.9018249511719,
+      1318.1929016113281,
+      1311.0214233398438,
+      1292.5747680664062
+    ],
+    "paired_mean_us": 1319.6278991699219,
+    "standalone_mean_us": 1326.0848693847656,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "tma_orders:2:tma_bs_first",
+    "result": "results/tma_orders.json",
+    "name": "tma_bs_first",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/tma_bs_first/humming/include",
+    "cubin_sha256": "225d0cc0feead73fbb9a540b7bb06bae729d4d396f8df43b8e7fa9fd75190d87",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/5a5593e3cf6232a2cd8ce22d47c809ec/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1315.0006103515625,
+      1308.7519836425781,
+      1324.7651672363281,
+      1302.0198059082031,
+      1321.8470764160156
+    ],
+    "paired_mean_us": 1314.4769287109375,
+    "standalone_mean_us": 1311.5132141113281,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/cc2eee233660bad0.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "cc2eee233660bad0471bb105226941ae2e411d080af2a307f57c73744d4dfd6a"
+  },
+  {
+    "record_id": "tma_orders:3:tma_b_first",
+    "result": "results/tma_orders.json",
+    "name": "tma_b_first",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_overlap_20261205/tma_b_first/humming/include",
+    "cubin_sha256": "bdc43c44fcb6f1c34097ea9b921bbd583a6cbe23b8c2bf7b1da64b4503e9c76a",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/2b6f382bc017d31f64577ca63ff74601/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1325.6646728515625,
+      1323.2937622070312,
+      1313.4696960449219,
+      1324.8384094238281,
+      1315.7264709472656
+    ],
+    "paired_mean_us": 1320.5986022949219,
+    "standalone_mean_us": 1301.2174682617188,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/026e3bfd5436d720.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "026e3bfd5436d720951c7306d725a18fda50dc66e238d3861cb70cb0e0ab8683"
+  },
+  {
+    "record_id": "tma_orders:4:cp_scale",
+    "result": "results/tma_orders.json",
+    "name": "cp_scale",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40,
+      "use_tma_bs": false
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "d9fd940675f0968aca467457bffff7b31a164997d2369043985f50799c6ff3a9",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/10bc799c89d1276f07c8a0b38baedbd8/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1349.2239379882812,
+      1310.303955078125,
+      1320.2688598632812,
+      1307.4867248535156,
+      1304.7782897949219
+    ],
+    "paired_mean_us": 1318.412353515625,
+    "standalone_mean_us": 1311.246078491211,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "tma_orders:5:cp_activation",
+    "result": "results/tma_orders.json",
+    "name": "cp_activation",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40,
+      "use_tma_a": false
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "cb7c5a26650a0babf2cd5c25f35a730d488427545da5d4a8bd27cea6d8d97995",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/48ab922c068828c1b4a9cf121622c551/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1334.0655517578125,
+      1330.6723022460938,
+      1318.0368041992188,
+      1356.0687255859375,
+      1353.3282470703125
+    ],
+    "paired_mean_us": 1338.434326171875,
+    "standalone_mean_us": 1326.9431762695312,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "two_ctas:0:base_p40",
+    "result": "results/two_ctas.json",
+    "name": "base_p40",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/base/humming/include",
+    "cubin_sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1441.0470581054688,
+      1449.2396545410156,
+      1429.881591796875
+    ],
+    "paired_mean_us": 1440.0561014811199,
+    "standalone_mean_us": 1409.6071879069011,
+    "result_contains_failed_candidates": true,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": null,
+    "source_status": "identical_to_base_headers",
+    "header_tree_sha256": "47acfbcd1a318d6a0a6f31238625f19900716cf95cd254f51c3da7ddf28457a2"
+  },
+  {
+    "record_id": "two_ctas:1:imad_slab",
+    "result": "results/two_ctas.json",
+    "name": "imad_slab",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1305.5325317382812,
+      1333.2818603515625,
+      1301.44775390625
+    ],
+    "paired_mean_us": 1313.4207153320312,
+    "standalone_mean_us": 1302.8430684407551,
+    "result_contains_failed_candidates": true,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "two_ctas:2:ctas2_s3_p24_u0",
+    "result": "results/two_ctas.json",
+    "name": "ctas2_s3_p24_u0",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 3,
+      "num_ctas_per_sm": 2,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 24
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": null,
+    "cubin_external_path": null,
+    "correctness": null,
+    "error": "register budget exceeded: WGMMA issue requires at least 92 registers per thread; launch budget 80",
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": null,
+    "result_contains_failed_candidates": true,
+    "status": "candidate_error",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "two_ctas:3:ctas2_s3_p24_u10",
+    "result": "results/two_ctas.json",
+    "name": "ctas2_s3_p24_u10",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 3,
+      "num_ctas_per_sm": 2,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 24
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": null,
+    "cubin_external_path": null,
+    "correctness": null,
+    "error": "register budget exceeded: WGMMA issue requires at least 92 registers per thread; launch budget 80",
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": null,
+    "result_contains_failed_candidates": true,
+    "status": "candidate_error",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "two_ctas:4:ctas2_s3_p40_u0",
+    "result": "results/two_ctas.json",
+    "name": "ctas2_s3_p40_u0",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 3,
+      "num_ctas_per_sm": 2,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": null,
+    "cubin_external_path": null,
+    "correctness": null,
+    "error": "register budget exceeded: WGMMA issue requires at least 92 registers per thread; launch budget 80",
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": null,
+    "result_contains_failed_candidates": true,
+    "status": "candidate_error",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "two_ctas:5:ctas2_s3_p40_u10",
+    "result": "results/two_ctas.json",
+    "name": "ctas2_s3_p40_u10",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 3,
+      "num_ctas_per_sm": 2,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": null,
+    "cubin_external_path": null,
+    "correctness": null,
+    "error": "register budget exceeded: WGMMA issue requires at least 92 registers per thread; launch budget 80",
+    "paired_times_us": [],
+    "paired_mean_us": null,
+    "standalone_mean_us": null,
+    "result_contains_failed_candidates": true,
+    "status": "candidate_error",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "two_ctas_nosplit:0:base_p40",
+    "result": "results/two_ctas_nosplit.json",
+    "name": "base_p40",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/base/humming/include",
+    "cubin_sha256": "4341a0e0ce62919b0b47cf757399b534dbda4fddfe6b130dedbf9f89d91de8cf",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/ba620ce4511d845b256738371e1483e5/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1408.1216430664062,
+      1439.1561889648438,
+      1404.261474609375
+    ],
+    "paired_mean_us": 1417.1797688802083,
+    "standalone_mean_us": 1423.1504821777344,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": null,
+    "source_status": "identical_to_base_headers",
+    "header_tree_sha256": "47acfbcd1a318d6a0a6f31238625f19900716cf95cd254f51c3da7ddf28457a2"
+  },
+  {
+    "record_id": "two_ctas_nosplit:1:imad_slab",
+    "result": "results/two_ctas_nosplit.json",
+    "name": "imad_slab",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "129d17103c61356f0ee964b840ad56ef3e101eabf7ee4f9c879ba70c5ca6ee16",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/f0c2b6497d03fd6da912831709d5e05a/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      1298.6405944824219,
+      1309.1990661621094,
+      1307.7667236328125
+    ],
+    "paired_mean_us": 1305.202128092448,
+    "standalone_mean_us": 1305.3139241536458,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "two_ctas_nosplit:2:ctas2_s3_p24_u0_nosplit",
+    "result": "results/two_ctas_nosplit.json",
+    "name": "ctas2_s3_p24_u0_nosplit",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 3,
+      "num_ctas_per_sm": 2,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": false,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 24
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "acf01d4c43d4fd78ecb975eecd1971a78a6108b43537bfad5540aedf7d6491eb",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/b675713167490d844f3467d1a92d919b/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      4577.536315917969,
+      4576.8438720703125,
+      4575.8709716796875
+    ],
+    "paired_mean_us": 4576.750386555989,
+    "standalone_mean_us": 4568.590189615886,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  },
+  {
+    "record_id": "two_ctas_nosplit:3:ctas2_s3_p24_u10_nosplit",
+    "result": "results/two_ctas_nosplit.json",
+    "name": "ctas2_s3_p24_u10_nosplit",
+    "config": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 3,
+      "num_ctas_per_sm": 2,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": false,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 24
+    },
+    "include_root": "/gxl-workspace/humming_fixedtile_20261205/imad_slab/humming/include",
+    "cubin_sha256": "08cad3d6ad26493caf9b0d546dfeff9046d12fbc091adfc1001756ccd871c59e",
+    "cubin_external_path": "/gxl-workspace/humming_overlap_20261205/cache/a69c24be1879dac6b39c6c2d55ebb8a6/kernel.cubin",
+    "correctness": {
+      "finite": true,
+      "relative_rmse": 0.0,
+      "max_abs": 0,
+      "fraction_identical": 1.0,
+      "violations_atol_rtol_0_001": 0,
+      "elements": 83886080
+    },
+    "error": null,
+    "paired_times_us": [
+      5490.4681396484375,
+      5488.2763671875,
+      5488.5736083984375
+    ],
+    "paired_mean_us": 5489.106038411458,
+    "standalone_mean_us": 5489.015299479167,
+    "result_contains_failed_candidates": false,
+    "status": "recorded_not_automatically_promoted",
+    "source_overlay": "overlays/67c5eeaf884a40e1.patch",
+    "source_status": "patch_checked_against_base",
+    "header_tree_sha256": "67c5eeaf884a40e16fb9f9f1d33b782c3a2dfb4c4136ff18e03cde1bcec58720"
+  }
+]
