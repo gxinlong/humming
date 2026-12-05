@@ -1,0 +1,18 @@
+[
+  {
+    "case": "overlap",
+    "message": "expert buckets must partition [1, INT32_MAX] without gaps or overlap"
+  },
+  {
+    "case": "gap",
+    "message": "expert buckets must partition [1, INT32_MAX] without gaps or overlap"
+  },
+  {
+    "case": "incomplete",
+    "message": "the final expert bucket must include INT32_MAX"
+  },
+  {
+    "case": "streamk",
+    "message": "bucketed GEMM requires use_stream_k=False"
+  }
+]

@@ -1,0 +1,877 @@
+diff --git a/humming/include/humming/datatype/dequant_single.cuh b/humming/include/humming/datatype/dequant_single.cuh
+--- a/humming/include/humming/datatype/dequant_single.cuh
++++ b/humming/include/humming/datatype/dequant_single.cuh
+@@ -110,7 +110,11 @@
+     return lop3_and_or(val, signbit_mask, magnitude);
+   } else {
+     constexpr uint32_t diff_exp_bits = TargetType::kExponentBits - SourceType::kExponentBits + TargetType::kIsSigned - SourceType::kIsSigned;
+-    return lop3_and_or(val, signbit_mask, (val & mask) >> diff_exp_bits);
++    if constexpr (!SourceType::kIsSigned) {
++      return (val & mask) >> diff_exp_bits;
++    } else {
++      return lop3_and_or(val, signbit_mask, (val & mask) >> diff_exp_bits);
++    }
+   }
+ };
+ 
+diff --git a/humming/include/humming/epilogue/gmem_writer.cuh b/humming/include/humming/epilogue/gmem_writer.cuh
+--- a/humming/include/humming/epilogue/gmem_writer.cuh
++++ b/humming/include/humming/epilogue/gmem_writer.cuh
+@@ -58,6 +58,34 @@
+   static constexpr uint32_t kWarpgroupColumns = WarpShape::N * 4;
+   static constexpr bool kUseWarpgroupEpilogue = SharedStorage::kUseWarpgroupOutput;
+   static constexpr bool kHasNativeAtomicAdd = Ctx::kSmVersion >= 90 || !std::is_same<ElementC, BFloat16>::value;
++
++  static constexpr bool kCacheIndexedRows = Ctx::kUseUmmaSs && kIsIndexedGemm && Ctx::kOutputChunkRows == 32 && Ctx::kSmemReuseMode == SmemReuseMode::NONE;
++  uint32_t cached_row_indices[kCacheIndexedRows ? CEIL_DIV(BlockShape::M, 32) : 1];
++
++  CUDA_INLINE void cache_row_indices() {
++    if constexpr (kCacheIndexedRows) {
++      // Each warp keeps one index per lane per 32-row group. The producer can
++      // reuse the shared index slot once all output warps have taken this copy.
++      PRAGMA_UNROLL
++      for (uint32_t i = 0; i < CEIL_DIV(BlockShape::M, 32); i++) {
++        uint32_t row = i * 32 + ctx.lane_id();
++        cached_row_indices[i] = row < BlockShape::M ? ctx.get_wr_row_index()[row] : output_shape_m;
++      }
++      __syncwarp();
++    }
++  }
++
++  CUDA_INLINE uint32_t get_output_row_index(uint32_t row) {
++    if constexpr (kCacheIndexedRows) {
++      // Chunked writes select the same register group throughout a warp.
++      // Keep the selection unrolled instead of dynamically indexing an array.
++      uint32_t value = 0;
++      PRAGMA_UNROLL
++      for (uint32_t i = 0; i < CEIL_DIV(BlockShape::M, 32); i++)
++        if (row / 32 == i) value = cached_row_indices[i];
++      return __shfl_sync(0xffffffff, value, row % 32);
++    } else return ctx.get_wr_row_index()[row];
++  }
+ 
+   Ctx &ctx;
+   ArithClass &arith;
+@@ -156,7 +184,7 @@
+         uint32_t swizzled_col = smem_col ^ ((smem_row + smem_base) % 8);
+         uint32_t smem_offset = buffer_offset + smem_row * 8 + swizzled_col;
+         uint32_t gmem_row = first_row + local_row;
+-        if constexpr (kIsIndexedGemm) gmem_row = ctx.get_wr_row_index()[gmem_row];
++        if constexpr (kIsIndexedGemm) gmem_row = get_output_row_index(gmem_row);
+         uint32_t gmem_col = first_column / 8 + column_block * 8 + smem_col;
+         bool valid_row = gmem_row < (kIsIndexedGemm ? output_shape_m : block_output_shape_m);
+         bool valid_column = PadShape::N == 0 || col_offset + gmem_col * 8 < ProblemShape::N - PadShape::N;
+diff --git a/humming/include/humming/kernel/convert_weight.cuh b/humming/include/humming/kernel/convert_weight.cuh
+new file mode 100644
+--- /dev/null
++++ b/humming/include/humming/kernel/convert_weight.cuh
+@@ -0,0 +1,95 @@
++#pragma once
++
++#include <humming/datatype/dtypes.cuh>
++
++
++template <class SourceType, class TargetType>
++CUDA_INLINE uint32_t convert_weight_code(uint32_t code, bool &can_convert) {
++  constexpr int64_t midpoint = int64_t{1} << (SourceType::kBits - 1);
++  constexpr uint32_t mask = static_cast<uint32_t>(2 * midpoint - 1);
++  code &= mask;
++  int64_t value;
++  if constexpr (SourceType::kIsIntegerType) {
++    if constexpr (SourceType::kIsSigned) {
++      value = (code & midpoint) ? int64_t{code} - 2 * midpoint : int64_t{code};
++    } else {
++      value = int64_t{code} - midpoint;
++    }
++  } else {
++    int64_t magnitude = code & (midpoint - 1);
++    value = (code & midpoint) ? -magnitude : magnitude;
++  }
++
++  if constexpr (TargetType::kIsIntegerType) {
++    if constexpr (!TargetType::kIsSigned) value += midpoint;
++    return static_cast<uint32_t>(value);
++  } else {
++    int64_t magnitude = value < 0 ? -value : value;
++    if (magnitude >= midpoint) {
++      can_convert = false;
++      magnitude = midpoint - 1;
++    }
++    uint32_t sign = value < 0 && magnitude != 0 ? static_cast<uint32_t>(midpoint) : 0;
++    return sign | static_cast<uint32_t>(magnitude);
++  }
++}
++
++
++template <class SourceType, class TargetType, bool kCheckOnly = false>
++__global__ void convert_weight_kernel(const uint32_t *inputs, uint32_t *outputs, int64_t num_elements) {
++  static_assert(SourceType::kBits == TargetType::kBits);
++  static_assert(SourceType::kBits >= 1 && SourceType::kBits <= 32);
++  if constexpr (SourceType::kIsFloatingPointType) {
++    static_assert(SourceType::kIsSigned && SourceType::kExponentBits == 0);
++  }
++  if constexpr (TargetType::kIsFloatingPointType) {
++    static_assert(TargetType::kIsSigned && TargetType::kExponentBits == 0);
++  }
++
++  int64_t index = static_cast<int64_t>(blockIdx.x) * blockDim.x + threadIdx.x;
++  bool can_convert = true;
++  constexpr uint32_t kBits = SourceType::kBits;
++  constexpr uint32_t kDivisor = kBits & -kBits; // gcd(kBits, 32) for 1 <= kBits <= 32.
++  constexpr uint32_t kWords = kBits / kDivisor;
++  constexpr uint32_t kValues = 32 / kDivisor;
++  constexpr uint32_t kMask = static_cast<uint32_t>((uint64_t{1} << kBits) - 1);
++  int64_t offset = index * kWords;
++  if (offset < num_elements) {
++    // Each thread owns complete words, including codes crossing word boundaries.
++    uint32_t input_words[kWords];
++    uint32_t output_words[kWords] = {};
++    for (uint32_t i = 0; i < kWords; ++i)
++      input_words[i] = inputs[offset + i];
++    for (uint32_t i = 0; i < kValues; ++i) {
++      uint32_t word_index = i * kBits / 32;
++      uint32_t bit_offset = i * kBits % 32;
++      uint32_t code = input_words[word_index] >> bit_offset;
++      if (bit_offset + kBits > 32) code |= input_words[word_index + 1] << (32 - bit_offset);
++      uint32_t converted = convert_weight_code<SourceType, TargetType>(code, can_convert) & kMask;
++      if constexpr (!kCheckOnly) {
++        output_words[word_index] |= converted << bit_offset;
++        if (bit_offset + kBits > 32) output_words[word_index + 1] |= converted >> (32 - bit_offset);
++      }
++    }
++    if constexpr (!kCheckOnly) {
++      for (uint32_t i = 0; i < kWords; ++i)
++        outputs[offset + i] = output_words[i];
++    }
++  }
++  if constexpr (kCheckOnly) {
++    __shared__ uint32_t warp_has_unsafe_conversion[32];
++    uint32_t warp_index = threadIdx.x / 32;
++    bool has_unsafe_conversion = __any_sync(0xffffffffu, !can_convert);
++    if (threadIdx.x % 32 == 0) warp_has_unsafe_conversion[warp_index] = has_unsafe_conversion;
++    __syncthreads();
++
++    if (threadIdx.x == 0) {
++      for (uint32_t i = 0; i < blockDim.x / 32; ++i) {
++        if (warp_has_unsafe_conversion[i]) {
++          atomicExch(outputs, 0u);
++          break;
++        }
++      }
++    }
++  }
++}
+diff --git a/humming/include/humming/kernel/dequant_weight.cuh b/humming/include/humming/kernel/dequant_weight.cuh
+--- a/humming/include/humming/kernel/dequant_weight.cuh
++++ b/humming/include/humming/kernel/dequant_weight.cuh
+@@ -5,7 +5,7 @@
+ 
+ __global__ void dequant_unpacked_fp_type(
+     uint32_t *in_ptr, uint32_t *out_ptr,
+-    uint32_t total_size,
++    uint64_t total_size,
+     uint32_t exponent_bits,
+     uint32_t mantissa_bits,
+     bool is_signed) {
+diff --git a/humming/include/humming/kernel/humming.cuh b/humming/include/humming/kernel/humming.cuh
+--- a/humming/include/humming/kernel/humming.cuh
++++ b/humming/include/humming/kernel/humming.cuh
+@@ -100,8 +100,15 @@
+     __syncthreads();
+ 
+     uint32_t &slice_iters = scheduler.slice_iters;
+-    constexpr uint32_t kStaticSliceIters = ProblemShape::K / BlockShape::K;
++    constexpr bool kSkipPaddedK = [] {
++      if constexpr (Ctx::kUseWgmma) return MMA::should_skip_padded_k();
++      else return false;
++    }();
++    constexpr uint32_t kValidK = ProblemShape::K - PadShape::K;
++    constexpr uint32_t kStaticSliceIters = kSkipPaddedK ? CEIL_DIV(kValidK, BlockShape::K) : ProblemShape::K / BlockShape::K;
++    constexpr bool kHasPartialKBlock = kSkipPaddedK && kValidK % BlockShape::K != 0;
+     const uint32_t num_slice_iters = Ctx::kUseStreamK ? slice_iters : kStaticSliceIters;
++    const uint32_t num_loop_iters = num_slice_iters - (kHasPartialKBlock ? 1 : 0);
+     producer.seek(scheduler.expert_id, scheduler.m_block_id, scheduler.n_block_id, scheduler.k_block_id, scheduler.current_shape_m, scheduler.m_offset);
+     s2r_pipe.seek(scheduler.m_offset);
+     if constexpr (Ctx::kUseTmaA) producer.prefetch_stage();
+@@ -128,14 +135,19 @@
+     s2r_pipe.template load_stage_iter<true>(0, 0);
+     mma.transform_b(0, 0);
+ 
+-    auto consume_stage = [&](uint32_t stage_id, uint32_t slice_iter) {
++    auto consume_stage = [&](uint32_t stage_id, uint32_t slice_iter, auto is_partial_k_block) {
++      constexpr bool kInPartialKBlock = decltype(is_partial_k_block)::value != 0;
++      auto run_mma = [&](uint32_t warp_iter_id) {
++        if constexpr (Ctx::kUseWgmma) mma.template run<kInPartialKBlock>(stage_id, warp_iter_id);
++        else mma.run(stage_id, warp_iter_id);
++      };
+       debug_kernel_timeout_check(debug_start_clock);
+       const uint32_t remaining_iters = num_slice_iters - slice_iter;
+       if (remaining_iters == 1) producer.load_channel();
+       PRAGMA_UNROLL
+       for (uint32_t warp_iter_id = 0; warp_iter_id < Ctx::kWarpIters; warp_iter_id++) {
+         if constexpr (Ctx::kWgmmaSplitIssueWait) {
+-          mma.issue(stage_id, warp_iter_id);
++          mma.template issue<kInPartialKBlock>(stage_id, warp_iter_id);
+           if constexpr (Ctx::kWarpIters == 1) {
+             // Refill a different stage; the current WGMMA stage stays live until wait.
+             __syncthreads();
+@@ -160,7 +172,7 @@
+           }
+         } else {
+           if constexpr (Ctx::kWarpIters == 1) {
+-            mma.run(stage_id, warp_iter_id);
++            run_mma(warp_iter_id);
+             __syncthreads();
+             if constexpr (kNumStages > 2) {
+               producer.load_stage(stage_id + kNumStages - 1, remaining_iters >= kNumStages);
+@@ -173,11 +185,11 @@
+                                                (Ctx::kPreserveASForPromotion || Ctx::kPreserveBSForPromotion);
+           if constexpr (kDeferScalePrefetch) {
+             s2r_pipe.load_stage_iter_data(stage_id, warp_iter_id + 1);
+-            if constexpr (Ctx::kWarpIters > 1) mma.run(stage_id, warp_iter_id);
++            if constexpr (Ctx::kWarpIters > 1) run_mma(warp_iter_id);
+             s2r_pipe.load_stage_iter_scales(stage_id, warp_iter_id + 1);
+           } else {
+             s2r_pipe.load_stage_iter(stage_id, warp_iter_id + 1);
+-            if constexpr (Ctx::kWarpIters > 1) mma.run(stage_id, warp_iter_id);
++            if constexpr (Ctx::kWarpIters > 1) run_mma(warp_iter_id);
+           }
+           if (Ctx::kWarpIters > 1 && warp_iter_id == Ctx::kWarpIters - 2) {
+             __syncthreads();
+@@ -195,18 +207,21 @@
+       }
+     };
+ 
+-    const uint32_t num_full_stage_cycles = num_slice_iters / kNumStages;
++    const uint32_t num_full_stage_cycles = num_loop_iters / kNumStages;
+     for (uint32_t cycle_id = 0; cycle_id < num_full_stage_cycles; cycle_id++) {
+       unroll_for<0, kNumStages, TuningConfig::kConsumerStageUnroll>([&](uint32_t stage_id) {
+-        consume_stage(stage_id, cycle_id * kNumStages + stage_id);
++        consume_stage(stage_id, cycle_id * kNumStages + stage_id, CompileTimeConstant<0>{});
+       });
+     }
+-    const uint32_t tail_stage_iters = num_slice_iters % kNumStages;
++    const uint32_t tail_stage_iters = num_loop_iters % kNumStages;
+     unroll_for<0, kNumStages, TuningConfig::kConsumerStageUnroll>([&](uint32_t stage_id) {
+       if (stage_id < tail_stage_iters) {
+-        consume_stage(stage_id, num_full_stage_cycles * kNumStages + stage_id);
++        consume_stage(stage_id, num_full_stage_cycles * kNumStages + stage_id, CompileTimeConstant<0>{});
+       }
+     });
++    if constexpr (kHasPartialKBlock) {
++      consume_stage((kStaticSliceIters - 1) % kNumStages, kStaticSliceIters - 1, CompileTimeConstant<1>{});
++    }
+ 
+     consumer.wait_channel();
+     s2r_pipe.load_channel(scheduler.slice_id);
+diff --git a/humming/include/humming/kernel/humming_umma.cuh b/humming/include/humming/kernel/humming_umma.cuh
+--- a/humming/include/humming/kernel/humming_umma.cuh
++++ b/humming/include/humming/kernel/humming_umma.cuh
+@@ -56,6 +56,7 @@
+   using EpilogueArith = EpilogueArithmetic<Ctx>;
+   using MMA = UMMA<Ctx, MainloopArith>;
+   using Epilogue = EpiloguePipeline<Ctx, MMA, EpilogueArith>;
++  using GmemWriter = EpilogueGmemWriter<Ctx, EpilogueArith>;
+   using Producer = ProducerPipeline<Ctx>;
+   using Consumer = ConsumerPipeline<Ctx>;
+ 
+@@ -70,9 +71,15 @@
+   constexpr bool kHasChannelZeroPoint = Ctx::kHasZeroPoint && Ctx::kIsChannelWeightScale;
+   constexpr bool kEarlyAsyncScales = Ctx::kUseUmmaAsyncActivationLoads && Ctx::kCanPrepareScalesBeforeWeights &&
+                                      (Ctx::kUmmaCtaGroupSize == 1 || Ctx::kUseUmmaCooperativeTma);
+-  constexpr bool kOverlapIndexedEpilogue = Ctx::kIsIndexedGemm && MMA::kCanOverlapAccumulators;
+   constexpr bool kSeparateOutputStorage = Ctx::kSmemReuseMode == SmemReuseMode::NONE;
++  // Short reductions need the next tile in flight even with eight output rows.
++  // Keep the eight-row path free of extra row-index waits for long reductions.
++  constexpr bool kShortReduction = ProblemShape::K <= 2 * BlockShape::K * kNumStages;
++  constexpr bool kOverlapFullIndexedOutput = Ctx::kUseUmmaSs && (BlockShape::M > 8 || kShortReduction) &&
++                                             !Ctx::kOutputChunkRows && kSeparateOutputStorage;
++  constexpr bool kOverlapIndexedEpilogue = Ctx::kIsIndexedGemm && (MMA::kCanOverlapAccumulators || kOverlapFullIndexedOutput);
+   constexpr bool kNeedsEpilogueGate = !kSeparateOutputStorage || Consumer::kHasChannelData;
++  static_assert(!GmemWriter::kCacheIndexedRows || kOverlapIndexedEpilogue);
+ 
+   extern __shared__ int4 shared_memory[];
+   auto &smem = *reinterpret_cast<SharedStorage *>(shared_memory);
+@@ -382,6 +389,13 @@
+         if constexpr (Ctx::kUseTmaC && !Ctx::kOutputChunkRows) tma_wait_store_group<0, true>();
+         ctx.sync_math_threads();
+         consumer.wait_channel();
++        if constexpr (GmemWriter::kCacheIndexedRows) {
++          // Scatter no longer needs the shared indices after the warp-local copy.
++          // Let the producer prepare the next tile while this epilogue drains.
++          epilogue.gmem_writer.cache_row_indices();
++          ctx.sync_math_threads();
++          if (ctx.math_thread_id() == 0) mbarrier_arrive(&smem.umma_row_index_free[tile_index % 2]);
++        }
+ 
+         epilogue.set_streamk_state(scheduler.slice_count, scheduler.slice_id, scheduler.locks_offset);
+         if (scheduler.slice_count > 1) epilogue.acquire_gmem_barrier();
+@@ -408,17 +422,19 @@
+           epilogue.smem_writer.write_umma(mma, scheduler.slice_id, scheduler.slice_count, write_chunk);
+         }
+ 
+-        if constexpr (!Ctx::kOutputChunkRows && !Ctx::kIsIndexedGemm) release_accumulator();
++        // Once the full output is in SMEM, the next tile can reuse TMEM while
++        // this tile scatters its output using its own row-index buffer.
++        if constexpr (!Ctx::kOutputChunkRows && (!Ctx::kIsIndexedGemm || kOverlapIndexedEpilogue)) release_accumulator();
+         if constexpr (Ctx::kUseTmaC) tma_fence_async_shared();
+         ctx.sync_math_threads();
+         if constexpr (!Ctx::kOutputChunkRows)
+           epilogue.gmem_writer.write(scheduler.slice_id, scheduler.slice_count, 0);
+-        if constexpr (kOverlapIndexedEpilogue) {
++        if constexpr (kOverlapIndexedEpilogue && !GmemWriter::kCacheIndexedRows) {
+           // Accumulators may be reused before output scatter finishes. Return
+           // the row-index slot only after all epilogue threads stop reading it.
+           ctx.sync_math_threads();
+           if (ctx.math_thread_id() == 0) mbarrier_arrive(&smem.umma_row_index_free[tile_index % 2]);
+-        } else if constexpr (Ctx::kIsIndexedGemm) release_accumulator();
++        } else if constexpr (Ctx::kIsIndexedGemm && !kOverlapIndexedEpilogue) release_accumulator();
+         if (scheduler.slice_count > 1) epilogue.release_gmem_barrier();
+         if constexpr (!kSeparateOutputStorage) {
+           if constexpr (Ctx::kUseTmaC) tma_wait_store_group<0, true>();
+diff --git a/humming/include/humming/kernel/pack_weight.cuh b/humming/include/humming/kernel/pack_weight.cuh
+--- a/humming/include/humming/kernel/pack_weight.cuh
++++ b/humming/include/humming/kernel/pack_weight.cuh
+@@ -3,7 +3,7 @@
+ 
+ template <uint32_t kNumBits>
+ CUDA_INLINE void common_pack_weight(uint32_t *in_arr, uint32_t *out_arr) {
+-  constexpr uint32_t mask = (1 << kNumBits) - 1;
++  constexpr uint32_t mask = static_cast<uint32_t>((uint64_t{1} << kNumBits) - 1);
+ 
+   PRAGMA_UNROLL
+   for (uint32_t i = 0; i < kNumBits; i++)
+@@ -28,7 +28,7 @@
+ 
+ template <uint32_t kNumBits>
+ CUDA_INLINE void common_unpack_weight(uint32_t *in_arr, uint32_t *out_arr) {
+-  constexpr uint32_t mask = (1 << kNumBits) - 1;
++  constexpr uint32_t mask = static_cast<uint32_t>((uint64_t{1} << kNumBits) - 1);
+ 
+   PRAGMA_UNROLL
+   for (uint32_t i = 0; i < 32; i++) {
+@@ -39,7 +39,7 @@
+     uint32_t part1_bits = MIN(32 - bit_offset, kNumBits);
+     uint32_t part2_bits = kNumBits - part1_bits;
+ 
+-    uint32_t mask1 = (1 << part1_bits) - 1;
++    uint32_t mask1 = static_cast<uint32_t>((uint64_t{1} << part1_bits) - 1);
+     out_arr[i] = (in_arr[index / 32] >> bit_offset) & mask1;
+ 
+     if (part2_bits > 0) {
+@@ -49,8 +49,9 @@
+   }
+ };
+ 
+-template <uint32_t kNumBits>
+-__global__ void pack_weight_kernel(const uint32_t *in_ptr, uint32_t *out_ptr, int64_t num_elements) {
++template <uint32_t kNumBits, class SourceType = uint32_t>
++__global__ void pack_weight_kernel(const SourceType *in_ptr, uint32_t *out_ptr, int64_t num_elements) {
++  static_assert(kNumBits >= 1 && kNumBits <= sizeof(SourceType) * 8);
+   constexpr uint32_t iters = 1;
+   constexpr uint32_t num_ints_per_iter = 32;
+   uint32_t in_buffer[32];
+@@ -58,9 +59,10 @@
+ 
+   PRAGMA_UNROLL_COUNT(32)
+   for (uint32_t i = 0; i < iters; i++) {
+-    uint32_t in_offset = blockIdx.x * (iters * 32 * 32) + i * 32 * 32 + threadIdx.x * 32;
+-    uint32_t out_offset = blockIdx.x * (iters * 32 * kNumBits) + i * 32 * kNumBits + threadIdx.x * kNumBits;
++    size_t in_offset = static_cast<size_t>(blockIdx.x) * (iters * 32 * 32) + i * 32 * 32 + threadIdx.x * 32;
++    size_t out_offset = static_cast<size_t>(blockIdx.x) * (iters * 32 * kNumBits) + i * 32 * kNumBits + threadIdx.x * kNumBits;
+ 
++    if (in_offset >= num_elements) return;
+     PRAGMA_UNROLL_COUNT(32)
+     for (uint32_t i = 0; i < 32; i++) {
+       if (in_offset + i >= num_elements) continue;
+@@ -76,8 +78,9 @@
+ }
+ 
+ 
+-template <uint32_t kNumBits>
+-__global__ void unpack_weight_kernel(const uint32_t *in_ptr, uint32_t *out_ptr, int64_t num_elements) {
++template <uint32_t kNumBits, class TargetType = uint32_t>
++__global__ void unpack_weight_kernel(const uint32_t *in_ptr, TargetType *out_ptr, int64_t num_elements) {
++  static_assert(kNumBits >= 1 && kNumBits <= sizeof(TargetType) * 8);
+   constexpr uint32_t iters = 1;
+   constexpr uint32_t num_ints_per_iter = 32;
+   uint32_t in_buffer[kNumBits];
+@@ -85,9 +88,10 @@
+ 
+   PRAGMA_UNROLL
+   for (uint32_t i = 0; i < iters; i++) {
+-    uint32_t in_offset = blockIdx.x * (iters * 32 * kNumBits) + i * 32 * kNumBits + threadIdx.x * kNumBits;
+-    uint32_t out_offset = blockIdx.x * (iters * 32 * 32) + i * 32 * 32 + threadIdx.x * 32;
++    size_t in_offset = static_cast<size_t>(blockIdx.x) * (iters * 32 * kNumBits) + i * 32 * kNumBits + threadIdx.x * kNumBits;
++    size_t out_offset = static_cast<size_t>(blockIdx.x) * (iters * 32 * 32) + i * 32 * 32 + threadIdx.x * 32;
+ 
++    if (out_offset >= num_elements) return;
+     PRAGMA_UNROLL
+     for (uint32_t i = 0; i < kNumBits; i++) {
+       if (in_offset + i >= (num_elements * kNumBits / 32)) continue;
+diff --git a/humming/include/humming/kernel/process_input/quantization.cuh b/humming/include/humming/kernel/process_input/quantization.cuh
+--- a/humming/include/humming/kernel/process_input/quantization.cuh
++++ b/humming/include/humming/kernel/process_input/quantization.cuh
+@@ -534,6 +534,9 @@
+     constexpr uint32_t kGroupLanes = kScaleSize / kValuesPerLane;
+     constexpr uint32_t kSyncThreads = Context::kFusedGroupToken ? Context::kThreadsPerTask : kGroupLanes;
+     float maximum = group_absmax<kValuesPerLane, kScaleSize, kNumWarps, kWarpOffset, kSyncThreads>(values, shared);
++    // Finish cross-warp reads before the token reduction reuses the same scratch.
++    if constexpr (Context::kFusedGroupToken && kGroupLanes > 32)
++      sync_slice_threads<kSyncThreads, kNumWarps, kWarpOffset>();
+     float raw_scale = fmaxf(maximum / target_maximum<TargetType>(), 1e-30f);
+     if constexpr (Context::kStaticTensorScale && Context::kDynamicGroupScale)
+       raw_scale /= static_scale;
+diff --git a/humming/include/humming/kernel/process_input.cuh b/humming/include/humming/kernel/process_input.cuh
+--- a/humming/include/humming/kernel/process_input.cuh
++++ b/humming/include/humming/kernel/process_input.cuh
+@@ -11,7 +11,7 @@
+ 
+ template <class Config, class ScaleType>
+ CUDA_INLINE uint64_t group_scale_index(uint64_t output_row, uint32_t group, uint64_t scale_stride) {
+-  constexpr uint64_t kGroupsPerToken = Config::kHiddenSize / Config::kQuantGroupSize;
++  constexpr uint64_t kGroupsPerToken = CEIL_DIV(Config::kHiddenSize, Config::kQuantGroupSize);
+   if constexpr (std::is_same<ScaleType, M3BFloat16>::value) {
+     return output_row * kGroupsPerToken + group;
+   } else if constexpr (!Config::kUseMMajorInputScale) {
+@@ -31,7 +31,7 @@
+ // groups must hold a finite scale: zero them instead of leaving uninitialized (possibly NaN) bytes.
+ template <class Config, class ScaleType>
+ CUDA_INLINE void clear_packed_group_scale_padding(void *scales, uint64_t output_row, uint64_t scale_stride) {
+-  constexpr uint32_t kGroupsPerToken = Config::kHiddenSize / Config::kQuantGroupSize;
++  constexpr uint32_t kGroupsPerToken = CEIL_DIV(Config::kHiddenSize, Config::kQuantGroupSize);
+   constexpr uint32_t kPackedGroupsPerToken = (kGroupsPerToken + 3) / 4 * 4;
+   constexpr bool kPacked = std::is_same<ScaleType, Float8E4M3>::value || std::is_same<ScaleType, Float8E8M0>::value;
+   if constexpr (kPacked && kPackedGroupsPerToken > kGroupsPerToken) {
+@@ -88,7 +88,11 @@
+ 
+   static_assert(kThreads >= 32 && kThreads <= 1024 && kThreads % 32 == 0);
+   static_assert(Config::kUseTilePartition || Config::kThreadsPerTask * V >= K);
+-  static_assert(K % G == 0 && G % V == 0);
++  // The last group may be partial: inactive columns read as zero, so it is
++  // scaled by its real values only.
++  static_assert(G % V == 0);
++  static_assert(Config::kUseTilePartition || !Config::kDynamicGroupScale ||
++                Config::kThreadsPerTask * V >= CEIL_DIV(K, G) * G);
+   static_assert(V >= 1 && (V & (V - 1)) == 0);
+   static_assert(!Config::kQuantize || V * TargetType::kBits % 8 == 0);
+   if constexpr (Config::kHadamard) {
+@@ -197,7 +201,7 @@
+               ScaleStorage<OutputScaleType> stored_scale = write.zero_output() ? ScaleStorage<OutputScaleType>{} : group_output_scale;
+               store_scale<OutputScaleType>(output_scales, scale_index, stored_scale);
+               if constexpr (Config::kDynamicGroupScale) {
+-                if (group == K / G - 1)
++                if (group == CEIL_DIV(K, G) - 1)
+                   clear_packed_group_scale_padding<Config, OutputScaleType>(output_scales, write.output_row, group_scale_stride);
+               }
+             }
+@@ -247,7 +251,7 @@
+     bool use_int64_num_valid_tokens) {
+   using Config = ProcessInputContext<BaseConfig, TuningConfig, ProcessInputQuantizationPhase::Fused, true>;
+   using OutputScaleType = typename Config::ConfiguredDynamicGroupScaleType;
+-  constexpr uint32_t kGroupsPerToken = Config::kHiddenSize / Config::kQuantGroupSize;
++  constexpr uint32_t kGroupsPerToken = CEIL_DIV(Config::kHiddenSize, Config::kQuantGroupSize);
+   static_assert(Config::kStagedGroupToken);
+   static_assert(kTokensPerBlock == Config::kTokensPerBlock && kTokensPerBlock <= 32);
+   if constexpr (Config::kUsePdl) griddepcontrol_wait();
+diff --git a/humming/include/humming/kernel/quant_weight.cuh b/humming/include/humming/kernel/quant_weight.cuh
+--- a/humming/include/humming/kernel/quant_weight.cuh
++++ b/humming/include/humming/kernel/quant_weight.cuh
+@@ -199,7 +199,7 @@
+     PRAGMA_UNROLL_COUNT(4)
+     for (uint32_t i = 0; i < CEIL_DIV(kQuantGroupSize, 32 * buffer_num_elem); i++) {
+       uint32_t offset = (32 * i + threadIdx.x) * buffer_num_elem;
+-      uint32_t gmem_offset = offset + blockIdx.x * kQuantGroupSize;
++      size_t gmem_offset = offset + static_cast<size_t>(blockIdx.x) * kQuantGroupSize;
+ 
+       if (offset < kQuantGroupSize) {
+         buffer = in_ptr[gmem_offset / buffer_num_elem];
+@@ -284,7 +284,7 @@
+   PRAGMA_UNROLL_COUNT(4)
+   for (uint32_t i = 0; i < CEIL_DIV(kQuantGroupSize, 32 * buffer_num_elem); i++) {
+     uint32_t offset = (32 * i + threadIdx.x) * buffer_num_elem;
+-    uint32_t gmem_offset = offset + blockIdx.x * kQuantGroupSize;
++    size_t gmem_offset = offset + static_cast<size_t>(blockIdx.x) * kQuantGroupSize;
+ 
+     if (offset < kQuantGroupSize) {
+       buffer = in_ptr[gmem_offset / buffer_num_elem];
+diff --git a/humming/include/humming/memory/g2s_loader/loader_a.cuh b/humming/include/humming/memory/g2s_loader/loader_a.cuh
+--- a/humming/include/humming/memory/g2s_loader/loader_a.cuh
++++ b/humming/include/humming/memory/g2s_loader/loader_a.cuh
+@@ -17,7 +17,8 @@
+   static constexpr bool kUseCpAsync = Ctx::kUseCpAsync;
+   static constexpr bool kIsIndexedGemm = Ctx::kIsIndexedGemm;
+ 
+-  static constexpr uint32_t kNumLoadThreads = Ctx::kNumLoadThreads;
++  static constexpr bool kSplitAsyncLoads = Ctx::kUseUmmaSplitLoads && Ctx::kUseUmmaAsyncActivationLoads;
++  static constexpr uint32_t kNumLoadThreads = kSplitAsyncLoads ? 32 : Ctx::kNumLoadThreads;
+   static constexpr uint32_t kMultiCastSizeA = Ctx::kMultiCastSizeA;
+ 
+   static constexpr uint32_t kSmemStride = BlockShape::K * ElementA::kBits / 32 / 4;
+@@ -30,6 +31,8 @@
+   static constexpr uint32_t kSwizzleBytes = BlockShape::K * ElementA::kBits == 512 ? 64 : 128;
+   static constexpr uint32_t kNumTmaLoadsPerLine = CEIL_DIV(BlockShape::K * ElementA::kBits, kSwizzleBytes * 8);
+   static constexpr uint32_t kLoadIters = CEIL_DIV(kNumInt4s, kNumLoadThreads);
++
++  CUDA_INLINE uint32_t get_async_load_thread_id() const { return ctx.load_thread_id() - (kSplitAsyncLoads ? 32 : 0); }
+ 
+ public:
+   Ctx &ctx;
+@@ -122,7 +125,7 @@
+   CUDA_INLINE
+   void load_legacy_swizzled_128B(int4 *smem_ptr, uint32_t stage_id) {
+     static_assert(BlockShape::K * ElementA::kBits >= 1024);
+-    uint32_t thread_id = ctx.load_thread_id();
++    uint32_t thread_id = get_async_load_thread_id();
+     uint32_t smem_uint = offsetof(SharedStorage, stages) + stage_id * sizeof(typename SharedStorage::StageStorage);
+     uint32_t smem_base = smem_uint / 128 % 8;
+ 
+@@ -153,7 +156,7 @@
+   CUDA_INLINE
+   void load_legacy_swizzled_64B(int4 *smem_ptr, uint32_t stage_id) {
+     static_assert(BlockShape::K * ElementA::kBits == 512);
+-    uint32_t thread_id = ctx.load_thread_id();
++    uint32_t thread_id = get_async_load_thread_id();
+     uint32_t smem_uint = offsetof(SharedStorage, stages) + stage_id * sizeof(typename SharedStorage::StageStorage);
+     uint32_t smem_base = smem_uint / 128 % 4;
+ 
+@@ -205,7 +208,9 @@
+ 
+     if constexpr (kIsIndexedGemm) {
+       static_assert(!kUseTma);
+-      uint32_t thread_id = ctx.load_thread_id();
++      if constexpr (kSplitAsyncLoads)
++        if (ctx.load_thread_id() < 32) return;
++      uint32_t thread_id = get_async_load_thread_id();
+ 
+       PRAGMA_UNROLL
+       for (uint32_t i = 0; i < kLoadIters; i++) {
+diff --git a/humming/include/humming/memory/g2s_loader/loader_as.cuh b/humming/include/humming/memory/g2s_loader/loader_as.cuh
+--- a/humming/include/humming/memory/g2s_loader/loader_as.cuh
++++ b/humming/include/humming/memory/g2s_loader/loader_as.cuh
+@@ -18,7 +18,8 @@
+   static constexpr bool kIsIndexedGemm = Ctx::kIsIndexedGemm;
+   static constexpr bool kIsGroupedGemm = Ctx::kIsGroupedGemm;
+ 
+-  static constexpr uint32_t kNumLoadThreads = Ctx::kNumLoadThreads;
++  static constexpr bool kSplitAsyncLoads = Ctx::kUseUmmaSplitLoads && Ctx::kUseUmmaAsyncActivationLoads;
++  static constexpr uint32_t kNumLoadThreads = kSplitAsyncLoads ? 32 : Ctx::kNumLoadThreads;
+   static constexpr uint32_t kLoadThreadOffset = Ctx::kLoadThreadOffset;
+ 
+   static constexpr bool kConfiguredInputScale = kSecondary ? Ctx::kHasInputScale2 : Ctx::kHasInputScale;
+@@ -37,7 +38,8 @@
+   static_assert(!kUseRowMajorTma || SharedStorage::kUseUmmaRowMajorSmemInputScale);
+   static constexpr uint32_t kGroupSize = kIsGroupScale ? Ctx::kInputScaleGroupSize : ProblemShape::K;
+ 
+-  static_assert(ProblemShape::K == kGroupSize || (ProblemShape::K - PadShape::K) % kGroupSize == 0);
++  // The unpadded K may end in a partial group; columns past it are zero-filled.
++  static_assert(ProblemShape::K == kGroupSize || ProblemShape::K % kGroupSize == 0);
+   static constexpr uint32_t kPartMmaShapeK = 256 / ElementA::kBits;
+   static constexpr uint32_t kProblemNumGroups = CEIL_DIV(ProblemShape::K - PadShape::K, kGroupSize);
+   static constexpr uint32_t kNumGroups = CEIL_DIV(BlockShape::K, kGroupSize);
+@@ -59,7 +61,24 @@
+       kIsIndexedGemm && kIsGroupScale && !kUseMxScale && Ctx::kWgmmaUseLateAS && !Ctx::kUseMBarrier &&
+       !Ctx::kUseStreamK && kNumGroups == 1 && kProblemNumGroups % 4 == 0;
+ 
+-  using LoadType = typename LoadTypeChooser<kNumGroups * 4>::Type;
++  // Each vector must also fit the unpadded scale row's alignment.
++  static constexpr uint32_t kLoadBytes = MIN(get_max_load_bytes(kNumGroups * 4), get_max_load_bytes(kProblemNumGroups * 4));
++  using LoadType = typename LoadTypeChooser<kLoadBytes>::Type;
++
++  template <typename T>
++  CUDA_INLINE void load_scale(const T *source, T *destination, bool is_valid_column, bool is_valid_row) {
++    // GEMM traverses padded K, but input scales cover only the original input.
++    if constexpr (PadShape::K != 0 && kIsGroupScale) {
++      if constexpr (kUseCpAsync)
++        legacy_load_zfill_pred<true>(source, destination, is_valid_column, is_valid_row);
++      else if (is_valid_row)
++        legacy_load_zfill<false>(source, destination, is_valid_column);
++    } else {
++      legacy_load_pred<kUseCpAsync>(source, destination, is_valid_row);
++    }
++  }
++
++  CUDA_INLINE uint32_t get_async_load_thread_id() const { return ctx.load_thread_id() - (kSplitAsyncLoads ? 32 : 0); }
+ 
+ public:
+   Ctx &ctx;
+@@ -119,7 +138,7 @@
+     constexpr uint32_t kRowLoads = (kLoadWords == 4 ? kSlotWords : kRowWords) / kLoadWords;
+     PRAGMA_UNROLL
+     for (uint32_t i = 0; i < kRowLoadIters; i++) {
+-      uint32_t row = i * kNumLoadThreads + ctx.load_thread_id();
++      uint32_t row = i * kNumLoadThreads + get_async_load_thread_id();
+       uint32_t source_row = kIsIndexedGemm ? load_row_index[i] : row;
+       bool is_valid_row = kIsIndexedGemm ? (row < BlockShape::M && source_row < shape_m) : (row < block_shape_m);
+       const uint32_t *source_words = gmem_ptr + source_row * kGmemStrideWords - source_shift;
+@@ -128,13 +147,14 @@
+       auto *destination = reinterpret_cast<RowLoadType *>(slot_words);
+       PRAGMA_UNROLL
+       for (uint32_t part = 0; part < kRowLoads; part++) {
+-        legacy_load_pred<kUseCpAsync>(source + part, destination + part, is_valid_row);
++        uint32_t word = col_offset / 4 - source_shift + part * kLoadWords;
++        load_scale(source + part, destination + part, word * 4 < kProblemNumGroups, is_valid_row);
+       }
+     }
+   }
+ 
+   CUDA_INLINE void load_mx_legacy(void *smem_ptr) {
+-    uint32_t thread_id = ctx.load_thread_id();
++    uint32_t thread_id = get_async_load_thread_id();
+     uint32_t *smem_ptr_load = reinterpret_cast<uint32_t *>(smem_ptr);
+     const uint32_t *gmem_ptr_load = reinterpret_cast<const uint32_t *>(gmem_ptr);
+ 
+@@ -155,7 +175,8 @@
+       uint32_t row_bound = kIsIndexedGemm ? shape_m : block_shape_m;
+       uint32_t pred = logical_offset < kNumInts && gmem_row < row_bound;
+ 
+-      legacy_load_pred<kUseCpAsync>(gmem_ptr_load + gmem_offset, smem_ptr_load + smem_offset, pred);
++      bool is_valid_column = (col_offset / 4 + gmem_col) * 4 < kProblemNumGroups;
++      load_scale(gmem_ptr_load + gmem_offset, smem_ptr_load + smem_offset, is_valid_column, pred);
+     } else {
+       PRAGMA_UNROLL
+       for (uint32_t i = 0; i < kNumRows; i++) {
+@@ -168,14 +189,15 @@
+           uint32_t row_bound = kIsIndexedGemm ? shape_m : block_shape_m;
+           uint32_t pred = gmem_row < row_bound;
+ 
+-          legacy_load_pred<kUseCpAsync>(gmem_ptr_load + gmem_offset, smem_ptr_load + smem_offset, pred);
++          bool is_valid_column = (col_offset / 4 + i) * 4 < kProblemNumGroups;
++          load_scale(gmem_ptr_load + gmem_offset, smem_ptr_load + smem_offset, is_valid_column, pred);
+         }
+       }
+     }
+   }
+ 
+   CUDA_INLINE void load_mx_legacy_m_major(void *smem_ptr) {
+-    uint32_t thread_id = ctx.load_thread_id();
++    uint32_t thread_id = get_async_load_thread_id();
+     const int4 *gmem_ptr_load = reinterpret_cast<const int4 *>(gmem_ptr);
+     int4 *smem_ptr_load = reinterpret_cast<int4 *>(smem_ptr);
+     constexpr uint32_t kNumRows = CEIL_DIV(BlockShape::K / kPartMmaShapeK * kMxScaleVec, 4);
+@@ -188,9 +210,10 @@
+         uint32_t m_vec = i * kNumLoadThreads + thread_id;
+         uint32_t gmem_offset = r * total_shape_m_vecs + m_vec;
+         uint32_t smem_offset = r * kScaleBlockMVecs + m_vec;
+-        legacy_load_pred<kUseCpAsync>(
++        load_scale(
+             gmem_ptr_load + gmem_offset,
+             smem_ptr_load + smem_offset,
++            (col_offset / 4 + r) * 4 < kProblemNumGroups,
+             m_vec < kScaleBlockMVecs && m_vec * kScaleMAlignment < load_shape_m);
+       }
+     }
+@@ -231,7 +254,7 @@
+   }
+ 
+   CUDA_INLINE void load_legacy_indexed_cached(void *smem_ptr) {
+-    uint32_t thread_id = ctx.load_thread_id();
++    uint32_t thread_id = get_async_load_thread_id();
+     uint32_t *smem_ptr_load = reinterpret_cast<uint32_t *>(smem_ptr);
+     const uint32_t component = col_offset % 4;
+     PRAGMA_UNROLL
+@@ -239,16 +262,23 @@
+       uint32_t row = i * kNumLoadThreads + thread_id;
+       uint32_t source_row = load_row_index[i];
+       if (row < BlockShape::M && source_row < shape_m) {
+-        if (component == 0)
+-          indexed_scale_cache[i] = *reinterpret_cast<const uint4 *>(gmem_ptr + source_row * kProblemNumGroups);
++        if (component == 0) {
++          const auto *source = reinterpret_cast<const uint4 *>(gmem_ptr + source_row * kProblemNumGroups);
++          if constexpr (PadShape::K != 0)
++            indexed_scale_cache[i] = col_offset < kProblemNumGroups ? *source : uint4{};
++          else
++            indexed_scale_cache[i] = *source;
++        }
+         const uint4 v = indexed_scale_cache[i];
+-        smem_ptr_load[row] = component == 0 ? v.x : component == 1 ? v.y : component == 2 ? v.z : v.w;
++        smem_ptr_load[row] = component == 0 ? v.x : component == 1 ? v.y
++                                                : component == 2   ? v.z
++                                                                   : v.w;
+       }
+     }
+   }
+ 
+   CUDA_INLINE void load_legacy(void *smem_ptr) {
+-    uint32_t thread_id = ctx.load_thread_id();
++    uint32_t thread_id = get_async_load_thread_id();
+     if constexpr (!kIsIndexedGemm && (kMMajorInputScale || kIsChannelScale)) {
+       constexpr uint32_t kWindowNumGroups = kMMajorInputScale ? kNumGroups : 1;
+       const uint32_t total_shape_m_vecs = total_shape_m / kScaleMAlignment;
+@@ -264,7 +294,8 @@
+             uint32_t global_row = load_row_offset + m_vec * kScaleMAlignment;
+             uint32_t gmem_offset = m_vec + (kMMajorInputScale ? g * total_shape_m_vecs : 0);
+             uint32_t smem_offset = g * kScaleBlockMVecs + m_vec;
+-            legacy_load_pred<kUseCpAsync>(gmem_ptr_load + gmem_offset, smem_ptr_load + smem_offset, global_row < total_shape_m);
++            load_scale(gmem_ptr_load + gmem_offset, smem_ptr_load + smem_offset,
++                col_offset + g < kProblemNumGroups, global_row < total_shape_m);
+           }
+         }
+       }
+@@ -286,7 +317,8 @@
+           const LoadType *gmem_ptr_load = reinterpret_cast<const LoadType *>(gmem_ptr);
+           LoadType *smem_ptr_load = reinterpret_cast<LoadType *>(smem_ptr);
+           bool pred = kIsIndexedGemm ? (gmem_row < shape_m) : (smem_row < block_shape_m);
+-          legacy_load_pred<kUseCpAsync>(gmem_ptr_load + gmem_offset, smem_ptr_load + smem_offset, pred);
++          bool is_valid_column = col_offset + smem_col * (sizeof(LoadType) / 4) < kProblemNumGroups;
++          load_scale(gmem_ptr_load + gmem_offset, smem_ptr_load + smem_offset, is_valid_column, pred);
+         }
+       }
+     }
+@@ -354,10 +386,12 @@
+       }
+     } else {
+       gmem_ptr = gmem_ptr_raw + (kUseMxScale ? col_offset / 4 : col_offset);
++      if constexpr (kSplitAsyncLoads)
++        if (ctx.load_thread_id() < 32) return;
+ 
+       PRAGMA_UNROLL
+       for (uint32_t i = 0; i < kRowLoadIters; i++) {
+-        uint32_t smem_row = i * kNumLoadThreads + ctx.load_thread_id();
++        uint32_t smem_row = i * kNumLoadThreads + get_async_load_thread_id();
+         load_row_index[i] = smem_row < BlockShape::M ? ctx.get_rd_row_index()[smem_row] : shape_m;
+       }
+     }
+diff --git a/humming/include/humming/memory/g2s_pipeline.cuh b/humming/include/humming/memory/g2s_pipeline.cuh
+--- a/humming/include/humming/memory/g2s_pipeline.cuh
++++ b/humming/include/humming/memory/g2s_pipeline.cuh
+@@ -300,11 +300,20 @@
+     if constexpr (Ctx::kUseUmmaCooperativeTma) {
+       if (ctx.load_thread_id() == 0 && blockIdx.x % Ctx::kUmmaCtaGroupSize == 0) tma_expect_tx(weight_mbar, bytes * 2);
+     } else if (ctx.load_thread_id() == 0) tma_expect_tx(weight_mbar, bytes);
++    // Both producer warps participate in the activation-stage arrival count.
++    // B/BS completion is tracked independently by weight_mbar.
++    if constexpr (Ctx::kUseUmmaSplitLoads && Ctx::kUseUmmaAsyncActivationLoads) commit_cp_async_load<true>(stage_id);
+   }
+ 
+   template <bool kShouldAdvance = true>
+   CUDA_INLINE void load_activation_stage(uint32_t stage_id) {
+     auto &stage = ctx.smem.stages[stage_id];
++    if constexpr (Ctx::kUseUmmaAsyncActivationLoads) {
++      loader_a.template load<kShouldAdvance>(stage.a, &ctx.smem.load_mbar[stage_id], stage_id);
++      if constexpr (kIsGroupInputScale) loader_as.template load<kShouldAdvance>(stage.as, &ctx.smem.load_mbar[stage_id]);
++      commit_cp_async_load<true>(stage_id);
++      return;
++    }
+     auto *activation_mbar = &ctx.smem.load_mbar[stage_id];
+     loader_a.template load<kShouldAdvance>(stage.a, activation_mbar, stage_id);
+     uint32_t bytes = SharedStorage::kStageBytesA;
+diff --git a/humming/include/humming/mma/wgmma.cuh b/humming/include/humming/mma/wgmma.cuh
+--- a/humming/include/humming/mma/wgmma.cuh
++++ b/humming/include/humming/mma/wgmma.cuh
+@@ -30,6 +30,8 @@
+   using ElementA = typename Ctx::ElementA;
+   using ElementQB = typename Ctx::ElementQB;
+   using ElementB = typename Ctx::ElementB;
++  using ProblemShape = typename Ctx::ProblemShape;
++  using PadShape = typename Ctx::PadShape;
+   using CRegistersType = typename MmaOpClass::CRegisters;
+   using CRegistersArrayType = CRegistersType[WarpShape::N * 4 / MmaShape::N][WarpShape::M / MmaShape::M];
+ 
+@@ -46,6 +48,7 @@
+   static constexpr uint32_t kWarpIters = Ctx::kWarpIters;
+   static constexpr uint32_t kNumKSlabs = WarpShape::K / kPartMmaShapeK;
+   static constexpr uint32_t kRegsBKDim = kUsePackedKLayout ? kNumKSlabs : (kPartMmaShapeK / MmaShape::K);
++  static constexpr uint32_t kLastKBlockValidK = (ProblemShape::K - PadShape::K - 1) % BlockShape::K + 1;
+ 
+   Ctx &ctx;
+   ArithClass &arith;
+@@ -122,8 +125,8 @@
+     }
+   };
+ 
+-  CUDA_INLINE
+-  void issue(uint32_t stage_id, uint32_t iter_id) {
++  template <bool kInPartialKBlock = false>
++  CUDA_INLINE void issue(uint32_t stage_id, uint32_t iter_id) {
+     static_assert(WarpShape::M == MmaShape::M);
+     static_assert(kPartMmaShapeK == MmaShape::K);
+     uint32_t buffer_id = iter_id % 2;
+@@ -137,6 +140,11 @@
+ 
+     uint32_t delta_m = kUsePackedKLayout ? iter_id : 0;
+     uint32_t delta_j = final_regs_c_index() == 0 ? delta_m : 0;
++
++    if constexpr (kInPartialKBlock) {
++      const uint32_t first_k_slab = (kUsePackedKLayout || Ctx::kUseWgmmaSsKBatch) ? 0 : (iter_id % kItersPerHalf) * kPackedKFactor;
++      if (ctx.k_warp_offset() + first_k_slab * kPartMmaShapeK >= kLastKBlockValidK) return;
++    }
+ 
+     fence_accumulators(delta_j);
+     wgmma_fence();
+@@ -211,8 +219,9 @@
+     }
+   };
+ 
++  template <bool kInPartialKBlock = false>
+   CUDA_INLINE void run(uint32_t stage_id, uint32_t iter_id) {
+-    issue(stage_id, iter_id);
++    issue<kInPartialKBlock>(stage_id, iter_id);
+     wait_and_promote(stage_id, iter_id);
+   }
+ 
+@@ -251,6 +260,12 @@
+     return 0;
+   };
+ 
++  // Padded K adds nothing while padded weights are finite. Promoting kernels still need the padded
++  // slabs: a scale group's first slab resets the partial accumulator.
++  static constexpr bool should_skip_padded_k() {
++    return PadShape::K > 0 && final_regs_c_index() == 0 && !Ctx::kUseStreamK && !Ctx::kUseWarpSpec;
++  };
++
+   template <class T = uint32_t>
+   CUDA_INLINE T *final_regs_c_as_ptr() {
+     return regs_c_as_ptr<T>(final_regs_c_index());
+diff --git a/humming/include/humming/scheduler.cuh b/humming/include/humming/scheduler.cuh
+--- a/humming/include/humming/scheduler.cuh
++++ b/humming/include/humming/scheduler.cuh
+@@ -401,6 +401,24 @@
+     uint32_t *rd_row_index = ctx.get_rd_row_index();
+     int4 *smem_ptr_load = reinterpret_cast<int4 *>(wr_row_index);
+ 
++    constexpr bool kUseRegisterIndices = Ctx::kUseUmmaSs && Ctx::kOutputChunkRows == 32;
++    if constexpr (kUseRegisterIndices) {
++      // Keep activation loads in flight across output tiles. Loading the small
++      // routing table through registers avoids draining them with wait_group<0>
++      // and publishes both index tables with a single producer synchronization.
++      PRAGMA_UNROLL
++      for (uint32_t i = 0; i < CEIL_DIV(BlockShape::M, kNumLoadThreads); i++) {
++        uint32_t index = i * kNumLoadThreads + ctx.load_thread_id();
++        if (index < BlockShape::M) {
++          uint32_t token = gmem_ptr[index];
++          wr_row_index[index] = token;
++          rd_row_index[index] = token / ctx.params.top_k;
++        }
++      }
++      ctx.sync_load_threads();
++      return;
++    }
++
+     legacy_load_1d<kUseCpAsync, BlockShape::M / 4, kNumLoadThreads, kLoadThreadOffset>(gmem_ptr_load, smem_ptr_load);
+     if constexpr (kUseCpAsync) cp_async_commit_group();
+     if constexpr (kUseCpAsync) cp_async_wait_group<0>();
+diff --git a/humming/include/humming/utils/context.cuh b/humming/include/humming/utils/context.cuh
+--- a/humming/include/humming/utils/context.cuh
++++ b/humming/include/humming/utils/context.cuh
+@@ -62,7 +62,7 @@
+   static constexpr bool kUseWgmmaSs = kUseWgmma && std::is_same<ElementB, ElementQB>::value;
+   static constexpr bool kUseWgmmaTmaNPermute = kUseWgmmaSs && TuningConfig::kUseTmaB;
+   static constexpr bool kUseWgmmaTmaAPack = kUseWgmma && TuningConfig::kUseTmaA && ElementA::kBits >= 8 && !kIsIndexedGemm &&
+-      (ProblemShape::K - PadShape::K) * ElementA::kBits % 1024 == 0 && BlockShape::K * ElementA::kBits > 1024;
++                                            (ProblemShape::K - PadShape::K) * ElementA::kBits % 1024 == 0 && BlockShape::K * ElementA::kBits > 1024;
+   static constexpr bool kUseWgmmaCpAsyncNPermute = kUseWgmmaSs && !TuningConfig::kUseTmaB && WarpShape::N > 16;
+   static constexpr bool kUseWgmmaSsNLayout = kUseWgmmaSs && !kUseWgmmaTmaNPermute && !kUseWgmmaCpAsyncNPermute;
+   static constexpr bool kUseMxmma = TuningConfig::kMmaType == MmaType::MXMMA;
+@@ -172,8 +172,9 @@
+   static constexpr bool kCanSplitInputScaleLoad = !Base::kIsGroupInputScale || Base::kUseTmaAS;
+   static constexpr bool kHasTmaWeightLoads = Base::kUseTmaB && kCanSplitWeightScaleLoad && kCanSplitZeroPointLoad;
+   static constexpr bool kHasTmaActivationLoads = Base::kUseTmaA && kCanSplitInputScaleLoad;
+-  static constexpr bool kUseUmmaSplitLoads = kHasTmaActivationLoads && kHasTmaWeightLoads;
+-  static constexpr bool kUseUmmaSeparateInputScale = Base::kUseUmmaSs && kUseUmmaSplitLoads;
++  static_assert(!TuningConfig::kUmmaSplitAsyncLoads || (Base::kUseUmmaSs && Base::kIsIndexedGemm && !Base::kUseTmaA && kHasTmaWeightLoads));
++  static constexpr bool kUseUmmaSplitLoads = kHasTmaWeightLoads && (kHasTmaActivationLoads || TuningConfig::kUmmaSplitAsyncLoads);
++  static constexpr bool kUseUmmaSeparateInputScale = Base::kUseUmmaSs && kUseUmmaSplitLoads && kHasTmaActivationLoads;
+   static constexpr bool kUseUmmaAsyncActivationLoads = Base::kUseUmmaSs && !Base::kUseTmaA && kHasTmaWeightLoads;
+   // A cooperative completion is consumed by the issuer. Scale preparation must
+   // not need generic reads of B/BS in the other CTA before that completion.

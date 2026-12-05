@@ -1,0 +1,697 @@
+[
+  {
+    "name": "historical",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "five",
+    "tune": [
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          32,
+          128,
+          128
+        ],
+        "warp_shape": [
+          32,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 1,
+        "expert_max_tokens": 32
+      },
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          48,
+          128,
+          128
+        ],
+        "warp_shape": [
+          48,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 33,
+        "expert_max_tokens": 48
+      },
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          64,
+          128,
+          128
+        ],
+        "warp_shape": [
+          64,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 49,
+        "expert_max_tokens": 64
+      },
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          96,
+          128,
+          128
+        ],
+        "warp_shape": [
+          96,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 65,
+        "expert_max_tokens": 96
+      },
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          128,
+          128,
+          128
+        ],
+        "warp_shape": [
+          128,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 97,
+        "expert_max_tokens": 2147483647
+      }
+    ]
+  },
+  {
+    "name": "five_concurrent_full",
+    "tune": [
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          32,
+          128,
+          128
+        ],
+        "warp_shape": [
+          32,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 1,
+        "expert_max_tokens": 32
+      },
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          48,
+          128,
+          128
+        ],
+        "warp_shape": [
+          48,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 33,
+        "expert_max_tokens": 48
+      },
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          64,
+          128,
+          128
+        ],
+        "warp_shape": [
+          64,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 49,
+        "expert_max_tokens": 64
+      },
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          96,
+          128,
+          128
+        ],
+        "warp_shape": [
+          96,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 65,
+        "expert_max_tokens": 96
+      },
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          128,
+          128,
+          128
+        ],
+        "warp_shape": [
+          128,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 97,
+        "expert_max_tokens": 2147483647
+      }
+    ],
+    "concurrent": true
+  },
+  {
+    "name": "five_concurrent_132",
+    "tune": [
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          32,
+          128,
+          128
+        ],
+        "warp_shape": [
+          32,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 1,
+        "expert_max_tokens": 32,
+        "num_sms": 9
+      },
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          48,
+          128,
+          128
+        ],
+        "warp_shape": [
+          48,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 33,
+        "expert_max_tokens": 48,
+        "num_sms": 13
+      },
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          64,
+          128,
+          128
+        ],
+        "warp_shape": [
+          64,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 49,
+        "expert_max_tokens": 64,
+        "num_sms": 23
+      },
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          96,
+          128,
+          128
+        ],
+        "warp_shape": [
+          96,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 65,
+        "expert_max_tokens": 96,
+        "num_sms": 36
+      },
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          128,
+          128,
+          128
+        ],
+        "warp_shape": [
+          128,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 97,
+        "expert_max_tokens": 2147483647,
+        "num_sms": 51
+      }
+    ],
+    "concurrent": true
+  },
+  {
+    "name": "five_concurrent_264",
+    "tune": [
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          32,
+          128,
+          128
+        ],
+        "warp_shape": [
+          32,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 1,
+        "expert_max_tokens": 32,
+        "num_sms": 18
+      },
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          48,
+          128,
+          128
+        ],
+        "warp_shape": [
+          48,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 33,
+        "expert_max_tokens": 48,
+        "num_sms": 26
+      },
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          64,
+          128,
+          128
+        ],
+        "warp_shape": [
+          64,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 49,
+        "expert_max_tokens": 64,
+        "num_sms": 46
+      },
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          96,
+          128,
+          128
+        ],
+        "warp_shape": [
+          96,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 65,
+        "expert_max_tokens": 96,
+        "num_sms": 72
+      },
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          128,
+          128,
+          128
+        ],
+        "warp_shape": [
+          128,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 97,
+        "expert_max_tokens": 2147483647,
+        "num_sms": 103
+      }
+    ],
+    "concurrent": true
+  },
+  {
+    "name": "five_concurrent_396",
+    "tune": [
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          32,
+          128,
+          128
+        ],
+        "warp_shape": [
+          32,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 1,
+        "expert_max_tokens": 32,
+        "num_sms": 27
+      },
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          48,
+          128,
+          128
+        ],
+        "warp_shape": [
+          48,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 33,
+        "expert_max_tokens": 48,
+        "num_sms": 40
+      },
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          64,
+          128,
+          128
+        ],
+        "warp_shape": [
+          64,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 49,
+        "expert_max_tokens": 64,
+        "num_sms": 68
+      },
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          96,
+          128,
+          128
+        ],
+        "warp_shape": [
+          96,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 65,
+        "expert_max_tokens": 96,
+        "num_sms": 107
+      },
+      {
+        "mma_type": "wgmma",
+        "block_shape": [
+          128,
+          128,
+          128
+        ],
+        "warp_shape": [
+          128,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "expert_min_tokens": 97,
+        "expert_max_tokens": 2147483647,
+        "num_sms": 154
+      }
+    ],
+    "concurrent": true
+  }
+]

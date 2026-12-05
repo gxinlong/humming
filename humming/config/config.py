@@ -560,6 +560,9 @@ class TuningConfig(BaseHummingConfig):
 
     use_pdl: bool = False
     raster_group_m: int = 1
+    # Inclusive expert-size filter; the default range leaves grouped scheduling unchanged.
+    expert_min_tokens: int = 0
+    expert_max_tokens: int = 2147483647
     evict_weights_first: bool = False
 
     _cpp_extra_names: ClassVar[tuple[str, ...]] = (
@@ -613,6 +616,9 @@ class TuningConfig(BaseHummingConfig):
             if mma_type == MmaType.UMMA:
                 self.smem_reuse_mode = SmemReuseMode.NONE
         self.smem_reuse_mode = SmemReuseMode(self.smem_reuse_mode)
+        integer_bounds = type(self.expert_min_tokens) is int and type(self.expert_max_tokens) is int
+        if not integer_bounds or not (0 <= self.expert_min_tokens <= self.expert_max_tokens <= 2147483647):
+            raise ValueError("expert token range must satisfy 0 <= min <= max <= INT32_MAX")
         assert self.block_shape[0] <= 256
         for name in ("producer_stage_unroll", "consumer_stage_unroll"):
             value = getattr(self, name)

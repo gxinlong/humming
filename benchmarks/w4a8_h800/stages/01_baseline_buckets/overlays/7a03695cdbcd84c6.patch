@@ -1,0 +1,13 @@
+diff --git a/humming/include/humming/scheduler.cuh b/humming/include/humming/scheduler.cuh
+--- a/humming/include/humming/scheduler.cuh
++++ b/humming/include/humming/scheduler.cuh
+@@ -217,6 +217,9 @@
+             if constexpr (kIsGroupedContiguousGemm) {
+               uint32_t next_offset = ctx.smem.expert_offset[index + 1];
+               expert_tokens = next_offset - ctx.smem.expert_offset[index];
++              constexpr uint32_t kLower = BlockShape::M == 32 ? 0 : BlockShape::M == 48 ? 32 : BlockShape::M == 64 ? 48 : BlockShape::M == 96 ? 64 : 96;
++              constexpr uint32_t kUpper = BlockShape::M == 128 ? 0xffffffffu : BlockShape::M;
++              if (expert_tokens <= kLower || expert_tokens > kUpper) expert_tokens = 0;
+               ctx.smem.expert_tokens[index] = expert_tokens;
+             } else {
+               expert_tokens = ctx.smem.expert_tokens[index];

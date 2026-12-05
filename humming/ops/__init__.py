@@ -1,5 +1,5 @@
 from humming.ops.bench import tops_bench
-from humming.ops.gemm import humming_gemm
+from humming.ops.gemm import humming_gemm, humming_gemm_bucketed
 from humming.ops.input import process_input
 from humming.ops.launcher import (
     get_kernel_smem_size,
@@ -28,6 +28,7 @@ __all__ = [
     "pack_weight",
     "unpack_weight",
     "humming_gemm",
+    "humming_gemm_bucketed",
     "process_mxfp4_w4a8_weight",
     "tops_bench",
 ]

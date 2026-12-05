@@ -1,0 +1,55 @@
+{
+  "workspace": "/gxl-workspace/humming_h800_20261205",
+  "ncu_reports": [
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_h800_20261205/profile/adaptive-full/reports/full.ncu-rep",
+      "size": 15259901,
+      "sha256": "12ca9485094511d61eb1875e115558c243886307cc376559eb46a3ce62e8cebe"
+    },
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_h800_20261205/profile/baseline-full/reports/full.ncu-rep",
+      "size": 4034258,
+      "sha256": "5fe7fca2a226765a673b3fa6b2df42f91559c42c398721b304d7cdf77da0ac80"
+    },
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_h800_20261205/profile/baseline-source/reports/source.ncu-rep",
+      "size": 2345177,
+      "sha256": "8f107d070c9b70455ef20b9ba4c72c0677a1f63dd785c1302b3dde31104e2c93"
+    },
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_h800_20261205/profile/dual-full/reports/full.ncu-rep",
+      "size": 4273995,
+      "sha256": "6815fab4efe24c412ab15f8926f91e345dca4171c0cfd7c6aabcabf5e75cf4fd"
+    },
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_h800_20261205/profile/dual-unroll-full/reports/full.ncu-rep",
+      "size": 7586244,
+      "sha256": "e19c0d03e52c6277852c0ceeae63ddf50aa59c38ee3ec19c61d988ac22ff59c4"
+    },
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_h800_20261205/profile/final-full/reports/full.ncu-rep",
+      "size": 19840929,
+      "sha256": "3b9b788d0ae028fb36c5bb4608516bbb2df8d27bc4cb9b0ec5dcea997e930555"
+    },
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_h800_20261205/profile/final-graph/reports/full.ncu-rep",
+      "size": 12925362,
+      "sha256": "65967f2eb7c378064dd890fc59e8fc6c2ca4504239ea5a7bda464d3c2b8efb0c"
+    },
+    {
+      "kind": "ncu_report",
+      "path": "/gxl-workspace/humming_h800_20261205/profile/final-source/reports/source.ncu-rep",
+      "size": 2472100,
+      "sha256": "903edef533776fdff1336c86a1bd006699db7c02566bbf3f406266f2de3b3107"
+    }
+  ],
+  "candidate_cubins": [],
+  "large_arrays_and_trace_files": "Preserved in the original workspace; not copied into Git."
+}

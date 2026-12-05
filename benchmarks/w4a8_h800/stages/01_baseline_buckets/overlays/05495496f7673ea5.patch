@@ -1,0 +1,55 @@
+diff --git a/humming/include/humming/kernel/humming_ws.cuh b/humming/include/humming/kernel/humming_ws.cuh
+--- a/humming/include/humming/kernel/humming_ws.cuh
++++ b/humming/include/humming/kernel/humming_ws.cuh
+@@ -204,8 +204,12 @@
+             else
+               s2r_pipe.load_stage_iter(stage_id, warp_iter_id + 1);
+           }
+-          if constexpr (Ctx::kWgmmaSplitIssueWait)
+-            mma.wait_and_promote(stage_id, warp_iter_id);
++          if constexpr (Ctx::kWgmmaSplitIssueWait) {
++            mma.wait_only(warp_iter_id);
++            if (warp_iter_id == Ctx::kWarpIters - 1 && !Ctx::kWgmmaUseLateAS)
++              consumer.arrive(stage_id);
++            mma.promote_only(stage_id, warp_iter_id);
++          }
+           else if constexpr (Ctx::kWarpIters > 1)
+             mma.run(stage_id, warp_iter_id);
+           if (has_next_fragment) {
+@@ -216,7 +220,7 @@
+                 (warp_iter_id + 1) % Ctx::kWarpIters);
+           }
+           if constexpr (Ctx::kUseWgmma) {
+-            if (warp_iter_id == Ctx::kWarpIters - 1) consumer.arrive(stage_id);
++            if (warp_iter_id == Ctx::kWarpIters - 1 && (!Ctx::kWgmmaSplitIssueWait || Ctx::kWgmmaUseLateAS)) consumer.arrive(stage_id);
+           }
+         }
+       };
+diff --git a/humming/include/humming/mma/wgmma.cuh b/humming/include/humming/mma/wgmma.cuh
+--- a/humming/include/humming/mma/wgmma.cuh
++++ b/humming/include/humming/mma/wgmma.cuh
+@@ -181,12 +181,22 @@
+ 
+   CUDA_INLINE
+   void wait_and_promote(uint32_t stage_id, uint32_t iter_id) {
++    wait_only(iter_id);
++    promote_only(stage_id, iter_id);
++  }
++
++  CUDA_INLINE void wait_only(uint32_t iter_id) {
++    const uint32_t delta_m = kUsePackedKLayout ? iter_id : 0;
++    const uint32_t delta_j = final_regs_c_index() == 0 ? delta_m : 0;
++    wgmma_wait<0>();
++    fence_accumulators(delta_j);
++  }
++
++  CUDA_INLINE void promote_only(uint32_t stage_id, uint32_t iter_id) {
+     constexpr uint32_t kNumIters = kUsePackedKLayout ? 1 : (WarpShape::N / (MmaShape::N / 4) / kPackedKFactor);
+     constexpr uint32_t kRunKLoop = (kUsePackedKLayout || Ctx::kUseWgmmaSsKBatch) ? kNumKSlabs : kPackedKFactor;
+     uint32_t delta_m = kUsePackedKLayout ? iter_id : 0;
+     uint32_t delta_j = final_regs_c_index() == 0 ? delta_m : 0;
+-    wgmma_wait<0>();
+-    fence_accumulators(delta_j);
+ 
+     if constexpr (Ctx::kWgmmaUseLateAS) {
+       // Load AS only when this fragment's partial accumulators are promoted.

@@ -1,0 +1,470 @@
+[
+  {
+    "name": "dual_m48n64c1",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        48,
+        64,
+        128
+      ],
+      "warp_shape": [
+        48,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "dual_m48n64c2",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        48,
+        64,
+        128
+      ],
+      "warp_shape": [
+        48,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 2,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "dual_m48n128c1",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        48,
+        128,
+        128
+      ],
+      "warp_shape": [
+        48,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "dual_m64n64c1",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        64,
+        64,
+        128
+      ],
+      "warp_shape": [
+        64,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "dual_m64n64c2",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        64,
+        64,
+        128
+      ],
+      "warp_shape": [
+        64,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 2,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "dual_m64n128c1",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        64,
+        128,
+        128
+      ],
+      "warp_shape": [
+        64,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "dual_m80n64c1",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        80,
+        64,
+        128
+      ],
+      "warp_shape": [
+        80,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "dual_m80n64c2",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        80,
+        64,
+        128
+      ],
+      "warp_shape": [
+        80,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 2,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "dual_m80n128c1",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        80,
+        128,
+        128
+      ],
+      "warp_shape": [
+        80,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "dual_m96n64c1",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        64,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "dual_m96n64c2",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        64,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 2,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "dual_m96n128c1",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "dual_m112n64c1",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        112,
+        64,
+        128
+      ],
+      "warp_shape": [
+        112,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "dual_m112n128c1",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        112,
+        128,
+        128
+      ],
+      "warp_shape": [
+        112,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "dual_m128n64c1",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        128,
+        64,
+        128
+      ],
+      "warp_shape": [
+        128,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "dual_m128n128c1",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        128,
+        128,
+        128
+      ],
+      "warp_shape": [
+        128,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "dual_m160n64c1",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        160,
+        64,
+        128
+      ],
+      "warp_shape": [
+        160,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "dual_m160n128c1",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        160,
+        128,
+        128
+      ],
+      "warp_shape": [
+        160,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  }
+]

@@ -1,0 +1,314 @@
+[
+  {
+    "name": "early_m80s3",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        80,
+        128,
+        128
+      ],
+      "warp_shape": [
+        80,
+        16,
+        128
+      ],
+      "num_stages": 3,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "early_m80s4",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        80,
+        128,
+        128
+      ],
+      "warp_shape": [
+        80,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "early_m80s5",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        80,
+        128,
+        128
+      ],
+      "warp_shape": [
+        80,
+        16,
+        128
+      ],
+      "num_stages": 5,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "early_m96s3",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 3,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "early_m96s4",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "early_m96s5",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 5,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "early_m112s3",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        112,
+        128,
+        128
+      ],
+      "warp_shape": [
+        112,
+        16,
+        128
+      ],
+      "num_stages": 3,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "early_m112s4",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        112,
+        128,
+        128
+      ],
+      "warp_shape": [
+        112,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "early_m112s5",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        112,
+        128,
+        128
+      ],
+      "warp_shape": [
+        112,
+        16,
+        128
+      ],
+      "num_stages": 5,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "early_m128s3",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        128,
+        128,
+        128
+      ],
+      "warp_shape": [
+        128,
+        16,
+        128
+      ],
+      "num_stages": 3,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "early_m128s4",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        128,
+        128,
+        128
+      ],
+      "warp_shape": [
+        128,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  },
+  {
+    "name": "early_m128s5",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        128,
+        128,
+        128
+      ],
+      "warp_shape": [
+        128,
+        16,
+        128
+      ],
+      "num_stages": 5,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    }
+  }
+]

@@ -98,3 +98,62 @@ def humming_gemm(
         top_k=top_k,
         valid_shape_m=valid_shape_m,
     )
+
+
+def humming_gemm_bucketed(
+    *,
+    tuning_configs: list[dict],
+    streams: list[torch.cuda.Stream] | None = None,
+    **kwargs,
+) -> torch.Tensor:
+    """Run contiguous grouped GEMM with a tile configuration per expert-size range.
+
+    The inclusive ranges must partition all positive expert sizes. Each kernel
+    reads the current device expert layout and writes only its assigned experts.
+    Pass pre-created streams to overlap independent buckets inside CUDA Graphs.
+    Subsequent work on the caller stream waits for every bucket to finish.
+    """
+    if kwargs.get("outputs") is None:
+        raise ValueError("bucketed GEMM requires a preallocated outputs tensor")
+    if kwargs.get("tuning_config") is not None:
+        raise ValueError("pass tuning_configs instead of tuning_config")
+    kwargs.pop("tuning_config", None)
+    compute = json.loads(kwargs.get("compute_config") or "{}")
+    if compute.get("gemm_type") != "grouped_contiguous":
+        raise ValueError("bucketed GEMM requires grouped_contiguous compute configuration")
+    if not tuning_configs:
+        raise ValueError("at least one expert bucket is required")
+    next_min = 1
+    for tuning in tuning_configs:
+        lower = tuning.get("expert_min_tokens", 0)
+        upper = tuning.get("expert_max_tokens", 2147483647)
+        if type(lower) is not int or type(upper) is not int:
+            raise ValueError("expert bucket bounds must be integers")
+        if lower != next_min or not lower <= upper <= 2147483647:
+            raise ValueError("expert buckets must partition [1, INT32_MAX] without gaps or overlap")
+        if tuning.get("use_stream_k", True):
+            raise ValueError("bucketed GEMM requires use_stream_k=False")
+        next_min = upper + 1
+    if next_min != 2147483648:
+        raise ValueError("the final expert bucket must include INT32_MAX")
+    tuning_strings = [json.dumps(tuning) for tuning in tuning_configs]
+    if streams is None:
+        for tuning in tuning_strings:
+            humming_gemm(**kwargs, tuning_config=tuning)
+    else:
+        if len(streams) != len(tuning_configs):
+            raise ValueError("provide one CUDA stream per expert bucket")
+        device = kwargs["inputs"].device
+        if any(stream.device != device for stream in streams):
+            raise ValueError("bucket streams must use the inputs device")
+        current = torch.cuda.current_stream(device)
+        for stream in streams:
+            stream.wait_stream(current)
+        try:
+            for tuning, stream in zip(tuning_strings, streams, strict=True):
+                with torch.cuda.stream(stream):
+                    humming_gemm(**kwargs, tuning_config=tuning)
+        finally:
+            for stream in streams:
+                current.wait_stream(stream)
+    return kwargs["outputs"]

@@ -1,0 +1,89 @@
+diff --git a/humming/include/humming/kernel/humming_ws.cuh b/humming/include/humming/kernel/humming_ws.cuh
+--- a/humming/include/humming/kernel/humming_ws.cuh
++++ b/humming/include/humming/kernel/humming_ws.cuh
+@@ -175,6 +175,9 @@
+ 
+       constexpr uint32_t kStaticSliceIters = ProblemShape::K / BlockShape::K;
+       const uint32_t num_slice_iters = Ctx::kUseStreamK ? slice_iters : kStaticSliceIters;
++      constexpr bool kOverlapConversion = Ctx::kWgmmaSplitIssueWait && Ctx::kUsePackedKLayout &&
++          Ctx::kWarpIters == 1 && ElementA::kBits == 8 && ElementQB::kIsIntegerType &&
++          ElementQB::kBits == 4 && !Ctx::kHasZeroPoint && !Ctx::kIsGroupInputScale;
+       auto consume_stage = [&](uint32_t logical_stage_id, uint32_t slice_iter) {
+         const uint32_t stage_id = consumer.get_stage_id(logical_stage_id);
+         debug_kernel_timeout_check(debug_start_clock);
+@@ -204,6 +207,10 @@
+             else
+               s2r_pipe.load_stage_iter(stage_id, warp_iter_id + 1);
+           }
++          if constexpr (kOverlapConversion) {
++            // Current WGMMA owns regs_b[0] until wait. Convert only into regs_b[1].
++            if (has_next_fragment) mma.template transform_b<1>(0, 0);
++          }
+           if constexpr (Ctx::kWgmmaSplitIssueWait)
+             mma.wait_and_promote(stage_id, warp_iter_id);
+           else if constexpr (Ctx::kWarpIters > 1)
+@@ -211,9 +218,12 @@
+           if (has_next_fragment) {
+             if (use_late_scale_prefetch)
+               s2r_pipe.load_stage_iter_scales(stage_id, warp_iter_id + 1);
+-            mma.transform_b(
+-                ((warp_iter_id + 1) % Ctx::kWarpIters) % 2,
+-                (warp_iter_id + 1) % Ctx::kWarpIters);
++            if constexpr (kOverlapConversion)
++              mma.advance_converted_b();
++            else
++              mma.transform_b(
++                  ((warp_iter_id + 1) % Ctx::kWarpIters) % 2,
++                  (warp_iter_id + 1) % Ctx::kWarpIters);
+           }
+           if constexpr (Ctx::kUseWgmma) {
+             if (warp_iter_id == Ctx::kWarpIters - 1) consumer.arrive(stage_id);
+diff --git a/humming/include/humming/mma/wgmma.cuh b/humming/include/humming/mma/wgmma.cuh
+--- a/humming/include/humming/mma/wgmma.cuh
++++ b/humming/include/humming/mma/wgmma.cuh
+@@ -79,12 +79,14 @@
+     };
+   };
+ 
++  template <int kDestinationBuffer = -1>
+   CUDA_INLINE
+   void transform_b(uint32_t buffer_id, uint32_t iter_id) {
++    const uint32_t destination_buffer = kDestinationBuffer < 0 ? buffer_id : kDestinationBuffer;
+     if constexpr (Ctx::kUseWgmmaSs || Ctx::kUseLdmatrixDequant) {
+       return;
+     } else if constexpr (kUseFusedE8m0Scale) {
+-      uint32_t *regs_b_ptr = reinterpret_cast<uint32_t *>(regs_b[buffer_id]);
++      uint32_t *regs_b_ptr = reinterpret_cast<uint32_t *>(regs_b[destination_buffer]);
+       constexpr uint32_t kTransformIters = kUsePackedKLayout ? kNumKSlabs : WarpShape::N / 16;
+       fused_dequant_for_mxfp4<ElementB, kTransformIters, true>(regs_qb[buffer_id], regs_b_ptr, arith.bs[buffer_id]);
+     } else {
+@@ -97,9 +99,9 @@
+       for (uint32_t i = 0; i < kTransformIters; i++) {
+         uint32_t *regs_b_ptr;
+         if constexpr (kUsePackedKLayout) {
+-          regs_b_ptr = reinterpret_cast<uint32_t *>(regs_b[buffer_id][0][i]);
++          regs_b_ptr = reinterpret_cast<uint32_t *>(regs_b[destination_buffer][0][i]);
+         } else {
+-          regs_b_ptr = reinterpret_cast<uint32_t *>(regs_b[buffer_id][i / kPackedKFactor][i % kPackedKFactor]);
++          regs_b_ptr = reinterpret_cast<uint32_t *>(regs_b[destination_buffer][i / kPackedKFactor][i % kPackedKFactor]);
+         }
+         uint32_t zp_index = kUsePackedKLayout ? iter_id : i;
+         uint4 zp_vals = arith.prepare_zp_for_dequant(buffer_id, zp_index);
+@@ -121,6 +123,17 @@
+       };
+     }
+   };
++
++  CUDA_INLINE void advance_converted_b() {
++    uint32_t *destination = reinterpret_cast<uint32_t *>(regs_b[0]);
++    const uint32_t *source = reinterpret_cast<const uint32_t *>(regs_b[1]);
++    PRAGMA_UNROLL
++    for (uint32_t index = 0; index < sizeof(regs_b[0]) / sizeof(uint32_t); index++)
++      warpgroup_fence_operand(destination[index]);
++    PRAGMA_UNROLL
++    for (uint32_t index = 0; index < sizeof(regs_b[0]) / sizeof(uint32_t); index++)
++      destination[index] = source[index];
++  }
+ 
+   CUDA_INLINE
+   void issue(uint32_t stage_id, uint32_t iter_id) {

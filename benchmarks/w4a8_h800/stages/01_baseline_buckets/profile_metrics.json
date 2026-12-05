@@ -1,0 +1,242 @@
+[
+  {
+    "profile": "profile/baseline-full",
+    "metrics": {
+      "gpu__time_duration.sum": {
+        "value": 1565152.0,
+        "unit": "s"
+      },
+      "sm__cycles_elapsed.avg": {
+        "value": 2242605.0757575757,
+        "unit": "cycle"
+      },
+      "sm__cycles_elapsed.avg.per_second": {
+        "value": 1432835325.743171,
+        "unit": "hz"
+      },
+      "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+        "value": 43.90115161996903,
+        "unit": "%"
+      },
+      "dram__cycles_active.avg.pct_of_peak_sustained_elapsed": {
+        "value": 49.861973205949305,
+        "unit": "%"
+      },
+      "dram__bytes_read.sum": {
+        "value": 2447742720.0,
+        "unit": "byte"
+      },
+      "dram__bytes_write.sum": {
+        "value": 168413184.0,
+        "unit": "byte"
+      },
+      "smsp__issue_active.avg.per_cycle_active": {
+        "value": 0.4948425317004187,
+        "unit": ""
+      },
+      "smsp__warps_eligible.avg.per_cycle_active": {
+        "value": 0.7660798161202607,
+        "unit": "warp"
+      },
+      "sm__warps_active.avg.pct_of_peak_sustained_active": {
+        "value": 18.74981116538896,
+        "unit": "%"
+      },
+      "launch__registers_per_thread": {
+        "value": 168,
+        "unit": "register_per_thread"
+      },
+      "launch__shared_mem_per_block": {
+        "value": 116736,
+        "unit": "byte_per_block"
+      },
+      "smsp__sass_inst_executed_op_local_ld.sum": {
+        "value": 0.0,
+        "unit": "inst"
+      },
+      "smsp__sass_inst_executed_op_local_st.sum": {
+        "value": 0.0,
+        "unit": "inst"
+      }
+    }
+  },
+  {
+    "profile": "profile/dual-full",
+    "metrics": {
+      "gpu__time_duration.sum": {
+        "value": 1949408.0,
+        "unit": "s"
+      },
+      "sm__cycles_elapsed.avg": {
+        "value": 2781212.984848485,
+        "unit": "cycle"
+      },
+      "sm__cycles_elapsed.avg.per_second": {
+        "value": 1426696199.4864519,
+        "unit": "hz"
+      },
+      "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+        "value": 35.39928297145822,
+        "unit": "%"
+      },
+      "dram__cycles_active.avg.pct_of_peak_sustained_elapsed": {
+        "value": 40.22122335864695,
+        "unit": "%"
+      },
+      "dram__bytes_read.sum": {
+        "value": 2459685632.0,
+        "unit": "byte"
+      },
+      "dram__bytes_write.sum": {
+        "value": 168759808.0,
+        "unit": "byte"
+      },
+      "smsp__issue_active.avg.per_cycle_active": {
+        "value": 0.45211124639787575,
+        "unit": ""
+      },
+      "smsp__warps_eligible.avg.per_cycle_active": {
+        "value": 0.7007842141062975,
+        "unit": "warp"
+      },
+      "sm__warps_active.avg.pct_of_peak_sustained_active": {
+        "value": 18.749849208999848,
+        "unit": "%"
+      },
+      "launch__registers_per_thread": {
+        "value": 168,
+        "unit": "register_per_thread"
+      },
+      "launch__shared_mem_per_block": {
+        "value": 116736,
+        "unit": "byte_per_block"
+      },
+      "smsp__sass_inst_executed_op_local_ld.sum": {
+        "value": 0.0,
+        "unit": "inst"
+      },
+      "smsp__sass_inst_executed_op_local_st.sum": {
+        "value": 0.0,
+        "unit": "inst"
+      }
+    }
+  },
+  {
+    "profile": "profile/dual-unroll-full",
+    "metrics": {
+      "gpu__time_duration.sum": {
+        "value": 1511520.0,
+        "unit": "s"
+      },
+      "sm__cycles_elapsed.avg": {
+        "value": 2193211.484848485,
+        "unit": "cycle"
+      },
+      "sm__cycles_elapsed.avg.per_second": {
+        "value": 1450997330.4015062,
+        "unit": "hz"
+      },
+      "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+        "value": 44.88985496140923,
+        "unit": "%"
+      },
+      "dram__cycles_active.avg.pct_of_peak_sustained_elapsed": {
+        "value": 51.297129487714265,
+        "unit": "%"
+      },
+      "dram__bytes_read.sum": {
+        "value": 2406784000.0,
+        "unit": "byte"
+      },
+      "dram__bytes_write.sum": {
+        "value": 192406784.0,
+        "unit": "byte"
+      },
+      "smsp__issue_active.avg.per_cycle_active": {
+        "value": 0.46997177971709725,
+        "unit": ""
+      },
+      "smsp__warps_eligible.avg.per_cycle_active": {
+        "value": 0.8220436723312818,
+        "unit": "warp"
+      },
+      "sm__warps_active.avg.pct_of_peak_sustained_active": {
+        "value": 18.749808466335992,
+        "unit": "%"
+      },
+      "launch__registers_per_thread": {
+        "value": 168,
+        "unit": "register_per_thread"
+      },
+      "launch__shared_mem_per_block": {
+        "value": 116736,
+        "unit": "byte_per_block"
+      },
+      "smsp__sass_inst_executed_op_local_ld.sum": {
+        "value": 2749760.0,
+        "unit": "inst"
+      },
+      "smsp__sass_inst_executed_op_local_st.sum": {
+        "value": 281280.0,
+        "unit": "inst"
+      }
+    }
+  },
+  {
+    "profile": "profile/final-graph",
+    "metrics": {
+      "gpu__time_duration.sum": {
+        "value": 1344992.0,
+        "unit": "s"
+      },
+      "sm__cycles_elapsed.avg": {
+        "value": 1933193.621212121,
+        "unit": "cycle"
+      },
+      "sm__cycles_elapsed.avg.per_second": {
+        "value": 1437327226.6393561,
+        "unit": "hz"
+      },
+      "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+        "value": 40.06408644938205,
+        "unit": "%"
+      },
+      "dram__cycles_active.avg.pct_of_peak_sustained_elapsed": {
+        "value": 57.54305078109386,
+        "unit": "%"
+      },
+      "dram__bytes_read.sum": {
+        "value": 2429488896.0,
+        "unit": "byte"
+      },
+      "dram__bytes_write.sum": {
+        "value": 164971520.0,
+        "unit": "byte"
+      },
+      "smsp__issue_active.avg.per_cycle_active": {
+        "value": 0.4620340862088952,
+        "unit": ""
+      },
+      "smsp__warps_eligible.avg.per_cycle_active": {
+        "value": 0.7271315383322358,
+        "unit": "warp"
+      },
+      "sm__warps_active.avg.pct_of_peak_sustained_active": {
+        "value": 18.748577398093577,
+        "unit": "%"
+      },
+      "launch__registers_per_thread": {
+        "value": 168,
+        "unit": "register_per_thread"
+      },
+      "smsp__sass_inst_executed_op_local_ld.sum": {
+        "value": 0.0,
+        "unit": "inst"
+      },
+      "smsp__sass_inst_executed_op_local_st.sum": {
+        "value": 0.0,
+        "unit": "inst"
+      }
+    }
+  }
+]

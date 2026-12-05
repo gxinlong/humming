@@ -1,0 +1,412 @@
+{
+  "host": "lshb-qs-hrlt-22",
+  "device": "_CudaDeviceProperties(name='NVIDIA L20Y', major=9, minor=0, total_memory=81089MB, multi_processor_count=132, uuid=0d751894-d656-ec9a-8dbd-6c27da830c5a, pci_bus_id=14, pci_device_id=0, pci_domain_id=0, L2_cache_size=50MB)",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "humming_file": "/gxl-workspace/humming_h800_20261205/adaptive/humming/__init__.py",
+  "seed": 20261203,
+  "fixture_sha256": "8a460b73f4df36949fb61e6fe11c672a4c8dc59d91006b9f7a51ccc787c70788",
+  "layer": {
+    "sm_version": 90,
+    "shape_n": 2048,
+    "shape_k": 4096,
+    "pad_shape_n": 0,
+    "pad_shape_k": 0,
+    "num_experts": 512,
+    "b_dtype": "uint4",
+    "a_dtype": "float8e4m3",
+    "c_dtype": "bfloat16",
+    "bs_dtype": "bfloat16",
+    "as_dtype": "float32",
+    "input_quant_mode": "static_tensor",
+    "input_scale_group_size": 0,
+    "weight_scale_group_size": 128,
+    "weight_scale_group_size_n": 0,
+    "weight_scale_type": "group",
+    "weight_scale_2_type": "none",
+    "use_int_weight_scale": false,
+    "use_fused_e8m0_scale": false,
+    "has_zero_point": false,
+    "is_fp_zero_point": false,
+    "has_bias": false,
+    "use_packed_k_layout": true
+  },
+  "compute": {
+    "use_f16_accum": false,
+    "use_batch_invariant": false,
+    "use_m_major_input_scale": false,
+    "gemm_type": "grouped_contiguous"
+  },
+  "heuristic": {
+    "mma_type": "wgmma",
+    "block_shape": [
+      96,
+      128,
+      128
+    ],
+    "warp_shape": [
+      96,
+      16,
+      128
+    ],
+    "num_stages": 4,
+    "num_ctas_per_sm": 1,
+    "use_warp_spec": true,
+    "use_tma": true,
+    "use_stream_k": false,
+    "smem_reuse_mode": "none",
+    "producer_stage_unroll": 1,
+    "wgmma_split_issue_wait": true,
+    "wgmma_use_late_as": false,
+    "raster_group_m": 1
+  },
+  "warmup": 10,
+  "iterations": 100,
+  "graph_calls": 1,
+  "candidates": [
+    {
+      "name": "historical",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          96,
+          128,
+          128
+        ],
+        "warp_shape": [
+          96,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1
+      },
+      "concurrent": false,
+      "error": "CUDA error: unspecified launch failure\nSearch for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nReturning 719 (CUDA_ERROR_LAUNCH_FAILED) from cuCtxSynchronize_v2\n\n"
+    },
+    {
+      "name": "bucketed_hybrid_serial",
+      "tune": [
+        {
+          "mma_type": "wgmma",
+          "block_shape": [
+            32,
+            256,
+            128
+          ],
+          "warp_shape": [
+            32,
+            32,
+            128
+          ],
+          "num_stages": 4,
+          "num_ctas_per_sm": 1,
+          "use_warp_spec": true,
+          "use_tma": true,
+          "use_stream_k": false,
+          "smem_reuse_mode": "none",
+          "producer_stage_unroll": 1,
+          "wgmma_split_issue_wait": true,
+          "wgmma_use_late_as": false,
+          "raster_group_m": 1,
+          "expert_min_tokens": 1,
+          "expert_max_tokens": 32
+        },
+        {
+          "mma_type": "wgmma",
+          "block_shape": [
+            48,
+            256,
+            128
+          ],
+          "warp_shape": [
+            48,
+            32,
+            128
+          ],
+          "num_stages": 4,
+          "num_ctas_per_sm": 1,
+          "use_warp_spec": true,
+          "use_tma": true,
+          "use_stream_k": false,
+          "smem_reuse_mode": "none",
+          "producer_stage_unroll": 1,
+          "wgmma_split_issue_wait": true,
+          "wgmma_use_late_as": false,
+          "raster_group_m": 1,
+          "expert_min_tokens": 33,
+          "expert_max_tokens": 48
+        },
+        {
+          "mma_type": "wgmma",
+          "block_shape": [
+            64,
+            256,
+            128
+          ],
+          "warp_shape": [
+            64,
+            32,
+            128
+          ],
+          "num_stages": 4,
+          "num_ctas_per_sm": 1,
+          "use_warp_spec": true,
+          "use_tma": true,
+          "use_stream_k": false,
+          "smem_reuse_mode": "none",
+          "producer_stage_unroll": 1,
+          "wgmma_split_issue_wait": true,
+          "wgmma_use_late_as": false,
+          "raster_group_m": 1,
+          "expert_min_tokens": 49,
+          "expert_max_tokens": 64
+        },
+        {
+          "mma_type": "wgmma",
+          "block_shape": [
+            96,
+            256,
+            128
+          ],
+          "warp_shape": [
+            96,
+            32,
+            128
+          ],
+          "num_stages": 4,
+          "num_ctas_per_sm": 1,
+          "use_warp_spec": true,
+          "use_tma": true,
+          "use_stream_k": false,
+          "smem_reuse_mode": "none",
+          "producer_stage_unroll": 1,
+          "wgmma_split_issue_wait": true,
+          "wgmma_use_late_as": false,
+          "raster_group_m": 1,
+          "expert_min_tokens": 65,
+          "expert_max_tokens": 96
+        },
+        {
+          "mma_type": "wgmma",
+          "block_shape": [
+            128,
+            128,
+            128
+          ],
+          "warp_shape": [
+            128,
+            16,
+            128
+          ],
+          "num_stages": 4,
+          "num_ctas_per_sm": 1,
+          "use_warp_spec": true,
+          "use_tma": true,
+          "use_stream_k": false,
+          "smem_reuse_mode": "none",
+          "producer_stage_unroll": 1,
+          "wgmma_split_issue_wait": true,
+          "wgmma_use_late_as": false,
+          "raster_group_m": 1,
+          "expert_min_tokens": 97,
+          "expert_max_tokens": 128
+        },
+        {
+          "mma_type": "wgmma",
+          "block_shape": [
+            176,
+            128,
+            128
+          ],
+          "warp_shape": [
+            176,
+            16,
+            128
+          ],
+          "num_stages": 4,
+          "num_ctas_per_sm": 1,
+          "use_warp_spec": true,
+          "use_tma": true,
+          "use_stream_k": false,
+          "smem_reuse_mode": "none",
+          "producer_stage_unroll": 1,
+          "wgmma_split_issue_wait": true,
+          "wgmma_use_late_as": false,
+          "raster_group_m": 1,
+          "expert_min_tokens": 129,
+          "expert_max_tokens": 2147483647,
+          "producer_registers": 24
+        }
+      ],
+      "concurrent": false,
+      "error": "check_curesult, /gxl-workspace/github/humming/humming/csrc/launcher/././utils.h:25, cuModuleLoadData failed with error: CUDA_ERROR_LAUNCH_FAILED (unspecified launch failure)"
+    },
+    {
+      "name": "bucketed_hybrid_concurrent",
+      "tune": [
+        {
+          "mma_type": "wgmma",
+          "block_shape": [
+            32,
+            256,
+            128
+          ],
+          "warp_shape": [
+            32,
+            32,
+            128
+          ],
+          "num_stages": 4,
+          "num_ctas_per_sm": 1,
+          "use_warp_spec": true,
+          "use_tma": true,
+          "use_stream_k": false,
+          "smem_reuse_mode": "none",
+          "producer_stage_unroll": 1,
+          "wgmma_split_issue_wait": true,
+          "wgmma_use_late_as": false,
+          "raster_group_m": 1,
+          "expert_min_tokens": 1,
+          "expert_max_tokens": 32
+        },
+        {
+          "mma_type": "wgmma",
+          "block_shape": [
+            48,
+            256,
+            128
+          ],
+          "warp_shape": [
+            48,
+            32,
+            128
+          ],
+          "num_stages": 4,
+          "num_ctas_per_sm": 1,
+          "use_warp_spec": true,
+          "use_tma": true,
+          "use_stream_k": false,
+          "smem_reuse_mode": "none",
+          "producer_stage_unroll": 1,
+          "wgmma_split_issue_wait": true,
+          "wgmma_use_late_as": false,
+          "raster_group_m": 1,
+          "expert_min_tokens": 33,
+          "expert_max_tokens": 48
+        },
+        {
+          "mma_type": "wgmma",
+          "block_shape": [
+            64,
+            256,
+            128
+          ],
+          "warp_shape": [
+            64,
+            32,
+            128
+          ],
+          "num_stages": 4,
+          "num_ctas_per_sm": 1,
+          "use_warp_spec": true,
+          "use_tma": true,
+          "use_stream_k": false,
+          "smem_reuse_mode": "none",
+          "producer_stage_unroll": 1,
+          "wgmma_split_issue_wait": true,
+          "wgmma_use_late_as": false,
+          "raster_group_m": 1,
+          "expert_min_tokens": 49,
+          "expert_max_tokens": 64
+        },
+        {
+          "mma_type": "wgmma",
+          "block_shape": [
+            96,
+            256,
+            128
+          ],
+          "warp_shape": [
+            96,
+            32,
+            128
+          ],
+          "num_stages": 4,
+          "num_ctas_per_sm": 1,
+          "use_warp_spec": true,
+          "use_tma": true,
+          "use_stream_k": false,
+          "smem_reuse_mode": "none",
+          "producer_stage_unroll": 1,
+          "wgmma_split_issue_wait": true,
+          "wgmma_use_late_as": false,
+          "raster_group_m": 1,
+          "expert_min_tokens": 65,
+          "expert_max_tokens": 96
+        },
+        {
+          "mma_type": "wgmma",
+          "block_shape": [
+            128,
+            128,
+            128
+          ],
+          "warp_shape": [
+            128,
+            16,
+            128
+          ],
+          "num_stages": 4,
+          "num_ctas_per_sm": 1,
+          "use_warp_spec": true,
+          "use_tma": true,
+          "use_stream_k": false,
+          "smem_reuse_mode": "none",
+          "producer_stage_unroll": 1,
+          "wgmma_split_issue_wait": true,
+          "wgmma_use_late_as": false,
+          "raster_group_m": 1,
+          "expert_min_tokens": 97,
+          "expert_max_tokens": 128
+        },
+        {
+          "mma_type": "wgmma",
+          "block_shape": [
+            176,
+            128,
+            128
+          ],
+          "warp_shape": [
+            176,
+            16,
+            128
+          ],
+          "num_stages": 4,
+          "num_ctas_per_sm": 1,
+          "use_warp_spec": true,
+          "use_tma": true,
+          "use_stream_k": false,
+          "smem_reuse_mode": "none",
+          "producer_stage_unroll": 1,
+          "wgmma_split_issue_wait": true,
+          "wgmma_use_late_as": false,
+          "raster_group_m": 1,
+          "expert_min_tokens": 129,
+          "expert_max_tokens": 2147483647,
+          "producer_registers": 24
+        }
+      ],
+      "concurrent": true,
+      "error": "CUDA error: unspecified launch failure\nSearch for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nSticky error detected\nReturning 719 (CUDA_ERROR_LAUNCH_FAILED) from cuStreamCreateWithPriority\n\n"
+    }
+  ]
+}

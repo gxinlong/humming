@@ -151,6 +151,16 @@ public:
   };
 
   CUDA_INLINE
+  static uint32_t filter_expert_tokens(uint32_t tokens) {
+    if constexpr (Ctx::TuningConfig::kExpertMinTokens == 0 &&
+                  Ctx::TuningConfig::kExpertMaxTokens == 2147483647)
+      return tokens;
+    const bool in_bucket = tokens >= Ctx::TuningConfig::kExpertMinTokens &&
+                           tokens <= Ctx::TuningConfig::kExpertMaxTokens;
+    return in_bucket ? tokens : 0;
+  }
+
+  CUDA_INLINE
   void calc_m_blocks() {
     if constexpr (kIsDenseGemm) {
       m_blocks = CEIL_DIV(ctx.params.shape_m, BlockShape::M * kNumCtasDimM);
@@ -186,10 +196,11 @@ public:
             if (expert < kNumExperts) {
               if constexpr (kIsGroupedContiguousGemm) {
                 const uint32_t next_offset = ctx.smem.expert_offset[expert + 1];
-                tokens = next_offset - ctx.smem.expert_offset[expert];
+                tokens = filter_expert_tokens(next_offset - ctx.smem.expert_offset[expert]);
                 ctx.smem.expert_tokens[expert] = tokens;
               } else {
-                tokens = ctx.smem.expert_tokens[expert];
+                tokens = filter_expert_tokens(ctx.smem.expert_tokens[expert]);
+                ctx.smem.expert_tokens[expert] = tokens;
               }
             }
             uint32_t blocks = CEIL_DIV(tokens, BlockShape::M);
@@ -216,10 +227,11 @@ public:
             uint32_t expert_tokens;
             if constexpr (kIsGroupedContiguousGemm) {
               uint32_t next_offset = ctx.smem.expert_offset[index + 1];
-              expert_tokens = next_offset - ctx.smem.expert_offset[index];
+              expert_tokens = filter_expert_tokens(next_offset - ctx.smem.expert_offset[index]);
               ctx.smem.expert_tokens[index] = expert_tokens;
             } else {
-              expert_tokens = ctx.smem.expert_tokens[index];
+              expert_tokens = filter_expert_tokens(ctx.smem.expert_tokens[index]);
+              ctx.smem.expert_tokens[index] = expert_tokens;
             }
             tmp_m_blocks += CEIL_DIV(expert_tokens, BlockShape::M);
           }

@@ -1,0 +1,159 @@
+diff --git a/humming/include/humming/kernel/humming_ws.cuh b/humming/include/humming/kernel/humming_ws.cuh
+--- a/humming/include/humming/kernel/humming_ws.cuh
++++ b/humming/include/humming/kernel/humming_ws.cuh
+@@ -62,7 +62,7 @@
+       ElementA, ElementQB, ElementC, ElementBS,
+       LayerConfig, ComputeConfig, TuningConfig>;
+   using Scheduler = Scheduler<Ctx>;
+-  using ProducerPipeline = ProducerPipeline<Ctx, kSmemReuseMode == SmemReuseMode::NONE>;
++  using ProducerPipeline = ProducerPipeline<Ctx, false>;
+   using ConsumerPipeline = ConsumerPipeline<Ctx, ProducerPipeline::kUseContinuousRing>;
+   using MainloopArithmetic = MainloopArithmetic<Ctx>;
+   using EpilogueArithmetic = EpilogueArithmetic<Ctx>;
+@@ -82,7 +82,10 @@
+   auto ctx = Ctx(smem, params);
+ 
+   auto scheduler = Scheduler(ctx);
+-  if (ctx.is_load_thread()) ProducerPipeline::init_mbarrier(ctx);
++  if (ctx.is_load_thread()) {
++    ProducerPipeline::init_mbarrier(ctx);
++    if (ctx.load_thread_id() < kNumStages) __mbarrier_init(&smem.converted_ready[ctx.load_thread_id()], 1);
++  }
+ 
+   mbarrier_init_sync<((TuningConfig::kMultiCastSizeA * TuningConfig::kMultiCastSizeB) > 1)>();
+ 
+@@ -92,6 +95,29 @@
+     asm volatile("setmaxnreg.dec.sync.aligned.u32 %0;\n" : : "n"(TuningConfig::kProducerRegisters));
+ 
+     auto producer = ProducerPipeline(ctx);
++    uint32_t conversion_phase_bits = 0;
++    auto convert_stage = [&](uint32_t stage_id, bool first) {
++      const uint32_t load_barrier = first ? kNumStages : stage_id;
++      mbarrier_wait(&smem.load_mbar[load_barrier], (conversion_phase_bits >> load_barrier) & 1u,
++                    "producer conversion waiting for TMA");
++      conversion_phase_bits ^= 1u << load_barrier;
++      constexpr uint32_t kPlane = BlockShape::N * 2;
++      PRAGMA_UNROLL
++      for (uint32_t group = 0; group < BlockShape::N / 64; group++) {
++        const uint32_t virtual_thread = ctx.load_thread_id() + group * 128;
++        uint32_t packed[8];
++        reinterpret_cast<int4 *>(packed)[0] = smem.stages[stage_id].b[virtual_thread];
++        reinterpret_cast<int4 *>(packed)[1] = smem.stages[stage_id].b[kPlane + virtual_thread];
++        PRAGMA_UNROLL
++        for (uint32_t slab = 0; slab < 4; slab++) {
++          uint32_t converted[4];
++          dequant<ElementQB, typename MMA::ElementB>(packed, converted, slab);
++          smem.converted_weight[stage_id][slab * kPlane + virtual_thread] = *reinterpret_cast<int4 *>(converted);
++        }
++      }
++      ctx.sync_load_threads();
++      if (ctx.load_thread_id() == 0) mbarrier_arrive(&smem.converted_ready[stage_id]);
++    };
+     if constexpr (Ctx::kIsIndexedGemm) producer.wait_math_epilogue();
+     while (scheduler.get_next_block()) {
+       debug_kernel_timeout_check(debug_start_clock);
+@@ -118,9 +144,12 @@
+ 
+       constexpr uint32_t kStaticSliceIters = ProblemShape::K / BlockShape::K;
+       const uint32_t num_slice_iters = Ctx::kUseStreamK ? slice_iters : kStaticSliceIters;
++      convert_stage(0, true);
++      convert_stage(1, false);
+       auto produce_stage = [&](uint32_t stage_id, uint32_t slice_iter) {
+         debug_kernel_timeout_check(debug_start_clock);
+         const uint32_t remaining_iters = num_slice_iters - slice_iter;
++        if (slice_iter + 2 < num_slice_iters) convert_stage((stage_id + 2) % kNumStages, false);
+         if (remaining_iters == 1) producer.load_channel();
+         const bool has_next_stage = kNumStages == 2 ? remaining_iters > kNumStages : remaining_iters >= kNumStages;
+         producer.wait_stage(stage_id, !ProducerPipeline::kUseContinuousRing || has_next_stage);
+@@ -157,6 +186,12 @@
+     auto epilogue = Epilogue(ctx, epilogue_arith);
+     auto consumer = ConsumerPipeline(ctx);
+     auto s2r_pipe = S2RMemoryPipeline(ctx, mma, epilogue);
++    uint32_t converted_phase_bits = 0;
++    auto wait_converted = [&](uint32_t stage) {
++      mbarrier_wait(&smem.converted_ready[stage], (converted_phase_bits >> stage) & 1u,
++                    "consumer waiting for converted weights");
++      converted_phase_bits ^= 1u << stage;
++    };
+ 
+     consumer.arrive(kNumStages);
+ 
+@@ -170,6 +205,7 @@
+       s2r_pipe.seek(scheduler.m_offset);
+ 
+       consumer.wait_stage<true>(kNumStages);
++      wait_converted(0);
+       s2r_pipe.load_stage_iter<true>(consumer.get_stage_id(0), 0);
+       mma.transform_b(0, 0);
+ 
+@@ -188,6 +224,7 @@
+             mma.run(stage_id, warp_iter_id);
+           if (warp_iter_id == Ctx::kWarpIters - 1 && slice_iter + 1 < num_slice_iters) {
+             consumer.wait_stage((stage_id + 1) % kNumStages);
++            wait_converted((stage_id + 1) % kNumStages);
+           }
+           if constexpr (!Ctx::kUseWgmma) {
+             if (warp_iter_id == Ctx::kWarpIters - 1) {
+@@ -198,19 +235,13 @@
+           }
+           const bool use_late_scale_prefetch = Ctx::kUseWgmmaLateScalePrefetch && warp_iter_id == Ctx::kWarpIters - 1;
+           const bool has_next_fragment = warp_iter_id + 1 < Ctx::kWarpIters || slice_iter + 1 < num_slice_iters;
+-          if (has_next_fragment) {
+-            if (use_late_scale_prefetch)
+-              s2r_pipe.load_stage_iter_data(stage_id, warp_iter_id + 1);
+-            else
+-              s2r_pipe.load_stage_iter(stage_id, warp_iter_id + 1);
+-          }
+           if constexpr (Ctx::kWgmmaSplitIssueWait)
+             mma.wait_and_promote(stage_id, warp_iter_id);
+           else if constexpr (Ctx::kWarpIters > 1)
+             mma.run(stage_id, warp_iter_id);
+           if (has_next_fragment) {
+-            if (use_late_scale_prefetch)
+-              s2r_pipe.load_stage_iter_scales(stage_id, warp_iter_id + 1);
++            // Expanded data lands directly in WGMMA operands, after ownership ends.
++            s2r_pipe.load_stage_iter(stage_id, warp_iter_id + 1);
+             mma.transform_b(
+                 ((warp_iter_id + 1) % Ctx::kWarpIters) % 2,
+                 (warp_iter_id + 1) % Ctx::kWarpIters);
+diff --git a/humming/include/humming/memory/s2r_pipeline.cuh b/humming/include/humming/memory/s2r_pipeline.cuh
+--- a/humming/include/humming/memory/s2r_pipeline.cuh
++++ b/humming/include/humming/memory/s2r_pipeline.cuh
+@@ -85,8 +85,14 @@
+     uint32_t buffer_id = iter_id % 2;
+     auto &smem = ctx.smem;
+ 
+-    if constexpr (!Ctx::kUseWgmmaSs)
+-      loader_b.load(smem.stages[stage_id].b, mma.regs_qb_as_ptr(buffer_id), iter_id);
++    if constexpr (!Ctx::kUseWgmmaSs) {
++      static_assert(Ctx::kUsePackedKLayout && Ctx::kWarpIters == 1);
++      int4 *destination = reinterpret_cast<int4 *>(mma.regs_b[buffer_id]);
++      constexpr uint32_t kPlane = BlockShape::N * 2;
++      PRAGMA_UNROLL
++      for (uint32_t slab = 0; slab < 4; slab++)
++        destination[slab] = smem.converted_weight[stage_id][slab * kPlane + ctx.math_thread_id()];
++    }
+     if constexpr (!kUseWgmma && !Ctx::kUseUmma)
+       loader_a.load(smem.stages[stage_id].a, mma.regs_a_as_ptr(buffer_id), iter_id, stage_id);
+   }
+diff --git a/humming/include/humming/mma/wgmma.cuh b/humming/include/humming/mma/wgmma.cuh
+--- a/humming/include/humming/mma/wgmma.cuh
++++ b/humming/include/humming/mma/wgmma.cuh
+@@ -81,6 +81,7 @@
+ 
+   CUDA_INLINE
+   void transform_b(uint32_t buffer_id, uint32_t iter_id) {
++    return; // Conversion is performed by the producer warpgroup in this candidate.
+     if constexpr (Ctx::kUseWgmmaSs || Ctx::kUseLdmatrixDequant) {
+       return;
+     } else if constexpr (kUseFusedE8m0Scale) {
+diff --git a/humming/include/humming/utils/storage.cuh b/humming/include/humming/utils/storage.cuh
+--- a/humming/include/humming/utils/storage.cuh
++++ b/humming/include/humming/utils/storage.cuh
+@@ -292,4 +292,6 @@
+     uint64_t umma_weight_free[kNumStages];
+     uint64_t umma_input_scale_ready[kNumStages];
+   };)
++  alignas(1024) int4 converted_weight[kNumStages][BlockShape::N * BlockShape::K / 16];
++  alignas(128) uint64_t converted_ready[kNumStages];
+ };
