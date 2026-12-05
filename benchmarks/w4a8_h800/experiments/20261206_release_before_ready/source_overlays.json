@@ -1,0 +1,25 @@
+[
+  {
+    "include_root": "/gxl-workspace/humming_overlap_followup_20261206/base/include",
+    "parent": "7f95b1d918880c84d8d0b9f3413abacb3efb1502",
+    "modified_files": {}
+  },
+  {
+    "include_root": "/gxl-workspace/humming_overlap_followup_20261206/release_prefetch_first/include",
+    "parent": "7f95b1d918880c84d8d0b9f3413abacb3efb1502",
+    "modified_files": {
+      "humming/include/humming/kernel/humming_ws.cuh": "00cb64e5de463a0158083173b32b69f99db260de98341b6edaa6041c8aefb72c",
+      "humming/include/humming/mma/wgmma.cuh": "39292332024131c0849045c7e01ce7ad01b2b73d5cedc0403febc4ad46d4cfd0"
+    },
+    "patch": "overlays/01.patch"
+  },
+  {
+    "include_root": "/gxl-workspace/humming_overlap_followup_20261206/release_promote_first/include",
+    "parent": "7f95b1d918880c84d8d0b9f3413abacb3efb1502",
+    "modified_files": {
+      "humming/include/humming/kernel/humming_ws.cuh": "459d054e4bdc68cc11cd02869c38f52f93949aeb4fdbf6f6dc2c75863cbb80c3",
+      "humming/include/humming/mma/wgmma.cuh": "39292332024131c0849045c7e01ce7ad01b2b73d5cedc0403febc4ad46d4cfd0"
+    },
+    "patch": "overlays/02.patch"
+  }
+]

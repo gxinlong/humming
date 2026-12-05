@@ -1,0 +1,47 @@
+[
+  {
+    "path": "/gxl-workspace/humming_overlap_followup_20261206/analysis/control96.sass",
+    "size": 495769,
+    "sha256": "2239cc30e28ec0fcffc8e5143e49e4081d3604c8bc9a874f092aef4428fcea56"
+  },
+  {
+    "path": "/gxl-workspace/humming_overlap_followup_20261206/analysis/control96_sass.json",
+    "size": 145107,
+    "sha256": "8f1b9d856c51f1c985847ba0fdce9e9d3abe9c1bf8a974508d4cb9e4b58d9121"
+  },
+  {
+    "path": "/gxl-workspace/humming_overlap_followup_20261206/artifacts/control96.cubin",
+    "size": 371688,
+    "sha256": "a88c173397aa5db930d93572ff3dcbfb9c01a0b0f5674bc4a39ffc9712c939d2"
+  },
+  {
+    "path": "/gxl-workspace/humming_overlap_followup_20261206/analysis/release_prefetch_first.sass",
+    "size": 491961,
+    "sha256": "a594c64b7f37f88205ad30e68080c235e86684a911b8493cbb0ebb6dbd0f332e"
+  },
+  {
+    "path": "/gxl-workspace/humming_overlap_followup_20261206/analysis/release_prefetch_first_sass.json",
+    "size": 145074,
+    "sha256": "9bc145e4a45aa08ff5b8be042428daee8563fe18bbd331cc83f75de74f4a0900"
+  },
+  {
+    "path": "/gxl-workspace/humming_overlap_followup_20261206/artifacts/release_prefetch_first.cubin",
+    "size": 371688,
+    "sha256": "d8070ab120a60f2ab559ffb1aa44ff30dbe8054e52e34bea59874dbc61d58ada"
+  },
+  {
+    "path": "/gxl-workspace/humming_overlap_followup_20261206/analysis/release_promote_first.sass",
+    "size": 487833,
+    "sha256": "8432f9db079f594092d33a3f230b635172bfed0b8c3d126253198f429173c7c4"
+  },
+  {
+    "path": "/gxl-workspace/humming_overlap_followup_20261206/analysis/release_promote_first_sass.json",
+    "size": 144213,
+    "sha256": "bc2106623fc050664060d6980e59a2dc0976d0c88991eec99971922215a26216"
+  },
+  {
+    "path": "/gxl-workspace/humming_overlap_followup_20261206/artifacts/release_promote_first.cubin",
+    "size": 371432,
+    "sha256": "0e4f8c14da4eb1ddcce2d016d34a6120d2d41d455ee54406af2ffa3337551805"
+  }
+]
