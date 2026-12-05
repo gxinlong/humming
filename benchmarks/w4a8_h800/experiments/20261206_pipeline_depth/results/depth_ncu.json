@@ -1,0 +1,42 @@
+[
+  {
+    "name": "control96",
+    "profile": "/gxl-workspace/humming_overlap_followup_20261206/profile/depth_control96",
+    "metrics": {
+      "gpu__time_duration.sum": 1320576.0,
+      "sm__cycles_elapsed.avg": 1870807.6818181819,
+      "sm__cycles_elapsed.avg.per_second": 1416660367.762387,
+      "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 52.625903993970134,
+      "dram__cycles_active.avg.pct_of_peak_sustained_elapsed": 58.70201800339749,
+      "dram__bytes_read.sum": 2431397632.0,
+      "dram__bytes_write.sum": 167305728.0,
+      "smsp__issue_active.avg.per_cycle_active": 0.5411301794063521,
+      "smsp__warps_eligible.avg.per_cycle_active": 0.8578224477856766,
+      "smsp__inst_executed.sum": 523103168.0,
+      "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+      "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+      "launch__registers_per_thread": 168.0,
+      "launch__shared_mem_per_block": 116736.0
+    }
+  },
+  {
+    "name": "single96_s8",
+    "profile": "/gxl-workspace/humming_overlap_followup_20261206/profile/depth_single96_s8",
+    "metrics": {
+      "gpu__time_duration.sum": 1275072.0,
+      "sm__cycles_elapsed.avg": 1797945.393939394,
+      "sm__cycles_elapsed.avg.per_second": 1410073622.461629,
+      "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 54.75858487494429,
+      "dram__cycles_active.avg.pct_of_peak_sustained_elapsed": 62.0360672107206,
+      "dram__bytes_read.sum": 2484251392.0,
+      "dram__bytes_write.sum": 167340288.0,
+      "smsp__issue_active.avg.per_cycle_active": 0.5603714398402093,
+      "smsp__warps_eligible.avg.per_cycle_active": 0.8730656204986202,
+      "smsp__inst_executed.sum": 517571376.0,
+      "smsp__sass_inst_executed_op_local_ld.sum": 0.0,
+      "smsp__sass_inst_executed_op_local_st.sum": 0.0,
+      "launch__registers_per_thread": 168.0,
+      "launch__shared_mem_per_block": 202752.0
+    }
+  }
+]

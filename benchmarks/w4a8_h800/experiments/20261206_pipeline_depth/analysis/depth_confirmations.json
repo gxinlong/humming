@@ -1,0 +1,23 @@
+[
+  {
+    "file": "depth_paired.json",
+    "blocks": 5,
+    "control_us": 1263.7049560546875,
+    "candidate_us": 1241.1307678222656,
+    "reduction_pct": 1.7863495845500954
+  },
+  {
+    "file": "depth_final_paired.json",
+    "blocks": 7,
+    "control_us": 1266.6373007638115,
+    "candidate_us": 1246.8776266915459,
+    "reduction_pct": 1.5600104355327327
+  },
+  {
+    "file": "depth_confirmation.json",
+    "blocks": 9,
+    "control_us": 1278.3209482828777,
+    "candidate_us": 1244.8878309461807,
+    "reduction_pct": 2.6153930577142215
+  }
+]

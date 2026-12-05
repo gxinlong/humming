@@ -1,0 +1,3879 @@
+{
+  "contract": {
+    "layer": {
+      "sm_version": 90,
+      "shape_n": 2048,
+      "shape_k": 4096,
+      "pad_shape_n": 0,
+      "pad_shape_k": 0,
+      "num_experts": 512,
+      "b_dtype": "uint4",
+      "a_dtype": "float8e4m3",
+      "c_dtype": "bfloat16",
+      "bs_dtype": "bfloat16",
+      "as_dtype": "float32",
+      "input_quant_mode": "static_tensor",
+      "input_scale_group_size": 0,
+      "weight_scale_group_size": 128,
+      "weight_scale_group_size_n": 0,
+      "weight_scale_type": "group",
+      "weight_scale_2_type": "none",
+      "use_int_weight_scale": false,
+      "use_fused_e8m0_scale": false,
+      "has_zero_point": false,
+      "is_fp_zero_point": false,
+      "has_bias": false,
+      "use_packed_k_layout": true
+    },
+    "compute": {
+      "use_f16_accum": false,
+      "use_batch_invariant": false,
+      "use_m_major_input_scale": false,
+      "gemm_type": "grouped_contiguous"
+    },
+    "fixture_sha256": "b7a64c0fa8f3b14d560aa0f0d25145f993ce5ebe3c1c92d2ed29873e1dfa2b54"
+  },
+  "candidates": [
+    {
+      "name": "control96",
+      "include_root": "/gxl-workspace/humming_overlap_followup_20261206/base/include",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          96,
+          128,
+          128
+        ],
+        "warp_shape": [
+          96,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "cubin": "/gxl-workspace/humming_overlap_followup_20261206/artifacts/control96.cubin",
+      "cubin_sha256": "a88c173397aa5db930d93572ff3dcbfb9c01a0b0f5674bc4a39ffc9712c939d2",
+      "threads": 384,
+      "producer_registers": 40,
+      "consumer_registers": 232,
+      "shared_memory": 115712,
+      "opcode_counts": {
+        "LDC": 1,
+        "ULDC.U8": 1,
+        "S2R": 1,
+        "UPRMT": 1,
+        "BSSY": 13,
+        "ULDC.64": 8,
+        "ISETP.NE.AND": 19,
+        "BRA": 61,
+        "S2UR": 4,
+        "UMOV": 65,
+        "IMAD.SHL.U32": 14,
+        "VIADD": 64,
+        "LDC.64": 3,
+        "ISETP.GE.U32.AND": 20,
+        "ULEA": 12,
+        "UIADD3": 68,
+        "IMAD.WIDE.U32": 25,
+        "LEA": 50,
+        "LDS": 57,
+        "LDGSTS.E.LTC256B": 4,
+        "BSYNC": 13,
+        "LDGDEPBAR": 1,
+        "ISETP.GT.U32.AND": 30,
+        "DEPBAR.LE": 1,
+        "BAR.SYNC.DEFER_BLOCKING": 11,
+        "WARPSYNC.ALL": 5,
+        "NOP": 20,
+        "IMAD.IADD": 62,
+        "SHF.R.U32.HI": 115,
+        "STS": 41,
+        "LEA.HI": 16,
+        "REDUX.SUM": 1,
+        "IMAD.U32": 27,
+        "PLOP3.LUT": 48,
+        "VOTEU.ALL": 6,
+        "IADD3": 9,
+        "SEL": 100,
+        "R2UR": 6,
+        "USHF.L.U32": 9,
+        "BRA.U.ANY": 12,
+        "R2UR.OR": 2,
+        "FENCE.VIEW.ASYNC.S": 2,
+        "SYNCS.EXCH.64": 2,
+        "USETMAXREG.DEALLOC.CTAPOOL": 1,
+        "ISETP.LE.U32.AND": 4,
+        "LOP3.LUT": 183,
+        "CS2R": 26,
+        "IMAD.MOV.U32": 30,
+        "ULDC": 2,
+        "USHF.R.U32.HI": 6,
+        "SHFL.UP": 20,
+        "VOTE.ANY": 4,
+        "SHFL.IDX": 7,
+        "BREV": 2,
+        "FLO.U32.SH": 2,
+        "ULOP3.LUT": 10,
+        "UIMAD": 7,
+        "UIADD3.X": 12,
+        "UTMAPF.L2.2D": 1,
+        "UTMAPF.L2.3D": 2,
+        "SYNCS.PHASECHK.TRANS64.TRYWAIT": 16,
+        "ELECT": 9,
+        "UTMALDG.2D": 3,
+        "UTMALDG.3D": 6,
+        "SYNCS.ARRIVE.TRANS64": 3,
+        "UISETP.NE.AND": 3,
+        "USEL": 6,
+        "IMAD": 87,
+        "USETMAXREG.TRY_ALLOC.CTAPOOL": 1,
+        "PRMT": 8,
+        "IMAD.MOV": 2,
+        "ULEA.HI": 1,
+        "LDG.E": 1,
+        "VIMNMX.U32": 1,
+        "VIADDMNMX.U32": 1,
+        "LDS.128": 16,
+        "WARPGROUP.ARRIVE": 20,
+        "QGMMA.64x96x32.F32.E4M3.E4M3": 16,
+        "WARPGROUP.DEPBAR.LE": 4,
+        "FFMA": 192,
+        "SYNCS.ARRIVE.TRANS64.A1T0": 4,
+        "SHFL.BFLY": 24,
+        "FMUL": 48,
+        "F2FP.BF16.F32.PACK_AB": 24,
+        "HMUL2.BF16_V2": 24,
+        "IMAD.X": 6,
+        "LEA.HI.X": 6,
+        "STG.E.128": 6,
+        "EXIT": 1,
+        "NANOSLEEP.SYNCS": 8,
+        "SYNCS.PHASECHK.TRANS64": 8
+      },
+      "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+      "waits": [
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        }
+      ]
+    },
+    {
+      "name": "single64_s4",
+      "include_root": "/gxl-workspace/humming_overlap_followup_20261206/single64/include",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          64,
+          128,
+          128
+        ],
+        "warp_shape": [
+          64,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "cubin": "/gxl-workspace/humming_overlap_followup_20261206/artifacts/single64_s4.cubin",
+      "cubin_sha256": "425c76a7e2739ad3f11513d325bf2fa61f549ebffe1e9a9d659d6cb868711261",
+      "threads": 384,
+      "producer_registers": 40,
+      "consumer_registers": 232,
+      "shared_memory": 91136,
+      "opcode_counts": {
+        "LDC": 1,
+        "ULDC.U8": 1,
+        "S2R": 1,
+        "UPRMT": 1,
+        "BSSY": 11,
+        "ULDC.64": 6,
+        "ISETP.NE.AND": 19,
+        "BRA": 59,
+        "S2UR": 4,
+        "UMOV": 65,
+        "IMAD.SHL.U32": 15,
+        "VIADD": 54,
+        "LDC.64": 3,
+        "ISETP.GE.U32.AND": 24,
+        "ULEA": 13,
+        "UIADD3": 69,
+        "IMAD.WIDE.U32": 4,
+        "LEA": 36,
+        "LDS": 57,
+        "LDGSTS.E.LTC256B": 4,
+        "BSYNC": 11,
+        "LDGDEPBAR": 1,
+        "ISETP.GT.U32.AND": 24,
+        "DEPBAR.LE": 1,
+        "BAR.SYNC.DEFER_BLOCKING": 11,
+        "WARPSYNC.ALL": 5,
+        "NOP": 21,
+        "IMAD.IADD": 64,
+        "SHF.R.U32.HI": 110,
+        "STS": 33,
+        "LEA.HI": 18,
+        "REDUX.SUM": 1,
+        "IMAD.U32": 27,
+        "PLOP3.LUT": 48,
+        "VOTEU.ALL": 6,
+        "IADD3": 7,
+        "SEL": 76,
+        "R2UR": 6,
+        "USHF.L.U32": 9,
+        "BRA.U.ANY": 12,
+        "R2UR.OR": 2,
+        "FENCE.VIEW.ASYNC.S": 2,
+        "SYNCS.EXCH.64": 2,
+        "USETMAXREG.DEALLOC.CTAPOOL": 1,
+        "ISETP.LE.U32.AND": 4,
+        "LOP3.LUT": 160,
+        "IMAD.MOV.U32": 34,
+        "ULDC": 2,
+        "USHF.R.U32.HI": 6,
+        "SHFL.UP": 20,
+        "VOTE.ANY": 4,
+        "SHFL.IDX": 7,
+        "BREV": 2,
+        "FLO.U32.SH": 2,
+        "ULOP3.LUT": 10,
+        "UIADD3.X": 12,
+        "UTMAPF.L2.2D": 1,
+        "UTMAPF.L2.3D": 2,
+        "SYNCS.PHASECHK.TRANS64.TRYWAIT": 16,
+        "UIMAD": 6,
+        "ELECT": 9,
+        "UTMALDG.2D": 3,
+        "UTMALDG.3D": 6,
+        "SYNCS.ARRIVE.TRANS64": 3,
+        "UISETP.NE.AND": 3,
+        "USEL": 6,
+        "IMAD": 74,
+        "USETMAXREG.TRY_ALLOC.CTAPOOL": 1,
+        "ULEA.HI": 1,
+        "LDG.E": 1,
+        "VIMNMX.U32": 1,
+        "VIADDMNMX.U32": 1,
+        "CS2R": 15,
+        "LDS.128": 14,
+        "WARPGROUP.ARRIVE": 20,
+        "QGMMA.64x64x32.F32.E4M3.E4M3": 16,
+        "WARPGROUP.DEPBAR.LE": 4,
+        "FFMA": 128,
+        "PRMT": 4,
+        "SYNCS.ARRIVE.TRANS64.A1T0": 4,
+        "SHFL.BFLY": 16,
+        "FMUL": 32,
+        "F2FP.BF16.F32.PACK_AB": 16,
+        "HMUL2.BF16_V2": 16,
+        "IMAD.X": 4,
+        "LEA.HI.X": 4,
+        "STG.E.128": 4,
+        "EXIT": 1,
+        "NANOSLEEP.SYNCS": 8,
+        "SYNCS.PHASECHK.TRANS64": 8
+      },
+      "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+      "waits": [
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        }
+      ]
+    },
+    {
+      "name": "dual64_plain_r10_s4",
+      "include_root": "/gxl-workspace/humming_overlap_followup_20261206/dual64_plain/include",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          64,
+          128,
+          128
+        ],
+        "warp_shape": [
+          64,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "register_usage_level": 10,
+      "cubin": "/gxl-workspace/humming_overlap_followup_20261206/artifacts/dual64_plain_r10_s4.cubin",
+      "cubin_sha256": "793850bce68c7a733879fbf4db7e1a4393dcfe7c1a54a5f3af5355ea2f8096e8",
+      "threads": 384,
+      "producer_registers": 40,
+      "consumer_registers": 232,
+      "shared_memory": 91136,
+      "opcode_counts": {
+        "LDC": 1,
+        "ULDC.U8": 1,
+        "S2R": 1,
+        "UPRMT": 1,
+        "BSSY": 11,
+        "ULDC.64": 6,
+        "ISETP.NE.AND": 15,
+        "BRA": 138,
+        "S2UR": 4,
+        "UMOV": 100,
+        "IMAD.SHL.U32": 14,
+        "VIADD": 53,
+        "LDC.64": 3,
+        "ISETP.GE.U32.AND": 24,
+        "ULEA": 13,
+        "UIADD3": 68,
+        "IMAD.WIDE.U32": 4,
+        "LEA": 36,
+        "LDS": 84,
+        "LDGSTS.E.LTC256B": 4,
+        "BSYNC": 11,
+        "LDGDEPBAR": 1,
+        "ISETP.GT.U32.AND": 23,
+        "DEPBAR.LE": 1,
+        "BAR.SYNC.DEFER_BLOCKING": 11,
+        "WARPSYNC.ALL": 5,
+        "NOP": 21,
+        "IMAD.IADD": 64,
+        "SHF.R.U32.HI": 782,
+        "STS": 33,
+        "LEA.HI": 18,
+        "REDUX.SUM": 1,
+        "IMAD.U32": 115,
+        "PLOP3.LUT": 48,
+        "VOTEU.ALL": 6,
+        "IADD3": 7,
+        "SEL": 73,
+        "R2UR": 62,
+        "USHF.L.U32": 9,
+        "BRA.U.ANY": 12,
+        "R2UR.OR": 2,
+        "FENCE.VIEW.ASYNC.S": 2,
+        "SYNCS.EXCH.64": 2,
+        "USETMAXREG.DEALLOC.CTAPOOL": 1,
+        "ISETP.LE.U32.AND": 4,
+        "LOP3.LUT": 1055,
+        "IMAD.MOV.U32": 54,
+        "ULDC": 2,
+        "USHF.R.U32.HI": 6,
+        "SHFL.UP": 20,
+        "VOTE.ANY": 4,
+        "SHFL.IDX": 7,
+        "BREV": 2,
+        "FLO.U32.SH": 2,
+        "ULOP3.LUT": 10,
+        "UIADD3.X": 12,
+        "UTMAPF.L2.2D": 1,
+        "UTMAPF.L2.3D": 2,
+        "SYNCS.PHASECHK.TRANS64.TRYWAIT": 70,
+        "UIMAD": 6,
+        "ELECT": 9,
+        "UTMALDG.2D": 3,
+        "UTMALDG.3D": 6,
+        "SYNCS.ARRIVE.TRANS64": 3,
+        "UISETP.NE.AND": 3,
+        "USEL": 6,
+        "IMAD": 522,
+        "USETMAXREG.TRY_ALLOC.CTAPOOL": 1,
+        "ULEA.HI": 1,
+        "LDG.E": 1,
+        "VIMNMX.U32": 1,
+        "LDS.128": 68,
+        "WARPGROUP.ARRIVE": 32,
+        "QGMMA.64x64x32.F32.E4M3.E4M3": 128,
+        "WARPGROUP.DEPBAR.LE": 32,
+        "SYNCS.ARRIVE.TRANS64.A1T0": 32,
+        "PRMT": 32,
+        "FFMA": 1024,
+        "VIADDMNMX.U32": 1,
+        "SHFL.BFLY": 16,
+        "FMUL": 32,
+        "F2FP.BF16.F32.PACK_AB": 16,
+        "HMUL2.BF16_V2": 16,
+        "IMAD.X": 4,
+        "LEA.HI.X": 4,
+        "STG.E.128": 4,
+        "EXIT": 1,
+        "NANOSLEEP.SYNCS": 35,
+        "SYNCS.PHASECHK.TRANS64": 35
+      },
+      "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+      "waits": [
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        }
+      ]
+    },
+    {
+      "name": "single96_s6",
+      "include_root": "/gxl-workspace/humming_overlap_followup_20261206/base/include",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          96,
+          128,
+          128
+        ],
+        "warp_shape": [
+          96,
+          16,
+          128
+        ],
+        "num_stages": 6,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "cubin": "/gxl-workspace/humming_overlap_followup_20261206/artifacts/single96_s6.cubin",
+      "cubin_sha256": "118dcf240f7825de08dfdb2587e2bfb4c275fddadd4202082d77471594c13ca6",
+      "threads": 384,
+      "producer_registers": 40,
+      "consumer_registers": 232,
+      "shared_memory": 158720,
+      "opcode_counts": {
+        "LDC": 1,
+        "ULDC.U8": 1,
+        "S2R": 1,
+        "UPRMT": 1,
+        "BSSY": 23,
+        "ULDC.64": 8,
+        "ISETP.NE.AND": 42,
+        "BRA": 111,
+        "S2UR": 4,
+        "UMOV": 129,
+        "IMAD.SHL.U32": 16,
+        "VIADD": 66,
+        "LDC.64": 3,
+        "ISETP.GE.U32.AND": 23,
+        "ULEA": 33,
+        "UIADD3": 160,
+        "IMAD.WIDE.U32": 25,
+        "LEA": 46,
+        "LDS": 60,
+        "LDGSTS.E.LTC256B": 4,
+        "BSYNC": 23,
+        "LDGDEPBAR": 1,
+        "ISETP.GT.U32.AND": 29,
+        "DEPBAR.LE": 1,
+        "BAR.SYNC.DEFER_BLOCKING": 16,
+        "WARPSYNC.ALL": 5,
+        "NOP": 20,
+        "IMAD.IADD": 70,
+        "SHF.R.U32.HI": 211,
+        "STS": 41,
+        "LEA.HI": 16,
+        "REDUX.SUM": 1,
+        "IMAD.U32": 54,
+        "PLOP3.LUT": 94,
+        "VOTEU.ALL": 4,
+        "IADD3": 15,
+        "SEL": 117,
+        "R2UR": 5,
+        "USHF.L.U32": 25,
+        "BRA.U.ANY": 27,
+        "R2UR.OR": 2,
+        "FENCE.VIEW.ASYNC.S": 2,
+        "SYNCS.EXCH.64": 2,
+        "USETMAXREG.DEALLOC.CTAPOOL": 1,
+        "ISETP.LE.U32.AND": 4,
+        "LOP3.LUT": 312,
+        "IMAD.MOV.U32": 45,
+        "ULDC": 2,
+        "USHF.R.U32.HI": 10,
+        "SHFL.UP": 20,
+        "VOTEU.ANY": 2,
+        "SHFL.IDX": 7,
+        "UBREV": 1,
+        "UFLO.U32.SH": 1,
+        "ULOP3.LUT": 27,
+        "UIMAD": 38,
+        "UIADD3.X": 27,
+        "UTMAPF.L2.2D": 1,
+        "UTMAPF.L2.3D": 2,
+        "SYNCS.PHASECHK.TRANS64.TRYWAIT": 32,
+        "ELECT": 24,
+        "UTMALDG.2D": 8,
+        "UTMALDG.3D": 16,
+        "SYNCS.ARRIVE.TRANS64": 8,
+        "UISETP.NE.AND": 38,
+        "USEL": 46,
+        "ISETP.GT.U32.OR": 1,
+        "USETMAXREG.TRY_ALLOC.CTAPOOL": 1,
+        "IMAD": 148,
+        "PRMT": 12,
+        "IMAD.MOV": 2,
+        "ULEA.HI": 1,
+        "VOTE.ANY": 2,
+        "BREV": 1,
+        "FLO.U32.SH": 1,
+        "LDG.E": 1,
+        "VIMNMX.U32": 1,
+        "VIADDMNMX.U32": 1,
+        "CS2R": 24,
+        "LDS.128": 22,
+        "WARPGROUP.ARRIVE": 40,
+        "QGMMA.64x96x32.F32.E4M3.E4M3": 32,
+        "WARPGROUP.DEPBAR.LE": 8,
+        "FFMA": 384,
+        "UISETP.GT.U32.AND": 8,
+        "SYNCS.ARRIVE.TRANS64.A1T0": 8,
+        "P2R": 1,
+        "SHFL.BFLY": 24,
+        "FMUL": 48,
+        "F2FP.BF16.F32.PACK_AB": 24,
+        "HMUL2.BF16_V2": 24,
+        "IMAD.X": 6,
+        "LEA.HI.X": 6,
+        "STG.E.128": 6,
+        "EXIT": 1,
+        "NANOSLEEP.SYNCS": 16,
+        "SYNCS.PHASECHK.TRANS64": 16
+      },
+      "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+      "waits": [
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        }
+      ]
+    },
+    {
+      "name": "single96_s8",
+      "include_root": "/gxl-workspace/humming_overlap_followup_20261206/base/include",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          96,
+          128,
+          128
+        ],
+        "warp_shape": [
+          96,
+          16,
+          128
+        ],
+        "num_stages": 8,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "cubin": "/gxl-workspace/humming_overlap_followup_20261206/artifacts/single96_s8.cubin",
+      "cubin_sha256": "739488b897da0b09a02204308307261fae89303267c5206657f11455e1d02860",
+      "threads": 384,
+      "producer_registers": 40,
+      "consumer_registers": 232,
+      "shared_memory": 201728,
+      "opcode_counts": {
+        "LDC": 1,
+        "ULDC.U8": 1,
+        "S2R": 1,
+        "UPRMT": 1,
+        "BSSY": 19,
+        "ULDC.64": 8,
+        "ISETP.NE.AND": 26,
+        "BRA": 93,
+        "S2UR": 4,
+        "UMOV": 113,
+        "IMAD.SHL.U32": 14,
+        "VIADD": 66,
+        "LDC.64": 3,
+        "ISETP.GE.U32.AND": 21,
+        "ULEA": 24,
+        "UIADD3": 133,
+        "IMAD.WIDE.U32": 25,
+        "LEA": 50,
+        "LDS": 61,
+        "LDGSTS.E.LTC256B": 4,
+        "BSYNC": 19,
+        "LDGDEPBAR": 1,
+        "ISETP.GT.U32.AND": 30,
+        "DEPBAR.LE": 1,
+        "BAR.SYNC.DEFER_BLOCKING": 14,
+        "WARPSYNC.ALL": 5,
+        "NOP": 19,
+        "IMAD.IADD": 61,
+        "SHF.R.U32.HI": 211,
+        "STS": 41,
+        "LEA.HI": 16,
+        "REDUX.SUM": 1,
+        "IMAD.U32": 45,
+        "PLOP3.LUT": 74,
+        "VOTEU.ALL": 4,
+        "IADD3": 13,
+        "SEL": 103,
+        "R2UR": 6,
+        "USHF.L.U32": 9,
+        "BRA.U.ANY": 21,
+        "R2UR.OR": 2,
+        "FENCE.VIEW.ASYNC.S": 2,
+        "SYNCS.EXCH.64": 2,
+        "USETMAXREG.DEALLOC.CTAPOOL": 1,
+        "ISETP.LE.U32.AND": 4,
+        "LOP3.LUT": 311,
+        "IMAD.MOV.U32": 47,
+        "ULDC": 2,
+        "USHF.R.U32.HI": 10,
+        "SHFL.UP": 20,
+        "VOTE.ANY": 4,
+        "SHFL.IDX": 7,
+        "BREV": 2,
+        "FLO.U32.SH": 2,
+        "ULOP3.LUT": 17,
+        "UIMAD": 16,
+        "UIADD3.X": 21,
+        "UTMAPF.L2.2D": 1,
+        "UTMAPF.L2.3D": 2,
+        "SYNCS.PHASECHK.TRANS64.TRYWAIT": 30,
+        "ELECT": 18,
+        "UTMALDG.2D": 6,
+        "UTMALDG.3D": 12,
+        "SYNCS.ARRIVE.TRANS64": 6,
+        "UISETP.NE.AND": 6,
+        "USEL": 12,
+        "USETMAXREG.TRY_ALLOC.CTAPOOL": 1,
+        "CS2R": 25,
+        "IMAD": 150,
+        "PRMT": 12,
+        "IMAD.MOV": 2,
+        "ULEA.HI": 1,
+        "LDG.E": 1,
+        "VIMNMX.U32": 1,
+        "VIADDMNMX.U32": 1,
+        "LDS.128": 24,
+        "WARPGROUP.ARRIVE": 40,
+        "QGMMA.64x96x32.F32.E4M3.E4M3": 32,
+        "WARPGROUP.DEPBAR.LE": 8,
+        "FFMA": 384,
+        "SYNCS.ARRIVE.TRANS64.A1T0": 8,
+        "SHFL.BFLY": 24,
+        "FMUL": 48,
+        "F2FP.BF16.F32.PACK_AB": 24,
+        "HMUL2.BF16_V2": 24,
+        "IMAD.X": 6,
+        "LEA.HI.X": 6,
+        "STG.E.128": 6,
+        "EXIT": 1,
+        "NANOSLEEP.SYNCS": 15,
+        "SYNCS.PHASECHK.TRANS64": 15
+      },
+      "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+      "waits": [
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        }
+      ]
+    },
+    {
+      "name": "single96_s9",
+      "include_root": "/gxl-workspace/humming_overlap_followup_20261206/base/include",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          96,
+          128,
+          128
+        ],
+        "warp_shape": [
+          96,
+          16,
+          128
+        ],
+        "num_stages": 9,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "cubin": "/gxl-workspace/humming_overlap_followup_20261206/artifacts/single96_s9.cubin",
+      "cubin_sha256": "0d12c32135918a32e9de0c91a171b3e505499e8a743cd1e78c1dcb14d04e7a7f",
+      "threads": 384,
+      "producer_registers": 40,
+      "consumer_registers": 232,
+      "shared_memory": 223232,
+      "opcode_counts": {
+        "LDC": 1,
+        "ULDC.U8": 1,
+        "S2R": 1,
+        "UPRMT": 1,
+        "BSSY": 19,
+        "ULDC.64": 8,
+        "ISETP.NE.AND": 50,
+        "BRA": 121,
+        "S2UR": 4,
+        "UMOV": 161,
+        "IMAD.SHL.U32": 16,
+        "VIADD": 63,
+        "LDC.64": 3,
+        "ISETP.GE.U32.AND": 21,
+        "ULEA": 24,
+        "UIADD3": 170,
+        "IMAD.WIDE.U32": 25,
+        "LEA": 47,
+        "LDS": 66,
+        "LDGSTS.E.LTC256B": 4,
+        "BSYNC": 19,
+        "LDGDEPBAR": 1,
+        "ISETP.GT.U32.AND": 29,
+        "DEPBAR.LE": 1,
+        "BAR.SYNC.DEFER_BLOCKING": 14,
+        "WARPSYNC.ALL": 5,
+        "NOP": 23,
+        "IMAD.IADD": 73,
+        "SHF.R.U32.HI": 355,
+        "STS": 41,
+        "LEA.HI": 16,
+        "REDUX.SUM": 1,
+        "IMAD.U32": 73,
+        "PLOP3.LUT": 82,
+        "VOTEU.ALL": 4,
+        "IADD3": 13,
+        "SEL": 127,
+        "R2UR": 6,
+        "USHF.L.U32": 37,
+        "BRA.U.ANY": 21,
+        "R2UR.OR": 2,
+        "FENCE.VIEW.ASYNC.S": 2,
+        "SYNCS.EXCH.64": 2,
+        "USETMAXREG.DEALLOC.CTAPOOL": 1,
+        "ISETP.LE.U32.AND": 4,
+        "LOP3.LUT": 504,
+        "IMAD.MOV.U32": 49,
+        "ULDC": 2,
+        "USHF.R.U32.HI": 16,
+        "SHFL.UP": 20,
+        "VOTE.ANY": 4,
+        "SHFL.IDX": 7,
+        "BREV": 2,
+        "FLO.U32.SH": 2,
+        "ULOP3.LUT": 37,
+        "UIMAD": 44,
+        "UIADD3.X": 21,
+        "UTMAPF.L2.2D": 1,
+        "UTMAPF.L2.3D": 2,
+        "SYNCS.PHASECHK.TRANS64.TRYWAIT": 40,
+        "ELECT": 18,
+        "UTMALDG.2D": 6,
+        "UTMALDG.3D": 12,
+        "SYNCS.ARRIVE.TRANS64": 6,
+        "UISETP.NE.AND": 60,
+        "USEL": 66,
+        "ISETP.GT.U32.OR": 1,
+        "USETMAXREG.TRY_ALLOC.CTAPOOL": 1,
+        "IMAD": 244,
+        "PRMT": 18,
+        "IMAD.MOV": 2,
+        "ULEA.HI": 1,
+        "LDG.E": 1,
+        "VIMNMX.U32": 1,
+        "VIADDMNMX.U32": 1,
+        "CS2R": 23,
+        "LDS.128": 34,
+        "WARPGROUP.ARRIVE": 70,
+        "QGMMA.64x96x32.F32.E4M3.E4M3": 56,
+        "WARPGROUP.DEPBAR.LE": 14,
+        "FFMA": 672,
+        "UISETP.GT.U32.AND": 14,
+        "SYNCS.ARRIVE.TRANS64.A1T0": 14,
+        "P2R": 1,
+        "SHFL.BFLY": 24,
+        "FMUL": 48,
+        "F2FP.BF16.F32.PACK_AB": 24,
+        "HMUL2.BF16_V2": 24,
+        "IMAD.X": 6,
+        "LEA.HI.X": 6,
+        "STG.E.128": 6,
+        "EXIT": 1,
+        "NANOSLEEP.SYNCS": 20,
+        "SYNCS.PHASECHK.TRANS64": 20
+      },
+      "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+      "waits": [
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        }
+      ]
+    },
+    {
+      "name": "single96_s10",
+      "include_root": "/gxl-workspace/humming_overlap_followup_20261206/base/include",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          96,
+          128,
+          128
+        ],
+        "warp_shape": [
+          96,
+          16,
+          128
+        ],
+        "num_stages": 10,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "cubin": "/gxl-workspace/humming_overlap_followup_20261206/artifacts/single96_s10.cubin",
+      "cubin_sha256": "28bc6c54624a6265857f6eebcc577dd8de3ec8683767e940dfb6ae1c6f5f7656",
+      "threads": 384,
+      "producer_registers": 40,
+      "consumer_registers": 232,
+      "shared_memory": 244736,
+      "opcode_counts": {
+        "LDC": 1,
+        "ULDC.U8": 1,
+        "S2R": 1,
+        "UPRMT": 1,
+        "BSSY": 19,
+        "ULDC.64": 8,
+        "ISETP.NE.AND": 46,
+        "BRA": 113,
+        "S2UR": 4,
+        "UMOV": 147,
+        "IMAD.SHL.U32": 16,
+        "VIADD": 63,
+        "LDC.64": 3,
+        "ISETP.GE.U32.AND": 21,
+        "ULEA": 24,
+        "UIADD3": 158,
+        "IMAD.WIDE.U32": 25,
+        "LEA": 47,
+        "LDS": 64,
+        "LDGSTS.E.LTC256B": 4,
+        "BSYNC": 19,
+        "LDGDEPBAR": 1,
+        "ISETP.GT.U32.AND": 29,
+        "DEPBAR.LE": 1,
+        "BAR.SYNC.DEFER_BLOCKING": 14,
+        "WARPSYNC.ALL": 5,
+        "NOP": 20,
+        "IMAD.IADD": 73,
+        "SHF.R.U32.HI": 307,
+        "STS": 41,
+        "LEA.HI": 16,
+        "REDUX.SUM": 1,
+        "IMAD.U32": 65,
+        "PLOP3.LUT": 80,
+        "VOTEU.ALL": 4,
+        "IADD3": 13,
+        "SEL": 123,
+        "R2UR": 6,
+        "USHF.L.U32": 33,
+        "BRA.U.ANY": 21,
+        "R2UR.OR": 2,
+        "FENCE.VIEW.ASYNC.S": 2,
+        "SYNCS.EXCH.64": 2,
+        "USETMAXREG.DEALLOC.CTAPOOL": 1,
+        "ISETP.LE.U32.AND": 4,
+        "LOP3.LUT": 440,
+        "IMAD.MOV.U32": 45,
+        "ULDC": 2,
+        "USHF.R.U32.HI": 14,
+        "SHFL.UP": 20,
+        "VOTE.ANY": 4,
+        "SHFL.IDX": 7,
+        "BREV": 2,
+        "FLO.U32.SH": 2,
+        "ULOP3.LUT": 33,
+        "UIMAD": 40,
+        "UIADD3.X": 21,
+        "UTMAPF.L2.2D": 1,
+        "UTMAPF.L2.3D": 2,
+        "SYNCS.PHASECHK.TRANS64.TRYWAIT": 36,
+        "ELECT": 18,
+        "UTMALDG.2D": 6,
+        "UTMALDG.3D": 12,
+        "SYNCS.ARRIVE.TRANS64": 6,
+        "UISETP.NE.AND": 52,
+        "USEL": 58,
+        "ISETP.GT.U32.OR": 1,
+        "USETMAXREG.TRY_ALLOC.CTAPOOL": 1,
+        "CS2R": 24,
+        "IMAD": 212,
+        "PRMT": 16,
+        "IMAD.MOV": 2,
+        "ULEA.HI": 1,
+        "LDG.E": 1,
+        "VIMNMX.U32": 1,
+        "VIADDMNMX.U32": 1,
+        "LDS.128": 30,
+        "WARPGROUP.ARRIVE": 60,
+        "QGMMA.64x96x32.F32.E4M3.E4M3": 48,
+        "WARPGROUP.DEPBAR.LE": 12,
+        "FFMA": 576,
+        "UISETP.GT.U32.AND": 12,
+        "SYNCS.ARRIVE.TRANS64.A1T0": 12,
+        "P2R": 1,
+        "SHFL.BFLY": 24,
+        "FMUL": 48,
+        "F2FP.BF16.F32.PACK_AB": 24,
+        "HMUL2.BF16_V2": 24,
+        "IMAD.X": 6,
+        "LEA.HI.X": 6,
+        "STG.E.128": 6,
+        "EXIT": 1,
+        "NANOSLEEP.SYNCS": 18,
+        "SYNCS.PHASECHK.TRANS64": 18
+      },
+      "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+      "waits": [
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        }
+      ]
+    },
+    {
+      "name": "release96_s8",
+      "include_root": "/gxl-workspace/humming_overlap_followup_20261206/release_prefetch_first/include",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          96,
+          128,
+          128
+        ],
+        "warp_shape": [
+          96,
+          16,
+          128
+        ],
+        "num_stages": 8,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "cubin": "/gxl-workspace/humming_overlap_followup_20261206/artifacts/release96_s8.cubin",
+      "cubin_sha256": "6a2873df917b5560dab0856f06c3d9fcb07bedcb7fcf2d05bbdbd7ca608a9e55",
+      "threads": 384,
+      "producer_registers": 40,
+      "consumer_registers": 232,
+      "shared_memory": 201728,
+      "opcode_counts": {
+        "LDC": 1,
+        "ULDC.U8": 1,
+        "S2R": 3,
+        "UPRMT": 1,
+        "BSSY": 19,
+        "ULDC.64": 8,
+        "ISETP.NE.AND": 26,
+        "BRA": 93,
+        "S2UR": 5,
+        "UMOV": 99,
+        "IMAD.SHL.U32": 14,
+        "VIADD": 72,
+        "LDC.64": 3,
+        "ISETP.GE.U32.AND": 21,
+        "ULEA": 25,
+        "UIADD3": 134,
+        "IMAD.WIDE.U32": 25,
+        "LEA": 49,
+        "LDS": 61,
+        "LDGSTS.E.LTC256B": 4,
+        "BSYNC": 19,
+        "LDGDEPBAR": 1,
+        "ISETP.GT.U32.AND": 30,
+        "DEPBAR.LE": 1,
+        "BAR.SYNC.DEFER_BLOCKING": 14,
+        "WARPSYNC.ALL": 5,
+        "NOP": 20,
+        "IMAD.IADD": 51,
+        "SHF.R.U32.HI": 211,
+        "STS": 41,
+        "LEA.HI": 16,
+        "REDUX.SUM": 1,
+        "IMAD.U32": 45,
+        "PLOP3.LUT": 74,
+        "VOTEU.ALL": 4,
+        "IADD3": 13,
+        "SEL": 103,
+        "R2UR": 6,
+        "USHF.L.U32": 9,
+        "BRA.U.ANY": 21,
+        "R2UR.OR": 2,
+        "FENCE.VIEW.ASYNC.S": 2,
+        "SYNCS.EXCH.64": 2,
+        "USETMAXREG.DEALLOC.CTAPOOL": 1,
+        "ISETP.LE.U32.AND": 4,
+        "LOP3.LUT": 310,
+        "IMAD.MOV.U32": 49,
+        "ULDC": 2,
+        "USHF.R.U32.HI": 10,
+        "SHFL.UP": 20,
+        "VOTE.ANY": 4,
+        "SHFL.IDX": 7,
+        "BREV": 2,
+        "FLO.U32.SH": 2,
+        "ULOP3.LUT": 18,
+        "UIMAD": 16,
+        "UIADD3.X": 21,
+        "UTMAPF.L2.2D": 1,
+        "UTMAPF.L2.3D": 2,
+        "SYNCS.PHASECHK.TRANS64.TRYWAIT": 30,
+        "ELECT": 18,
+        "UTMALDG.2D": 6,
+        "UTMALDG.3D": 12,
+        "SYNCS.ARRIVE.TRANS64": 6,
+        "UISETP.NE.AND": 6,
+        "USEL": 12,
+        "USETMAXREG.TRY_ALLOC.CTAPOOL": 1,
+        "IMAD": 152,
+        "PRMT": 12,
+        "IMAD.MOV": 2,
+        "ULEA.HI": 1,
+        "MOV": 2,
+        "LDG.E": 1,
+        "VIMNMX.U32": 1,
+        "VIADDMNMX.U32": 1,
+        "CS2R": 24,
+        "LDS.128": 24,
+        "WARPGROUP.ARRIVE": 40,
+        "QGMMA.64x96x32.F32.E4M3.E4M3": 32,
+        "WARPGROUP.DEPBAR.LE": 8,
+        "SYNCS.ARRIVE.TRANS64.A1T0": 8,
+        "FFMA": 384,
+        "SHFL.BFLY": 24,
+        "FMUL": 48,
+        "F2FP.BF16.F32.PACK_AB": 24,
+        "HMUL2.BF16_V2": 24,
+        "IMAD.X": 6,
+        "LEA.HI.X": 6,
+        "STG.E.128": 6,
+        "EXIT": 1,
+        "NANOSLEEP.SYNCS": 15,
+        "SYNCS.PHASECHK.TRANS64": 15
+      },
+      "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+      "waits": [
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        }
+      ]
+    },
+    {
+      "name": "release96_s9",
+      "include_root": "/gxl-workspace/humming_overlap_followup_20261206/release_prefetch_first/include",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          96,
+          128,
+          128
+        ],
+        "warp_shape": [
+          96,
+          16,
+          128
+        ],
+        "num_stages": 9,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "cubin": "/gxl-workspace/humming_overlap_followup_20261206/artifacts/release96_s9.cubin",
+      "cubin_sha256": "f102be79fd57ea42eefba2969ea68dcfabb46e07b103daf40b74f8883f464275",
+      "threads": 384,
+      "producer_registers": 40,
+      "consumer_registers": 232,
+      "shared_memory": 223232,
+      "opcode_counts": {
+        "LDC": 1,
+        "ULDC.U8": 1,
+        "S2R": 1,
+        "UPRMT": 1,
+        "BSSY": 19,
+        "ULDC.64": 8,
+        "ISETP.NE.AND": 37,
+        "BRA": 121,
+        "S2UR": 4,
+        "UMOV": 152,
+        "IMAD.SHL.U32": 16,
+        "VIADD": 63,
+        "LDC.64": 3,
+        "ISETP.GE.U32.AND": 21,
+        "ULEA": 48,
+        "UIADD3": 183,
+        "IMAD.WIDE.U32": 25,
+        "LEA": 47,
+        "LDS": 66,
+        "LDGSTS.E.LTC256B": 4,
+        "BSYNC": 19,
+        "LDGDEPBAR": 1,
+        "ISETP.GT.U32.AND": 29,
+        "DEPBAR.LE": 1,
+        "BAR.SYNC.DEFER_BLOCKING": 14,
+        "WARPSYNC.ALL": 5,
+        "NOP": 17,
+        "IMAD.IADD": 73,
+        "SHF.R.U32.HI": 355,
+        "STS": 41,
+        "LEA.HI": 16,
+        "REDUX.SUM": 1,
+        "IMAD.U32": 73,
+        "PLOP3.LUT": 82,
+        "VOTEU.ALL": 4,
+        "IADD3": 13,
+        "SEL": 114,
+        "R2UR": 6,
+        "USHF.L.U32": 12,
+        "BRA.U.ANY": 21,
+        "R2UR.OR": 2,
+        "FENCE.VIEW.ASYNC.S": 2,
+        "SYNCS.EXCH.64": 2,
+        "USETMAXREG.DEALLOC.CTAPOOL": 1,
+        "ISETP.LE.U32.AND": 4,
+        "LOP3.LUT": 504,
+        "IMAD.MOV.U32": 47,
+        "ULDC": 2,
+        "USHF.R.U32.HI": 16,
+        "SHFL.UP": 20,
+        "VOTE.ANY": 4,
+        "SHFL.IDX": 7,
+        "BREV": 2,
+        "FLO.U32.SH": 2,
+        "ULOP3.LUT": 37,
+        "UIMAD": 44,
+        "UIADD3.X": 21,
+        "UTMAPF.L2.2D": 1,
+        "UTMAPF.L2.3D": 2,
+        "SYNCS.PHASECHK.TRANS64.TRYWAIT": 40,
+        "ELECT": 18,
+        "UTMALDG.2D": 6,
+        "UTMALDG.3D": 12,
+        "SYNCS.ARRIVE.TRANS64": 6,
+        "UISETP.NE.AND": 47,
+        "USEL": 53,
+        "ISETP.GT.U32.OR": 1,
+        "USETMAXREG.TRY_ALLOC.CTAPOOL": 1,
+        "CS2R": 24,
+        "IMAD": 244,
+        "PRMT": 18,
+        "IMAD.MOV": 2,
+        "ULEA.HI": 1,
+        "LDG.E": 1,
+        "VIMNMX.U32": 1,
+        "VIADDMNMX.U32": 1,
+        "LDS.128": 34,
+        "WARPGROUP.ARRIVE": 70,
+        "QGMMA.64x96x32.F32.E4M3.E4M3": 56,
+        "WARPGROUP.DEPBAR.LE": 14,
+        "UISETP.GT.U32.AND": 14,
+        "SYNCS.ARRIVE.TRANS64.A1T0": 14,
+        "FFMA": 672,
+        "P2R": 1,
+        "SHFL.BFLY": 24,
+        "FMUL": 48,
+        "F2FP.BF16.F32.PACK_AB": 24,
+        "HMUL2.BF16_V2": 24,
+        "IMAD.X": 6,
+        "LEA.HI.X": 6,
+        "STG.E.128": 6,
+        "EXIT": 1,
+        "NANOSLEEP.SYNCS": 20,
+        "SYNCS.PHASECHK.TRANS64": 20
+      },
+      "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+      "waits": [
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        }
+      ]
+    },
+    {
+      "name": "single64_s6",
+      "include_root": "/gxl-workspace/humming_overlap_followup_20261206/single64/include",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          64,
+          128,
+          128
+        ],
+        "warp_shape": [
+          64,
+          16,
+          128
+        ],
+        "num_stages": 6,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "cubin": "/gxl-workspace/humming_overlap_followup_20261206/artifacts/single64_s6.cubin",
+      "cubin_sha256": "83b8154a6d6191538662dcee729977f0e0ffeeba608884c8844011ad6d9900d2",
+      "threads": 384,
+      "producer_registers": 40,
+      "consumer_registers": 232,
+      "shared_memory": 125952,
+      "opcode_counts": {
+        "LDC": 1,
+        "ULDC.U8": 1,
+        "S2R": 1,
+        "UPRMT": 1,
+        "BSSY": 21,
+        "ULDC.64": 6,
+        "ISETP.NE.AND": 42,
+        "BRA": 109,
+        "S2UR": 4,
+        "UMOV": 135,
+        "IMAD.SHL.U32": 15,
+        "VIADD": 59,
+        "LDC.64": 3,
+        "ISETP.GE.U32.AND": 27,
+        "ULEA": 34,
+        "UIADD3": 160,
+        "IMAD.WIDE.U32": 4,
+        "LEA": 36,
+        "LDS": 60,
+        "LDGSTS.E.LTC256B": 4,
+        "BSYNC": 21,
+        "LDGDEPBAR": 1,
+        "ISETP.GT.U32.AND": 23,
+        "DEPBAR.LE": 1,
+        "BAR.SYNC.DEFER_BLOCKING": 16,
+        "WARPSYNC.ALL": 5,
+        "NOP": 21,
+        "IMAD.IADD": 60,
+        "SHF.R.U32.HI": 206,
+        "STS": 33,
+        "LEA.HI": 18,
+        "REDUX.SUM": 1,
+        "IMAD.U32": 54,
+        "PLOP3.LUT": 100,
+        "VOTEU.ALL": 4,
+        "IADD3": 13,
+        "SEL": 93,
+        "R2UR": 5,
+        "USHF.L.U32": 25,
+        "BRA.U.ANY": 27,
+        "R2UR.OR": 2,
+        "FENCE.VIEW.ASYNC.S": 2,
+        "SYNCS.EXCH.64": 2,
+        "USETMAXREG.DEALLOC.CTAPOOL": 1,
+        "ISETP.LE.U32.AND": 4,
+        "LOP3.LUT": 287,
+        "IMAD.MOV.U32": 43,
+        "ULDC": 2,
+        "USHF.R.U32.HI": 10,
+        "SHFL.UP": 20,
+        "VOTEU.ANY": 2,
+        "SHFL.IDX": 7,
+        "UBREV": 1,
+        "UFLO.U32.SH": 1,
+        "ULOP3.LUT": 27,
+        "UIADD3.X": 27,
+        "UTMAPF.L2.2D": 1,
+        "UTMAPF.L2.3D": 2,
+        "SYNCS.PHASECHK.TRANS64.TRYWAIT": 32,
+        "UIMAD": 37,
+        "ELECT": 24,
+        "UTMALDG.2D": 8,
+        "UTMALDG.3D": 16,
+        "SYNCS.ARRIVE.TRANS64": 8,
+        "UISETP.NE.AND": 38,
+        "USEL": 46,
+        "ISETP.GT.U32.OR": 1,
+        "USETMAXREG.TRY_ALLOC.CTAPOOL": 1,
+        "IMAD": 137,
+        "ULEA.HI": 1,
+        "VOTE.ANY": 2,
+        "BREV": 1,
+        "FLO.U32.SH": 1,
+        "LDG.E": 1,
+        "VIMNMX.U32": 1,
+        "CS2R": 16,
+        "VIADDMNMX.U32": 1,
+        "LDS.128": 20,
+        "WARPGROUP.ARRIVE": 40,
+        "QGMMA.64x64x32.F32.E4M3.E4M3": 32,
+        "PRMT": 8,
+        "WARPGROUP.DEPBAR.LE": 8,
+        "FFMA": 256,
+        "UISETP.GT.U32.AND": 8,
+        "SYNCS.ARRIVE.TRANS64.A1T0": 8,
+        "SHFL.BFLY": 16,
+        "FMUL": 32,
+        "F2FP.BF16.F32.PACK_AB": 16,
+        "HMUL2.BF16_V2": 16,
+        "IMAD.X": 4,
+        "LEA.HI.X": 4,
+        "STG.E.128": 4,
+        "EXIT": 1,
+        "NANOSLEEP.SYNCS": 16,
+        "SYNCS.PHASECHK.TRANS64": 16
+      },
+      "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+      "waits": [
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        }
+      ]
+    },
+    {
+      "name": "dual64_plain_r10_s6",
+      "include_root": "/gxl-workspace/humming_overlap_followup_20261206/dual64_plain/include",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          64,
+          128,
+          128
+        ],
+        "warp_shape": [
+          64,
+          16,
+          128
+        ],
+        "num_stages": 6,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "register_usage_level": 10,
+      "cubin": "/gxl-workspace/humming_overlap_followup_20261206/artifacts/dual64_plain_r10_s6.cubin",
+      "cubin_sha256": "11a836ca02b76f773b472ca6324a24c089938e4d63c68a7827dfc002f53d4ae4",
+      "threads": 384,
+      "producer_registers": 40,
+      "consumer_registers": 232,
+      "shared_memory": 125952,
+      "opcode_counts": {
+        "LDC": 1,
+        "ULDC.U8": 1,
+        "S2R": 1,
+        "UPRMT": 1,
+        "BSSY": 21,
+        "ULDC.64": 6,
+        "ISETP.NE.AND": 88,
+        "BRA": 204,
+        "S2UR": 4,
+        "UMOV": 319,
+        "IMAD.SHL.U32": 15,
+        "VIADD": 60,
+        "LDC.64": 3,
+        "ISETP.GE.U32.AND": 27,
+        "ULEA": 35,
+        "UIADD3": 304,
+        "IMAD.WIDE.U32": 4,
+        "LEA": 34,
+        "LDS": 84,
+        "LDGSTS.E.LTC256B": 4,
+        "BSYNC": 21,
+        "LDGDEPBAR": 1,
+        "ISETP.GT.U32.AND": 23,
+        "DEPBAR.LE": 1,
+        "BAR.SYNC.DEFER_BLOCKING": 16,
+        "WARPSYNC.ALL": 5,
+        "NOP": 21,
+        "IMAD.IADD": 60,
+        "SHF.R.U32.HI": 785,
+        "STS": 33,
+        "LEA.HI": 18,
+        "REDUX.SUM": 1,
+        "IMAD.U32": 151,
+        "PLOP3.LUT": 124,
+        "VOTEU.ALL": 4,
+        "IADD3": 13,
+        "SEL": 141,
+        "R2UR": 5,
+        "USHF.L.U32": 71,
+        "BRA.U.ANY": 27,
+        "R2UR.OR": 2,
+        "FENCE.VIEW.ASYNC.S": 2,
+        "SYNCS.EXCH.64": 2,
+        "USETMAXREG.DEALLOC.CTAPOOL": 1,
+        "ISETP.LE.U32.AND": 4,
+        "LOP3.LUT": 1061,
+        "IMAD.MOV.U32": 64,
+        "ULDC": 2,
+        "USHF.R.U32.HI": 65,
+        "SHFL.UP": 20,
+        "VOTEU.ANY": 2,
+        "SHFL.IDX": 7,
+        "UBREV": 1,
+        "UFLO.U32.SH": 1,
+        "ULOP3.LUT": 75,
+        "UIADD3.X": 27,
+        "UTMAPF.L2.2D": 1,
+        "UTMAPF.L2.3D": 2,
+        "SYNCS.PHASECHK.TRANS64.TRYWAIT": 80,
+        "UIMAD": 116,
+        "ELECT": 24,
+        "UTMALDG.2D": 8,
+        "UTMALDG.3D": 16,
+        "SYNCS.ARRIVE.TRANS64": 8,
+        "UISETP.NE.AND": 103,
+        "USEL": 111,
+        "ISETP.GT.U32.OR": 1,
+        "USETMAXREG.TRY_ALLOC.CTAPOOL": 1,
+        "CS2R": 1,
+        "ULEA.HI": 1,
+        "VOTE.ANY": 2,
+        "BREV": 1,
+        "FLO.U32.SH": 1,
+        "LDG.E": 1,
+        "IMAD": 519,
+        "VIMNMX.U32": 1,
+        "LDS.128": 68,
+        "WARPGROUP.ARRIVE": 32,
+        "QGMMA.64x64x32.F32.E4M3.E4M3": 128,
+        "UIMAD.WIDE.U32": 31,
+        "WARPGROUP.DEPBAR.LE": 32,
+        "UISETP.GT.U32.AND": 32,
+        "SYNCS.ARRIVE.TRANS64.A1T0": 32,
+        "PRMT": 32,
+        "FFMA": 1024,
+        "VIADDMNMX.U32": 1,
+        "SHFL.BFLY": 16,
+        "FMUL": 32,
+        "F2FP.BF16.F32.PACK_AB": 16,
+        "HMUL2.BF16_V2": 16,
+        "IMAD.X": 4,
+        "LEA.HI.X": 4,
+        "STG.E.128": 4,
+        "EXIT": 1,
+        "NANOSLEEP.SYNCS": 40,
+        "SYNCS.PHASECHK.TRANS64": 40
+      },
+      "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+      "waits": [
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        }
+      ]
+    },
+    {
+      "name": "single64_s8",
+      "include_root": "/gxl-workspace/humming_overlap_followup_20261206/single64/include",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          64,
+          128,
+          128
+        ],
+        "warp_shape": [
+          64,
+          16,
+          128
+        ],
+        "num_stages": 8,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "cubin": "/gxl-workspace/humming_overlap_followup_20261206/artifacts/single64_s8.cubin",
+      "cubin_sha256": "3373bdbdc9fb26d23dc2874a9771c59dbc1d3b7b47f58f9160ea8aaee7e486c3",
+      "threads": 384,
+      "producer_registers": 40,
+      "consumer_registers": 232,
+      "shared_memory": 160768,
+      "opcode_counts": {
+        "LDC": 1,
+        "ULDC.U8": 1,
+        "S2R": 1,
+        "UPRMT": 1,
+        "BSSY": 17,
+        "ULDC.64": 6,
+        "ISETP.NE.AND": 26,
+        "BRA": 91,
+        "S2UR": 4,
+        "UMOV": 113,
+        "IMAD.SHL.U32": 15,
+        "VIADD": 56,
+        "LDC.64": 3,
+        "ISETP.GE.U32.AND": 25,
+        "ULEA": 25,
+        "UIADD3": 134,
+        "IMAD.WIDE.U32": 4,
+        "LEA": 36,
+        "LDS": 61,
+        "LDGSTS.E.LTC256B": 4,
+        "BSYNC": 17,
+        "LDGDEPBAR": 1,
+        "ISETP.GT.U32.AND": 24,
+        "DEPBAR.LE": 1,
+        "BAR.SYNC.DEFER_BLOCKING": 14,
+        "WARPSYNC.ALL": 5,
+        "NOP": 22,
+        "IMAD.IADD": 63,
+        "SHF.R.U32.HI": 206,
+        "STS": 33,
+        "LEA.HI": 18,
+        "REDUX.SUM": 1,
+        "IMAD.U32": 45,
+        "PLOP3.LUT": 74,
+        "VOTEU.ALL": 4,
+        "IADD3": 11,
+        "SEL": 79,
+        "R2UR": 6,
+        "USHF.L.U32": 9,
+        "BRA.U.ANY": 21,
+        "R2UR.OR": 2,
+        "FENCE.VIEW.ASYNC.S": 2,
+        "SYNCS.EXCH.64": 2,
+        "USETMAXREG.DEALLOC.CTAPOOL": 1,
+        "ISETP.LE.U32.AND": 4,
+        "LOP3.LUT": 288,
+        "CS2R": 16,
+        "IMAD.MOV.U32": 47,
+        "ULDC": 2,
+        "USHF.R.U32.HI": 10,
+        "SHFL.UP": 20,
+        "VOTE.ANY": 4,
+        "SHFL.IDX": 7,
+        "BREV": 2,
+        "FLO.U32.SH": 2,
+        "ULOP3.LUT": 17,
+        "UIADD3.X": 21,
+        "UTMAPF.L2.2D": 1,
+        "UTMAPF.L2.3D": 2,
+        "SYNCS.PHASECHK.TRANS64.TRYWAIT": 30,
+        "UIMAD": 15,
+        "ELECT": 18,
+        "UTMALDG.2D": 6,
+        "UTMALDG.3D": 12,
+        "SYNCS.ARRIVE.TRANS64": 6,
+        "UISETP.NE.AND": 6,
+        "USEL": 12,
+        "USETMAXREG.TRY_ALLOC.CTAPOOL": 1,
+        "IMAD": 137,
+        "ULEA.HI": 1,
+        "LDG.E": 1,
+        "VIMNMX.U32": 1,
+        "VIADDMNMX.U32": 1,
+        "LDS.128": 22,
+        "WARPGROUP.ARRIVE": 40,
+        "QGMMA.64x64x32.F32.E4M3.E4M3": 32,
+        "WARPGROUP.DEPBAR.LE": 8,
+        "FFMA": 256,
+        "PRMT": 8,
+        "SYNCS.ARRIVE.TRANS64.A1T0": 8,
+        "SHFL.BFLY": 16,
+        "FMUL": 32,
+        "F2FP.BF16.F32.PACK_AB": 16,
+        "HMUL2.BF16_V2": 16,
+        "IMAD.X": 4,
+        "LEA.HI.X": 4,
+        "STG.E.128": 4,
+        "EXIT": 1,
+        "NANOSLEEP.SYNCS": 15,
+        "SYNCS.PHASECHK.TRANS64": 15
+      },
+      "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+      "waits": [
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        }
+      ]
+    },
+    {
+      "name": "dual64_plain_r10_s8",
+      "include_root": "/gxl-workspace/humming_overlap_followup_20261206/dual64_plain/include",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          64,
+          128,
+          128
+        ],
+        "warp_shape": [
+          64,
+          16,
+          128
+        ],
+        "num_stages": 8,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "register_usage_level": 10,
+      "cubin": "/gxl-workspace/humming_overlap_followup_20261206/artifacts/dual64_plain_r10_s8.cubin",
+      "cubin_sha256": "0450697e1fffb901caeef295bd18389a58a939a3474ccd432033807df1d8560a",
+      "threads": 384,
+      "producer_registers": 40,
+      "consumer_registers": 232,
+      "shared_memory": 160768,
+      "opcode_counts": {
+        "LDC": 3,
+        "LDC.U8": 1,
+        "S2R": 6,
+        "ULDC.64": 1,
+        "BSSY": 17,
+        "PRMT": 33,
+        "ISETP.NE.AND": 28,
+        "BRA": 158,
+        "LDC.64": 8,
+        "MOV": 3,
+        "VIADD": 134,
+        "IMAD.SHL.U32": 17,
+        "ISETP.GE.U32.AND": 29,
+        "LEA": 7,
+        "IMAD.WIDE.U32": 4,
+        "IMAD.U32": 148,
+        "IMAD.IADD": 68,
+        "LDS": 84,
+        "LDGSTS.E.LTC256B": 4,
+        "IMAD": 563,
+        "BSYNC": 17,
+        "LDGDEPBAR": 1,
+        "ISETP.GT.U32.AND": 23,
+        "DEPBAR.LE": 1,
+        "BAR.SYNC.DEFER_BLOCKING": 14,
+        "WARPSYNC.ALL": 5,
+        "NOP": 23,
+        "STS": 33,
+        "SHF.R.U32.HI": 792,
+        "LEA.HI": 19,
+        "REDUX.SUM": 1,
+        "PLOP3.LUT": 74,
+        "VOTEU.ALL": 4,
+        "IADD3": 32,
+        "SEL": 88,
+        "R2UR": 251,
+        "UIADD3": 29,
+        "USHF.L.U32": 6,
+        "BRA.U.ANY": 21,
+        "R2UR.OR": 2,
+        "FENCE.VIEW.ASYNC.S": 2,
+        "SYNCS.EXCH.64": 2,
+        "UMOV": 95,
+        "USETMAXREG.DEALLOC.CTAPOOL": 1,
+        "LOP3.LUT": 1071,
+        "IMAD.MOV.U32": 66,
+        "SHFL.UP": 20,
+        "VOTE.ANY": 4,
+        "SHFL.IDX": 7,
+        "BREV": 2,
+        "FLO.U32.SH": 2,
+        "ULOP3.LUT": 2,
+        "ULEA": 1,
+        "IMAD.X": 25,
+        "UTMAPF.L2.2D": 1,
+        "UTMAPF.L2.3D": 2,
+        "SYNCS.PHASECHK.TRANS64.TRYWAIT": 76,
+        "UIMAD": 6,
+        "ELECT": 18,
+        "UTMALDG.2D": 6,
+        "UTMALDG.3D": 12,
+        "SYNCS.ARRIVE.TRANS64": 6,
+        "USETMAXREG.TRY_ALLOC.CTAPOOL": 1,
+        "LDG.E": 1,
+        "LDS.128": 68,
+        "WARPGROUP.ARRIVE": 32,
+        "QGMMA.64x64x32.F32.E4M3.E4M3": 128,
+        "WARPGROUP.DEPBAR.LE": 32,
+        "SYNCS.ARRIVE.TRANS64.A1T0": 32,
+        "FFMA": 1024,
+        "VIADDMNMX.U32": 1,
+        "VIMNMX.U32": 1,
+        "SHFL.BFLY": 16,
+        "FMUL": 32,
+        "F2FP.BF16.F32.PACK_AB": 16,
+        "HMUL2.BF16_V2": 16,
+        "LEA.HI.X": 4,
+        "STG.E.128": 4,
+        "EXIT": 1,
+        "NANOSLEEP.SYNCS": 38,
+        "SYNCS.PHASECHK.TRANS64": 38
+      },
+      "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+      "waits": [
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        }
+      ]
+    },
+    {
+      "name": "single64_s10",
+      "include_root": "/gxl-workspace/humming_overlap_followup_20261206/single64/include",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          64,
+          128,
+          128
+        ],
+        "warp_shape": [
+          64,
+          16,
+          128
+        ],
+        "num_stages": 10,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "cubin": "/gxl-workspace/humming_overlap_followup_20261206/artifacts/single64_s10.cubin",
+      "cubin_sha256": "3f2010dbabbbeab57c2f861f806635d447a5c5e58871e8e0a6875479ad16a3fa",
+      "threads": 384,
+      "producer_registers": 40,
+      "consumer_registers": 232,
+      "shared_memory": 195584,
+      "opcode_counts": {
+        "LDC": 1,
+        "ULDC.U8": 1,
+        "S2R": 1,
+        "UPRMT": 1,
+        "BSSY": 17,
+        "ULDC.64": 6,
+        "ISETP.NE.AND": 46,
+        "BRA": 111,
+        "S2UR": 4,
+        "UMOV": 145,
+        "IMAD.SHL.U32": 15,
+        "VIADD": 56,
+        "LDC.64": 3,
+        "ISETP.GE.U32.AND": 25,
+        "ULEA": 25,
+        "UIADD3": 158,
+        "IMAD.WIDE.U32": 4,
+        "LEA": 35,
+        "LDS": 64,
+        "LDGSTS.E.LTC256B": 4,
+        "BSYNC": 17,
+        "LDGDEPBAR": 1,
+        "ISETP.GT.U32.AND": 23,
+        "DEPBAR.LE": 1,
+        "BAR.SYNC.DEFER_BLOCKING": 14,
+        "WARPSYNC.ALL": 5,
+        "NOP": 17,
+        "IMAD.IADD": 63,
+        "SHF.R.U32.HI": 302,
+        "STS": 33,
+        "LEA.HI": 18,
+        "REDUX.SUM": 1,
+        "IMAD.U32": 65,
+        "PLOP3.LUT": 86,
+        "VOTEU.ALL": 4,
+        "IADD3": 11,
+        "SEL": 99,
+        "R2UR": 6,
+        "USHF.L.U32": 33,
+        "BRA.U.ANY": 21,
+        "R2UR.OR": 2,
+        "FENCE.VIEW.ASYNC.S": 2,
+        "SYNCS.EXCH.64": 2,
+        "USETMAXREG.DEALLOC.CTAPOOL": 1,
+        "ISETP.LE.U32.AND": 4,
+        "LOP3.LUT": 415,
+        "IMAD.MOV.U32": 41,
+        "ULDC": 2,
+        "USHF.R.U32.HI": 14,
+        "SHFL.UP": 20,
+        "VOTE.ANY": 4,
+        "SHFL.IDX": 7,
+        "BREV": 2,
+        "FLO.U32.SH": 2,
+        "ULOP3.LUT": 33,
+        "UIADD3.X": 21,
+        "UTMAPF.L2.2D": 1,
+        "UTMAPF.L2.3D": 2,
+        "SYNCS.PHASECHK.TRANS64.TRYWAIT": 36,
+        "UIMAD": 39,
+        "ELECT": 18,
+        "UTMALDG.2D": 6,
+        "UTMALDG.3D": 12,
+        "SYNCS.ARRIVE.TRANS64": 6,
+        "UISETP.NE.AND": 52,
+        "USEL": 58,
+        "ISETP.GT.U32.OR": 1,
+        "USETMAXREG.TRY_ALLOC.CTAPOOL": 1,
+        "IMAD": 201,
+        "ULEA.HI": 1,
+        "LDG.E": 1,
+        "VIMNMX.U32": 1,
+        "CS2R": 16,
+        "VIADDMNMX.U32": 1,
+        "LDS.128": 28,
+        "WARPGROUP.ARRIVE": 60,
+        "QGMMA.64x64x32.F32.E4M3.E4M3": 48,
+        "PRMT": 12,
+        "WARPGROUP.DEPBAR.LE": 12,
+        "FFMA": 384,
+        "UISETP.GT.U32.AND": 12,
+        "SYNCS.ARRIVE.TRANS64.A1T0": 12,
+        "SHFL.BFLY": 16,
+        "FMUL": 32,
+        "F2FP.BF16.F32.PACK_AB": 16,
+        "HMUL2.BF16_V2": 16,
+        "IMAD.X": 4,
+        "LEA.HI.X": 4,
+        "STG.E.128": 4,
+        "EXIT": 1,
+        "NANOSLEEP.SYNCS": 18,
+        "SYNCS.PHASECHK.TRANS64": 18
+      },
+      "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+      "waits": [
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        }
+      ]
+    },
+    {
+      "name": "dual64_plain_r10_s10",
+      "include_root": "/gxl-workspace/humming_overlap_followup_20261206/dual64_plain/include",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          64,
+          128,
+          128
+        ],
+        "warp_shape": [
+          64,
+          16,
+          128
+        ],
+        "num_stages": 10,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "register_usage_level": 10,
+      "cubin": "/gxl-workspace/humming_overlap_followup_20261206/artifacts/dual64_plain_r10_s10.cubin",
+      "cubin_sha256": "0f263461659ddcf0071f65d096b940c65741785317466b1749f341a9a04567e3",
+      "threads": 384,
+      "producer_registers": 40,
+      "consumer_registers": 232,
+      "shared_memory": 195584,
+      "opcode_counts": {
+        "LDC": 1,
+        "ULDC.U8": 1,
+        "S2R": 1,
+        "UPRMT": 1,
+        "BSSY": 17,
+        "ULDC.64": 6,
+        "ISETP.NE.AND": 84,
+        "BRA": 190,
+        "S2UR": 4,
+        "UMOV": 306,
+        "IMAD.SHL.U32": 15,
+        "VIADD": 57,
+        "LDC.64": 3,
+        "ISETP.GE.U32.AND": 25,
+        "ULEA": 26,
+        "UIADD3": 278,
+        "IMAD.WIDE.U32": 4,
+        "LEA": 35,
+        "LDS": 84,
+        "LDGSTS.E.LTC256B": 4,
+        "BSYNC": 17,
+        "LDGDEPBAR": 1,
+        "ISETP.GT.U32.AND": 23,
+        "DEPBAR.LE": 1,
+        "BAR.SYNC.DEFER_BLOCKING": 14,
+        "WARPSYNC.ALL": 5,
+        "NOP": 17,
+        "IMAD.IADD": 63,
+        "SHF.R.U32.HI": 785,
+        "STS": 33,
+        "LEA.HI": 18,
+        "REDUX.SUM": 1,
+        "IMAD.U32": 146,
+        "PLOP3.LUT": 106,
+        "VOTEU.ALL": 4,
+        "IADD3": 11,
+        "SEL": 139,
+        "R2UR": 6,
+        "USHF.L.U32": 71,
+        "BRA.U.ANY": 21,
+        "R2UR.OR": 2,
+        "FENCE.VIEW.ASYNC.S": 2,
+        "SYNCS.EXCH.64": 2,
+        "USETMAXREG.DEALLOC.CTAPOOL": 1,
+        "ISETP.LE.U32.AND": 4,
+        "LOP3.LUT": 1061,
+        "IMAD.MOV.U32": 59,
+        "ULDC": 2,
+        "USHF.R.U32.HI": 65,
+        "SHFL.UP": 20,
+        "VOTE.ANY": 4,
+        "SHFL.IDX": 7,
+        "BREV": 2,
+        "FLO.U32.SH": 2,
+        "ULOP3.LUT": 73,
+        "UIADD3.X": 21,
+        "UTMAPF.L2.2D": 1,
+        "UTMAPF.L2.3D": 2,
+        "SYNCS.PHASECHK.TRANS64.TRYWAIT": 76,
+        "UIMAD": 110,
+        "ELECT": 18,
+        "UTMALDG.2D": 6,
+        "UTMALDG.3D": 12,
+        "SYNCS.ARRIVE.TRANS64": 6,
+        "UISETP.NE.AND": 101,
+        "USEL": 107,
+        "ISETP.GT.U32.OR": 1,
+        "USETMAXREG.TRY_ALLOC.CTAPOOL": 1,
+        "CS2R": 1,
+        "ULEA.HI": 1,
+        "LDG.E": 1,
+        "IMAD": 519,
+        "VIMNMX.U32": 1,
+        "LDS.128": 68,
+        "WARPGROUP.ARRIVE": 32,
+        "QGMMA.64x64x32.F32.E4M3.E4M3": 128,
+        "UIMAD.WIDE.U32": 31,
+        "WARPGROUP.DEPBAR.LE": 32,
+        "UISETP.GT.U32.AND": 32,
+        "SYNCS.ARRIVE.TRANS64.A1T0": 32,
+        "PRMT": 32,
+        "FFMA": 1024,
+        "VIADDMNMX.U32": 1,
+        "SHFL.BFLY": 16,
+        "FMUL": 32,
+        "F2FP.BF16.F32.PACK_AB": 16,
+        "HMUL2.BF16_V2": 16,
+        "IMAD.X": 4,
+        "LEA.HI.X": 4,
+        "STG.E.128": 4,
+        "EXIT": 1,
+        "NANOSLEEP.SYNCS": 38,
+        "SYNCS.PHASECHK.TRANS64": 38
+      },
+      "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+      "waits": [
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        }
+      ]
+    },
+    {
+      "name": "single64_s12",
+      "include_root": "/gxl-workspace/humming_overlap_followup_20261206/single64/include",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          64,
+          128,
+          128
+        ],
+        "warp_shape": [
+          64,
+          16,
+          128
+        ],
+        "num_stages": 12,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "cubin": "/gxl-workspace/humming_overlap_followup_20261206/artifacts/single64_s12.cubin",
+      "cubin_sha256": "790cab1622e53f17f1aa3096a704196817487e5319ec6f12a1ef8ba7a0adaad1",
+      "threads": 384,
+      "producer_registers": 40,
+      "consumer_registers": 232,
+      "shared_memory": 230400,
+      "opcode_counts": {
+        "LDC": 1,
+        "ULDC.U8": 1,
+        "S2R": 1,
+        "UPRMT": 1,
+        "BSSY": 15,
+        "ULDC.64": 6,
+        "ISETP.NE.AND": 59,
+        "BRA": 145,
+        "S2UR": 4,
+        "UMOV": 232,
+        "IMAD.SHL.U32": 15,
+        "VIADD": 54,
+        "LDC.64": 3,
+        "ISETP.GE.U32.AND": 24,
+        "ULEA": 21,
+        "UIADD3": 212,
+        "IMAD.WIDE.U32": 4,
+        "LEA": 35,
+        "LDS": 72,
+        "LDGSTS.E.LTC256B": 4,
+        "BSYNC": 15,
+        "LDGDEPBAR": 1,
+        "ISETP.GT.U32.AND": 23,
+        "DEPBAR.LE": 1,
+        "BAR.SYNC.DEFER_BLOCKING": 13,
+        "WARPSYNC.ALL": 5,
+        "NOP": 22,
+        "IMAD.IADD": 63,
+        "SHF.R.U32.HI": 501,
+        "STS": 33,
+        "LEA.HI": 18,
+        "REDUX.SUM": 1,
+        "IMAD.U32": 95,
+        "PLOP3.LUT": 95,
+        "VOTEU.ALL": 4,
+        "IADD3": 10,
+        "SEL": 114,
+        "R2UR": 6,
+        "USHF.L.U32": 49,
+        "BRA.U.ANY": 18,
+        "R2UR.OR": 2,
+        "FENCE.VIEW.ASYNC.S": 2,
+        "SYNCS.EXCH.64": 2,
+        "USETMAXREG.DEALLOC.CTAPOOL": 1,
+        "ISETP.LE.U32.AND": 4,
+        "LOP3.LUT": 683,
+        "IMAD.MOV.U32": 47,
+        "ULDC": 2,
+        "USHF.R.U32.HI": 22,
+        "SHFL.UP": 20,
+        "VOTE.ANY": 4,
+        "SHFL.IDX": 7,
+        "BREV": 2,
+        "FLO.U32.SH": 2,
+        "ULOP3.LUT": 48,
+        "UIADD3.X": 18,
+        "UTMAPF.L2.2D": 1,
+        "UTMAPF.L2.3D": 2,
+        "SYNCS.PHASECHK.TRANS64.TRYWAIT": 50,
+        "UIMAD": 70,
+        "ELECT": 15,
+        "UTMALDG.2D": 5,
+        "UTMALDG.3D": 10,
+        "SYNCS.ARRIVE.TRANS64": 5,
+        "UISETP.NE.AND": 92,
+        "USEL": 97,
+        "ISETP.GT.U32.OR": 1,
+        "USETMAXREG.TRY_ALLOC.CTAPOOL": 1,
+        "IMAD": 329,
+        "ULEA.HI": 1,
+        "LDG.E": 1,
+        "VIMNMX.U32": 1,
+        "CS2R": 15,
+        "VIADDMNMX.U32": 1,
+        "LDS.128": 44,
+        "WARPGROUP.ARRIVE": 100,
+        "QGMMA.64x64x32.F32.E4M3.E4M3": 80,
+        "PRMT": 20,
+        "WARPGROUP.DEPBAR.LE": 20,
+        "FFMA": 640,
+        "UISETP.GT.U32.AND": 29,
+        "SYNCS.ARRIVE.TRANS64.A1T0": 20,
+        "UISETP.GE.U32.AND": 1,
+        "SHFL.BFLY": 16,
+        "FMUL": 32,
+        "F2FP.BF16.F32.PACK_AB": 16,
+        "HMUL2.BF16_V2": 16,
+        "IMAD.X": 4,
+        "LEA.HI.X": 4,
+        "STG.E.128": 4,
+        "EXIT": 1,
+        "NANOSLEEP.SYNCS": 25,
+        "SYNCS.PHASECHK.TRANS64": 25
+      },
+      "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+      "waits": [
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        }
+      ]
+    },
+    {
+      "name": "dual64_plain_r10_s12",
+      "include_root": "/gxl-workspace/humming_overlap_followup_20261206/dual64_plain/include",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          64,
+          128,
+          128
+        ],
+        "warp_shape": [
+          64,
+          16,
+          128
+        ],
+        "num_stages": 12,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "register_usage_level": 10,
+      "cubin": "/gxl-workspace/humming_overlap_followup_20261206/artifacts/dual64_plain_r10_s12.cubin",
+      "cubin_sha256": "1bedf0435cde2b09d769f5cbc07ec2c534e21ad85c6b57b9caae99c41f4b2e25",
+      "threads": 384,
+      "producer_registers": 40,
+      "consumer_registers": 232,
+      "shared_memory": 230400,
+      "opcode_counts": {
+        "LDC": 1,
+        "ULDC.U8": 1,
+        "S2R": 1,
+        "UPRMT": 1,
+        "BSSY": 15,
+        "ULDC.64": 6,
+        "ISETP.NE.AND": 82,
+        "BRA": 183,
+        "S2UR": 4,
+        "UMOV": 301,
+        "IMAD.SHL.U32": 15,
+        "VIADD": 56,
+        "LDC.64": 3,
+        "ISETP.GE.U32.AND": 24,
+        "ULEA": 22,
+        "UIADD3": 265,
+        "IMAD.WIDE.U32": 4,
+        "LEA": 35,
+        "LDS": 84,
+        "LDGSTS.E.LTC256B": 4,
+        "BSYNC": 15,
+        "LDGDEPBAR": 1,
+        "ISETP.GT.U32.AND": 23,
+        "DEPBAR.LE": 1,
+        "BAR.SYNC.DEFER_BLOCKING": 13,
+        "WARPSYNC.ALL": 5,
+        "NOP": 23,
+        "IMAD.IADD": 63,
+        "SHF.R.U32.HI": 785,
+        "STS": 33,
+        "LEA.HI": 18,
+        "REDUX.SUM": 1,
+        "IMAD.U32": 144,
+        "PLOP3.LUT": 97,
+        "VOTEU.ALL": 4,
+        "IADD3": 10,
+        "SEL": 138,
+        "R2UR": 6,
+        "USHF.L.U32": 71,
+        "BRA.U.ANY": 18,
+        "R2UR.OR": 2,
+        "FENCE.VIEW.ASYNC.S": 2,
+        "SYNCS.EXCH.64": 2,
+        "USETMAXREG.DEALLOC.CTAPOOL": 1,
+        "ISETP.LE.U32.AND": 4,
+        "LOP3.LUT": 1061,
+        "IMAD.MOV.U32": 56,
+        "ULDC": 2,
+        "USHF.R.U32.HI": 65,
+        "SHFL.UP": 20,
+        "VOTE.ANY": 4,
+        "SHFL.IDX": 7,
+        "BREV": 2,
+        "FLO.U32.SH": 2,
+        "ULOP3.LUT": 72,
+        "UIADD3.X": 18,
+        "UTMAPF.L2.2D": 1,
+        "UTMAPF.L2.3D": 2,
+        "SYNCS.PHASECHK.TRANS64.TRYWAIT": 74,
+        "UIMAD": 107,
+        "ELECT": 15,
+        "UTMALDG.2D": 5,
+        "UTMALDG.3D": 10,
+        "SYNCS.ARRIVE.TRANS64": 5,
+        "UISETP.NE.AND": 100,
+        "USEL": 105,
+        "ISETP.GT.U32.OR": 1,
+        "USETMAXREG.TRY_ALLOC.CTAPOOL": 1,
+        "CS2R": 1,
+        "ULEA.HI": 1,
+        "LDG.E": 1,
+        "IMAD": 519,
+        "VIMNMX.U32": 1,
+        "LDS.128": 68,
+        "WARPGROUP.ARRIVE": 32,
+        "QGMMA.64x64x32.F32.E4M3.E4M3": 128,
+        "UIMAD.WIDE.U32": 31,
+        "WARPGROUP.DEPBAR.LE": 32,
+        "UISETP.GT.U32.AND": 32,
+        "SYNCS.ARRIVE.TRANS64.A1T0": 32,
+        "PRMT": 32,
+        "FFMA": 1024,
+        "VIADDMNMX.U32": 1,
+        "SHFL.BFLY": 16,
+        "FMUL": 32,
+        "F2FP.BF16.F32.PACK_AB": 16,
+        "HMUL2.BF16_V2": 16,
+        "IMAD.X": 4,
+        "LEA.HI.X": 4,
+        "STG.E.128": 4,
+        "EXIT": 1,
+        "NANOSLEEP.SYNCS": 37,
+        "SYNCS.PHASECHK.TRANS64": 37
+      },
+      "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+      "waits": [
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        }
+      ]
+    },
+    {
+      "name": "single64_s13",
+      "include_root": "/gxl-workspace/humming_overlap_followup_20261206/single64/include",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          64,
+          128,
+          128
+        ],
+        "warp_shape": [
+          64,
+          16,
+          128
+        ],
+        "num_stages": 13,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "cubin": "/gxl-workspace/humming_overlap_followup_20261206/artifacts/single64_s13.cubin",
+      "cubin_sha256": "205603516056e091162012cc18bdb303074c1c8572916853e00371523a5a829e",
+      "threads": 384,
+      "producer_registers": 40,
+      "consumer_registers": 232,
+      "shared_memory": 247808,
+      "opcode_counts": {
+        "LDC": 1,
+        "ULDC.U8": 1,
+        "S2R": 1,
+        "UPRMT": 1,
+        "BSSY": 15,
+        "ULDC.64": 6,
+        "ISETP.NE.AND": 56,
+        "BRA": 145,
+        "S2UR": 4,
+        "UMOV": 222,
+        "IMAD.SHL.U32": 15,
+        "VIADD": 56,
+        "LDC.64": 3,
+        "ISETP.GE.U32.AND": 24,
+        "ULEA": 21,
+        "UIADD3": 214,
+        "IMAD.WIDE.U32": 4,
+        "LEA": 35,
+        "LDS": 71,
+        "LDGSTS.E.LTC256B": 4,
+        "BSYNC": 15,
+        "LDGDEPBAR": 1,
+        "ISETP.GT.U32.AND": 23,
+        "DEPBAR.LE": 1,
+        "BAR.SYNC.DEFER_BLOCKING": 13,
+        "WARPSYNC.ALL": 5,
+        "NOP": 21,
+        "IMAD.IADD": 63,
+        "SHF.R.U32.HI": 477,
+        "STS": 33,
+        "LEA.HI": 18,
+        "REDUX.SUM": 1,
+        "IMAD.U32": 91,
+        "PLOP3.LUT": 98,
+        "VOTEU.ALL": 4,
+        "IADD3": 10,
+        "SEL": 112,
+        "R2UR": 6,
+        "USHF.L.U32": 47,
+        "BRA.U.ANY": 18,
+        "R2UR.OR": 2,
+        "FENCE.VIEW.ASYNC.S": 2,
+        "SYNCS.EXCH.64": 2,
+        "USETMAXREG.DEALLOC.CTAPOOL": 1,
+        "ISETP.LE.U32.AND": 4,
+        "LOP3.LUT": 652,
+        "IMAD.MOV.U32": 42,
+        "ULDC": 2,
+        "USHF.R.U32.HI": 21,
+        "SHFL.UP": 20,
+        "VOTE.ANY": 4,
+        "SHFL.IDX": 7,
+        "BREV": 2,
+        "FLO.U32.SH": 2,
+        "ULOP3.LUT": 46,
+        "UIADD3.X": 18,
+        "UTMAPF.L2.2D": 1,
+        "UTMAPF.L2.3D": 2,
+        "SYNCS.PHASECHK.TRANS64.TRYWAIT": 48,
+        "UIMAD": 76,
+        "ELECT": 15,
+        "UTMALDG.2D": 5,
+        "UTMALDG.3D": 10,
+        "SYNCS.ARRIVE.TRANS64": 5,
+        "UISETP.NE.AND": 92,
+        "USEL": 97,
+        "ISETP.GT.U32.OR": 1,
+        "USETMAXREG.TRY_ALLOC.CTAPOOL": 1,
+        "CS2R": 17,
+        "ULEA.HI": 1,
+        "LDG.E": 1,
+        "IMAD": 311,
+        "VIMNMX.U32": 1,
+        "VIADDMNMX.U32": 1,
+        "LDS.128": 42,
+        "WARPGROUP.ARRIVE": 95,
+        "UISETP.GT.U32.AND": 32,
+        "QGMMA.64x64x32.F32.E4M3.E4M3": 76,
+        "WARPGROUP.DEPBAR.LE": 19,
+        "PRMT": 19,
+        "FFMA": 608,
+        "SYNCS.ARRIVE.TRANS64.A1T0": 19,
+        "UISETP.GE.U32.AND": 1,
+        "SHFL.BFLY": 16,
+        "FMUL": 32,
+        "F2FP.BF16.F32.PACK_AB": 16,
+        "HMUL2.BF16_V2": 16,
+        "IMAD.X": 4,
+        "LEA.HI.X": 4,
+        "STG.E.128": 4,
+        "EXIT": 1,
+        "NANOSLEEP.SYNCS": 24,
+        "SYNCS.PHASECHK.TRANS64": 24
+      },
+      "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+      "waits": [
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        }
+      ]
+    },
+    {
+      "name": "dual64_plain_r10_s13",
+      "include_root": "/gxl-workspace/humming_overlap_followup_20261206/dual64_plain/include",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          64,
+          128,
+          128
+        ],
+        "warp_shape": [
+          64,
+          16,
+          128
+        ],
+        "num_stages": 13,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "register_usage_level": 10,
+      "cubin": "/gxl-workspace/humming_overlap_followup_20261206/artifacts/dual64_plain_r10_s13.cubin",
+      "cubin_sha256": "c490cd7b0fd95845e2167d00df22e081eb9d0c08de76e5b0feaa58eede8c247d",
+      "threads": 384,
+      "producer_registers": 40,
+      "consumer_registers": 232,
+      "shared_memory": 247808,
+      "opcode_counts": {
+        "LDC": 1,
+        "ULDC.U8": 1,
+        "S2R": 1,
+        "UPRMT": 1,
+        "BSSY": 15,
+        "ULDC.64": 6,
+        "ISETP.NE.AND": 82,
+        "BRA": 183,
+        "S2UR": 4,
+        "UMOV": 301,
+        "IMAD.SHL.U32": 15,
+        "VIADD": 56,
+        "LDC.64": 3,
+        "ISETP.GE.U32.AND": 24,
+        "ULEA": 22,
+        "UIADD3": 265,
+        "IMAD.WIDE.U32": 4,
+        "LEA": 35,
+        "LDS": 84,
+        "LDGSTS.E.LTC256B": 4,
+        "BSYNC": 15,
+        "LDGDEPBAR": 1,
+        "ISETP.GT.U32.AND": 23,
+        "DEPBAR.LE": 1,
+        "BAR.SYNC.DEFER_BLOCKING": 13,
+        "WARPSYNC.ALL": 5,
+        "NOP": 23,
+        "IMAD.IADD": 63,
+        "SHF.R.U32.HI": 785,
+        "STS": 33,
+        "LEA.HI": 18,
+        "REDUX.SUM": 1,
+        "IMAD.U32": 144,
+        "PLOP3.LUT": 97,
+        "VOTEU.ALL": 4,
+        "IADD3": 10,
+        "SEL": 138,
+        "R2UR": 6,
+        "USHF.L.U32": 71,
+        "BRA.U.ANY": 18,
+        "R2UR.OR": 2,
+        "FENCE.VIEW.ASYNC.S": 2,
+        "SYNCS.EXCH.64": 2,
+        "USETMAXREG.DEALLOC.CTAPOOL": 1,
+        "ISETP.LE.U32.AND": 4,
+        "LOP3.LUT": 1061,
+        "IMAD.MOV.U32": 56,
+        "ULDC": 2,
+        "USHF.R.U32.HI": 65,
+        "SHFL.UP": 20,
+        "VOTE.ANY": 4,
+        "SHFL.IDX": 7,
+        "BREV": 2,
+        "FLO.U32.SH": 2,
+        "ULOP3.LUT": 72,
+        "UIADD3.X": 18,
+        "UTMAPF.L2.2D": 1,
+        "UTMAPF.L2.3D": 2,
+        "SYNCS.PHASECHK.TRANS64.TRYWAIT": 74,
+        "UIMAD": 107,
+        "ELECT": 15,
+        "UTMALDG.2D": 5,
+        "UTMALDG.3D": 10,
+        "SYNCS.ARRIVE.TRANS64": 5,
+        "UISETP.NE.AND": 100,
+        "USEL": 105,
+        "ISETP.GT.U32.OR": 1,
+        "USETMAXREG.TRY_ALLOC.CTAPOOL": 1,
+        "CS2R": 1,
+        "ULEA.HI": 1,
+        "LDG.E": 1,
+        "IMAD": 519,
+        "VIMNMX.U32": 1,
+        "LDS.128": 68,
+        "WARPGROUP.ARRIVE": 32,
+        "QGMMA.64x64x32.F32.E4M3.E4M3": 128,
+        "UIMAD.WIDE.U32": 31,
+        "WARPGROUP.DEPBAR.LE": 32,
+        "UISETP.GT.U32.AND": 32,
+        "SYNCS.ARRIVE.TRANS64.A1T0": 32,
+        "PRMT": 32,
+        "FFMA": 1024,
+        "VIADDMNMX.U32": 1,
+        "SHFL.BFLY": 16,
+        "FMUL": 32,
+        "F2FP.BF16.F32.PACK_AB": 16,
+        "HMUL2.BF16_V2": 16,
+        "IMAD.X": 4,
+        "LEA.HI.X": 4,
+        "STG.E.128": 4,
+        "EXIT": 1,
+        "NANOSLEEP.SYNCS": 37,
+        "SYNCS.PHASECHK.TRANS64": 37
+      },
+      "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+      "waits": [
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x1"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        }
+      ]
+    }
+  ]
+}

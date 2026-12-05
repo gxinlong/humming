@@ -1,0 +1,141 @@
+[
+  {
+    "tag": "depth_check_seed_20261204",
+    "command": [
+      "/opt/sglang-cu130/bin/python",
+      "-u",
+      "/gxl-workspace/humming_overlap_followup_20261206/harness/bench_stage.py",
+      "--configs",
+      "/gxl-workspace/humming_overlap_followup_20261206/harness/depth_correctness.json",
+      "--seed",
+      "20261204",
+      "--require-bitwise",
+      "--smoke",
+      "--output",
+      "/gxl-workspace/humming_overlap_followup_20261206/results/depth_check_seed_20261204.json"
+    ],
+    "returncode": 0
+  },
+  {
+    "tag": "depth_check_seed_20261205",
+    "command": [
+      "/opt/sglang-cu130/bin/python",
+      "-u",
+      "/gxl-workspace/humming_overlap_followup_20261206/harness/bench_stage.py",
+      "--configs",
+      "/gxl-workspace/humming_overlap_followup_20261206/harness/depth_correctness.json",
+      "--seed",
+      "20261205",
+      "--require-bitwise",
+      "--smoke",
+      "--output",
+      "/gxl-workspace/humming_overlap_followup_20261206/results/depth_check_seed_20261205.json"
+    ],
+    "returncode": 0
+  },
+  {
+    "tag": "depth_check_boundary",
+    "command": [
+      "/opt/sglang-cu130/bin/python",
+      "-u",
+      "/gxl-workspace/humming_overlap_followup_20261206/harness/bench_stage.py",
+      "--configs",
+      "/gxl-workspace/humming_overlap_followup_20261206/harness/depth_correctness.json",
+      "--seed",
+      "20261205",
+      "--require-bitwise",
+      "--smoke",
+      "--output",
+      "/gxl-workspace/humming_overlap_followup_20261206/results/depth_check_boundary.json",
+      "--fixture",
+      "/gxl-workspace/humming_fixedtile_20261205/harness/fixture_boundaries.json"
+    ],
+    "returncode": 0
+  },
+  {
+    "tag": "depth_check_memcheck",
+    "command": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "memcheck",
+      "--error-exitcode",
+      "99",
+      "--kernel-name",
+      "kns=humming",
+      "/opt/sglang-cu130/bin/python",
+      "-u",
+      "/gxl-workspace/humming_overlap_followup_20261206/harness/bench_stage.py",
+      "--configs",
+      "/gxl-workspace/humming_overlap_followup_20261206/harness/depth_correctness.json",
+      "--require-bitwise",
+      "--smoke",
+      "--fixture",
+      "/gxl-workspace/humming_fixedtile_20261205/harness/fixture_boundaries.json",
+      "--output",
+      "/gxl-workspace/humming_overlap_followup_20261206/results/depth_check_memcheck.json"
+    ],
+    "returncode": 0
+  },
+  {
+    "tag": "depth_check_synccheck",
+    "command": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "synccheck",
+      "--error-exitcode",
+      "99",
+      "--kernel-name",
+      "kns=humming",
+      "--num-cuda-barriers",
+      "1024",
+      "/opt/sglang-cu130/bin/python",
+      "-u",
+      "/gxl-workspace/humming_overlap_followup_20261206/harness/bench_stage.py",
+      "--configs",
+      "/gxl-workspace/humming_overlap_followup_20261206/harness/depth_correctness.json",
+      "--require-bitwise",
+      "--smoke",
+      "--fixture",
+      "/gxl-workspace/humming_fixedtile_20261205/harness/fixture_boundaries.json",
+      "--output",
+      "/gxl-workspace/humming_overlap_followup_20261206/results/depth_check_synccheck.json"
+    ],
+    "returncode": 0
+  },
+  {
+    "tag": "depth_confirmation",
+    "command": [
+      "/opt/sglang-cu130/bin/python",
+      "-u",
+      "/gxl-workspace/humming_overlap_followup_20261206/harness/bench_stage.py",
+      "--mode",
+      "paired",
+      "--configs",
+      "/gxl-workspace/humming_overlap_followup_20261206/harness/depth_final.json",
+      "--reference",
+      "/gxl-workspace/humming_h800_20261205/results/reference_20261203.pt",
+      "--require-bitwise",
+      "--rounds",
+      "9",
+      "--output",
+      "/gxl-workspace/humming_overlap_followup_20261206/results/depth_confirmation.json"
+    ],
+    "returncode": 0
+  },
+  {
+    "tag": "depth_profile",
+    "command": [
+      "/opt/sglang-cu130/bin/python",
+      "-u",
+      "/gxl-workspace/humming_followup_tools_20261206/profile.py",
+      "--configs",
+      "/gxl-workspace/humming_overlap_followup_20261206/harness/depth_final.json",
+      "--names",
+      "control96",
+      "single96_s8",
+      "--tag",
+      "depth"
+    ],
+    "returncode": 0
+  }
+]
