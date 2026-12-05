@@ -200,3 +200,7 @@ Four slots provide lead distance; they do not guarantee four ready buffers throu
 Keep the IMAD+K32-interleaved implementation and explicitly select vector output for this measured workload. Keep rejected implementations isolated as historical patches; do not silently enable them. Continue fixed-tile, single-stream experiments with one change per version and fresh paired controls.
 
 The evidence supports software dependencies, operand lifetimes, scalar work and buffer ownership as remaining constraints. It **does not establish that 80% is impossible**. Next investigations must distinguish real not-ready time from barrier-query overhead, and align producer release/submission/completion with both math groups without creating enough instrumentation overhead to change the behavior being measured.
+
+## 2026-12-06 follow-up: wait-bound B lifetime
+
+The [first new attempt](experiments/20261206_wait_operand_lifetime/REPORT.md) binds current B operands to the wait asm, with and without a next-conversion predicate and at two allocator levels. All four variants retain 16 static WARPGROUP.DEPBAR instructions versus 4 in the control. They are rejected at the requested SASS gate; no new correctness, timing or utilization result is claimed. Production remains unchanged and the other requested lifetime, release and delayed-scale investigations remain pending.

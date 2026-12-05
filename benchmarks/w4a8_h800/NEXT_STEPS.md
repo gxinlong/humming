@@ -1,6 +1,6 @@
 # Requested next fixed-tile experiments
 
-Requested on 2026-12-06, after the historical archive was prepared. Status: planned, not yet measured or accepted. Each attempt must follow WORKFLOW.md and receive its own current-branch commit, including rejected outcomes.
+Requested on 2026-12-06, after the historical archive was prepared. Status: the first wait-bound-operand variant was compiled and rejected at the SASS gate; see experiments/20261206_wait_operand_lifetime/REPORT.md. The complete investigations below are still pending, with no new performance result. Each attempt must follow WORKFLOW.md and receive its own current-branch commit, including rejected outcomes.
 
 1. Resolve the forced-prefetch R72..R75 reuse: separate the next B register buffer from all still-live current WGMMA operands, with explicit inline-PTX/compiler lifetime constraints. Inspect the resulting SASS first; require conversion to move before current MMA completion without new DEPBAR serialization. Then run correctness and same-device paired timing.
 2. Prefetch next raw B and scale as soon as their TMA completion permits. Keep the added register set small. Preserve the current scale through its last FFMA and current B through its last asynchronous read. Measure actual overlap, allocation, spills and instruction issue rather than source order alone.

@@ -1,0 +1,64 @@
+diff --git a/humming/include/humming/mma/wgmma.cuh b/humming/include/humming/mma/wgmma.cuh
+--- a/humming/include/humming/mma/wgmma.cuh
++++ b/humming/include/humming/mma/wgmma.cuh
+@@ -91,6 +91,7 @@
+   CUDA_INLINE
+   void transform_b(uint32_t buffer_id, uint32_t iter_id) {
+     if constexpr (!kSlabPipeline) transform_b_range(buffer_id, iter_id, 0, kUsePackedKLayout ? kNumKSlabs : (WarpShape::N / (MmaShape::N / 4)));
++    if constexpr (kSlabPipeline) transform_b_range(buffer_id, iter_id, 0, 1);
+   }
+ 
+   CUDA_INLINE
+@@ -135,6 +136,21 @@
+     }
+   };
+ 
++  CUDA_INLINE void preconvert_next() {
++    static_assert(kSlabPipeline && !Ctx::kHasZeroPoint && Ctx::kWeightScaleGroupSize == 128);
++    PRAGMA_UNROLL
++    for (uint32_t k = 0; k < 1; k++) {
++      dequant<ElementQB, ElementB, false, false, kNumWarpShapeNSplits>(regs_qb[0], reinterpret_cast<uint32_t*>(regs_b[1][0][k]), k, nullptr);
++    }
++  }
++  CUDA_INLINE void accept_prefetch() {
++    PRAGMA_UNROLL
++    for (uint32_t k = 0; k < 1; k++) {
++      PRAGMA_UNROLL
++      for (uint32_t r = 0; r < sizeof(typename MmaOpClass::BRegisters)/sizeof(uint32_t); r++) regs_b[0][0][k][r] = regs_b[1][0][k][r];
++    }
++  }
++
+   CUDA_INLINE
+   void issue(uint32_t stage_id, uint32_t iter_id) {
+     static_assert(WarpShape::M == MmaShape::M);
+@@ -158,7 +174,7 @@
+     for (uint32_t k = 0; k < kRunKLoop; k++) {
+       uint32_t k_slab = (kUsePackedKLayout || Ctx::kUseWgmmaSsKBatch) ? k : ((iter_id % kItersPerHalf) * kPackedKFactor + k);
+       if constexpr (kSlabPipeline) {
+-        transform_b_range(buffer_id, iter_id, k, k + 1);
++        if (k >= 1) transform_b_range(buffer_id, iter_id, k, k + 1);
+         PRAGMA_UNROLL
+         for (uint32_t index = 0; index < sizeof(typename MmaOpClass::BRegisters) / sizeof(uint32_t); index++)
+           warpgroup_fence_operand(regs_b[buffer_id][0][k][index]);
+diff --git a/humming/include/humming/kernel/humming_ws.cuh b/humming/include/humming/kernel/humming_ws.cuh
+--- a/humming/include/humming/kernel/humming_ws.cuh
++++ b/humming/include/humming/kernel/humming_ws.cuh
+@@ -204,6 +204,7 @@
+             else
+               s2r_pipe.load_stage_iter(stage_id, warp_iter_id + 1);
+           }
++          if (has_next_fragment) mma.preconvert_next();
+           if constexpr (Ctx::kWgmmaSplitIssueWait)
+             mma.wait_and_promote(stage_id, warp_iter_id);
+           else if constexpr (Ctx::kWarpIters > 1)
+@@ -211,9 +212,7 @@
+           if (has_next_fragment) {
+             if (use_late_scale_prefetch)
+               s2r_pipe.load_stage_iter_scales(stage_id, warp_iter_id + 1);
+-            mma.transform_b(
+-                ((warp_iter_id + 1) % Ctx::kWarpIters) % 2,
+-                (warp_iter_id + 1) % Ctx::kWarpIters);
++            mma.accept_prefetch();
+           }
+           if constexpr (Ctx::kUseWgmma) {
+             if (warp_iter_id == Ctx::kWarpIters - 1) consumer.arrive(stage_id);

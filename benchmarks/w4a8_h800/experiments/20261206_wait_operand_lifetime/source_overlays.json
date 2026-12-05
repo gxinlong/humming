@@ -1,0 +1,29 @@
+[
+  {
+    "name": "b_prefetch_1",
+    "base_commit": "3b806fa44b02c566392ac03a4033ab016a30ed16",
+    "patch": "overlays/b_prefetch_1.patch",
+    "files": {
+      "humming/include/humming/mma/wgmma.cuh": "0aa18386bfc7dc1775168ab61b58932cffd9d12a55e408c119ca27d86a8388e9",
+      "humming/include/humming/kernel/humming_ws.cuh": "37acf808a797a0e90a6991eebfb3c976b09967f4aef460c49f50d8c545998c36"
+    }
+  },
+  {
+    "name": "wait_tied",
+    "base_commit": "3b806fa44b02c566392ac03a4033ab016a30ed16",
+    "patch": "overlays/wait_tied.patch",
+    "files": {
+      "humming/include/humming/mma/wgmma.cuh": "5d45f25fb21d3e81e2122a3ad4e32a2e381fb893a871b5ff0b671c27472e76c4",
+      "humming/include/humming/kernel/humming_ws.cuh": "31508dbfc79c88f20016c429a69fdbdf7bef2f000837f837bdfb23e441c6499f"
+    }
+  },
+  {
+    "name": "wait_tied_predicate",
+    "base_commit": "3b806fa44b02c566392ac03a4033ab016a30ed16",
+    "patch": "overlays/wait_tied_predicate.patch",
+    "files": {
+      "humming/include/humming/mma/wgmma.cuh": "60f500b896f7a72225d437b425b62e9601535a8145a4d1aa82432898b2c234d3",
+      "humming/include/humming/kernel/humming_ws.cuh": "31508dbfc79c88f20016c429a69fdbdf7bef2f000837f837bdfb23e441c6499f"
+    }
+  }
+]

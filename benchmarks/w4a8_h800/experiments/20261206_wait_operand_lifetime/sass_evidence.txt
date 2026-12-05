@@ -1,0 +1,23 @@
+wait_tied_r10
+/*3260*/                   QGMMA.64x96x32.F32.E4M3.E4M3 R24, R76, gdesc[UR16], RZ, !UPT, gsb0 ;
+/*3270*/                   UMOV UR19, 0x40000040 ;
+/*3280*/                   UMOV UR18, UR8 ;
+/*3290*/                   UIADD3 UR8, UR4, 0x4, URZ ;
+/*32a0*/                   ISETP.NE.AND P0, PT, R131, RZ, PT ;
+/*32b0*/                   UIADD3 UR4, UR4, 0x6, URZ ;
+/*32c0*/                   WARPGROUP.DEPBAR.LE gsb0, 0x0 ;
+/*32d0*/                   SHF.R.U32.HI R76, RZ, 0x4, R10.reuse ;
+/*32e0*/                   SHF.R.U32.HI R78, RZ, 0x3, R11.reuse ;
+/*32f0*/                   LOP3.LUT R79, R11, 0xf0f0f0f, RZ, 0xc0, !PT ;
+
+wait_tied_predicate_r10
+/*3390*/                   QGMMA.64x96x32.F32.E4M3.E4M3 R24, R72, gdesc[UR16], RZ, !UPT, gsb0 ;
+/*33a0*/                   UMOV UR19, 0x40000040 ;
+/*33b0*/                   UMOV UR18, UR8 ;
+/*33c0*/                   UIADD3 UR8, UR6, 0x4, URZ ;
+/*33d0*/                   ISETP.NE.AND P0, PT, R130, RZ, PT ;
+/*33e0*/                   UIADD3 UR6, UR6, 0x6, URZ ;
+/*33f0*/                   WARPGROUP.DEPBAR.LE gsb0, 0x0 ;
+/*3400*/                   SHF.R.U32.HI R72, RZ, 0x4, R14 ;
+/*3410*/                   SHF.R.U32.HI R74, RZ, 0x3, R15.reuse ;
+/*3420*/                   LOP3.LUT R75, R15, 0xf0f0f0f, RZ, 0xc0, !PT ;

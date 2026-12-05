@@ -4,7 +4,7 @@ This directory versions the experiments measured on 2026-12-05 and consolidated 
 
 Start with [HISTORY.md](HISTORY.md) for each change, its measured effect, correctness and disposition. [WORKFLOW.md](WORKFLOW.md) defines how every subsequent optimization is committed. [VERSIONS.md](VERSIONS.md) maps the retrospective commits to their contents; the original measurements were not made at those newly created commit IDs.
 
-The newly requested lifetime, early-release and delayed-scale investigations are listed in [NEXT_STEPS.md](NEXT_STEPS.md); they are not yet measured.
+The newly requested lifetime, early-release and delayed-scale investigations are listed in [NEXT_STEPS.md](NEXT_STEPS.md); the first wait-bound-operand attempt has been rejected at the SASS gate, and no new performance measurement is claimed.
 
 ## Current retained implementation
 

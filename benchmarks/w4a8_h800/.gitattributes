@@ -1,2 +1,3 @@
 # Preserve whitespace in historical snapshots and unified patch context.
 stages/** -whitespace
+experiments/**/overlays/*.patch -whitespace

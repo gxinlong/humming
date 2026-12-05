@@ -23,3 +23,8 @@ The consolidated-history commit adds README, HISTORY, WORKFLOW, this index, arch
 - `humming/include/humming/scheduler.cuh`: `f6d8593599b9ac699c511f5638c820a5eb08e9a55e28f6244847af5cef96225b`
 - `humming/ops/__init__.py`: `6c4902c6de28effb4d95677282b55d2ad60c60db4685517a686a02a012f8fb2e`
 - `humming/ops/gemm.py`: `5aaccecbad9c11c78f50e417bf168218a4477e94efaaf3e75d9c50db3c9108d0`
+
+## Subsequent attempts
+
+- `3b806fa`: consolidated historical records and per-attempt versioning workflow.
+- `experiments/20261206_wait_operand_lifetime`: first new SASS-gated attempt; retrieve its commit with `git log --oneline -- benchmarks/w4a8_h800/experiments/20261206_wait_operand_lifetime`.
