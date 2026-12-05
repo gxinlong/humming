@@ -13,7 +13,6 @@ The requested lifetime, early-release, dual-partial and deeper-ring tests are re
 | Packed IMAD UInt4-to-FP8 mapping | `humming/include/humming/datatype/dequant_single.cuh` | Isolated paired test: 1.44904 -> 1.35249 ms |
 | Interleave conversion and the four existing K32 WGMMA issues | Guarded path in `humming/include/humming/mma/wgmma.cuh` | Combined fixed-tile final: 1.43539 -> 1.31952 ms; independent installed check: 1.43243 -> 1.30877 ms |
 | Vector output instead of output TMA | Explicit [configs/recommended_tuning.json](configs/recommended_tuning.json), `use_tma_c=false` | 1.30537 -> 1.26599 ms; independent 1.30850 -> 1.27056 ms |
-
 | Increase the input pipeline from four to eight stages | Explicit configs above | Three independent batches: 1.56%-2.62% lower time; Tensor 54.76%, DRAM 62.04% |
 
 The first two changes are in the editable package. The output and depth changes use existing kernel paths and must be selected explicitly; global tuning defaults are unchanged. Input TMA remains enabled. The earlier expert-bucketing API is versioned separately because it was already present, but is **outside the current fixed-tile / single-stream optimization scope**.

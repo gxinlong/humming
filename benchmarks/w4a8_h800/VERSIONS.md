@@ -38,3 +38,5 @@ The consolidated-history commit adds README, HISTORY, WORKFLOW, this index, arch
 - `787a928d65f168bc310534bffc8803d0cdc283e3`: `20261206_pipeline_depth`.
 
 The subsequent promotion commit updates only explicit recommendation/configuration and records; use `git log --oneline -- benchmarks/w4a8_h800/configs/recommended_tuning.json` to locate it.
+
+- `ad394e76ee6876412c77f548d8bdb61b102a8d72`: promoted the validated explicit eight-stage configuration, preserving the four-stage control.
