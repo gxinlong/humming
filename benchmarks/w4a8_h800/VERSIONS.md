@@ -48,3 +48,9 @@ The subsequent promotion commit updates only explicit recommendation/configurati
 - `48aea8d447f75b133b8570577cee7c2c76e47e6c`: explicit K32 groups, isolated wait-immediate control and extended validation; experimental improvement, retained recommendation unchanged.
 
 See [the corrected diagnosis](DUAL_PARTIAL_AUDIT_20261206.md).
+
+## Single-partial metadata lifetime transfer
+
+- Retained report: [20261206_single_metadata_lifetime](experiments/20261206_single_metadata_lifetime/REPORT.md). Locate the production commit with `git log --oneline -- humming/include/humming/scheduler.cuh`. Five independent complete-call series improve by 1.15-3.07%; zero spills, unchanged waits, full-output checks and targeted sanitizers pass.
+- Dual route archived separately on `codex/dual-partial-accumulator`: implementation `f1ef358a37b4ea776cc4aed9bf9315395f5b24d0`, evidence `4726bec7f848e3fa02bf9edb744a98ee629e0427`. No push.
+- The latest user gate commits only stable complete-call wins on the development branch; failed/pending trials remain isolated and uncommitted.

@@ -1,0 +1,256 @@
+{
+  "host": "lshb-qs-hrlt-22",
+  "device": "_CudaDeviceProperties(name='NVIDIA L20Y', major=9, minor=0, total_memory=81089MB, multi_processor_count=132, uuid=0d751894-d656-ec9a-8dbd-6c27da830c5a, pci_bus_id=14, pci_device_id=0, pci_domain_id=0, L2_cache_size=50MB)",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "humming_file": "/gxl-workspace/github/humming/humming/__init__.py",
+  "seed": 20261203,
+  "fixture_sha256": "b7a64c0fa8f3b14d560aa0f0d25145f993ce5ebe3c1c92d2ed29873e1dfa2b54",
+  "layer": {
+    "sm_version": 90,
+    "shape_n": 2048,
+    "shape_k": 4096,
+    "pad_shape_n": 0,
+    "pad_shape_k": 0,
+    "num_experts": 512,
+    "b_dtype": "uint4",
+    "a_dtype": "float8e4m3",
+    "c_dtype": "bfloat16",
+    "bs_dtype": "bfloat16",
+    "as_dtype": "float32",
+    "input_quant_mode": "static_tensor",
+    "input_scale_group_size": 0,
+    "weight_scale_group_size": 128,
+    "weight_scale_group_size_n": 0,
+    "weight_scale_type": "group",
+    "weight_scale_2_type": "none",
+    "use_int_weight_scale": false,
+    "use_fused_e8m0_scale": false,
+    "has_zero_point": false,
+    "is_fp_zero_point": false,
+    "has_bias": false,
+    "use_packed_k_layout": true
+  },
+  "compute": {
+    "use_f16_accum": false,
+    "use_batch_invariant": false,
+    "use_m_major_input_scale": false,
+    "gemm_type": "grouped_contiguous"
+  },
+  "heuristic": {
+    "mma_type": "wgmma",
+    "block_shape": [
+      96,
+      128,
+      128
+    ],
+    "warp_shape": [
+      96,
+      16,
+      128
+    ],
+    "num_stages": 4,
+    "num_ctas_per_sm": 1,
+    "use_warp_spec": true,
+    "use_tma": true,
+    "use_stream_k": false,
+    "smem_reuse_mode": "none",
+    "producer_stage_unroll": 1,
+    "wgmma_split_issue_wait": true,
+    "wgmma_use_late_as": false,
+    "raster_group_m": 1
+  },
+  "warmup": 10,
+  "iterations": 100,
+  "graph_calls": 1,
+  "candidates": [
+    {
+      "name": "single_control",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          96,
+          128,
+          128
+        ],
+        "warp_shape": [
+          96,
+          16,
+          128
+        ],
+        "num_stages": 8,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "concurrent": false,
+      "include_root": "/gxl-workspace/humming_single_lifetime_20261206/base/include",
+      "nvrtc": "/usr/local/cuda/lib64/libnvrtc.so",
+      "compiler": "nvrtc+12.9",
+      "compile_capture_s": 0.022610384970903397,
+      "gemm_kernels_per_call": 1,
+      "cubin": "/gxl-workspace/humming_single_lifetime_20261206/artifacts/single_control.cubin",
+      "cubin_sha256": "739488b897da0b09a02204308307261fae89303267c5206657f11455e1d02860",
+      "actual_threads": {
+        "total": 384,
+        "math": 256,
+        "producer": 128,
+        "producer_registers": 40,
+        "consumer_registers": 232
+      },
+      "fp32_sample": {
+        "sampled_output_elements": 16,
+        "max_abs_error": 0.0023905038833618164,
+        "rtol": 0.015,
+        "atol": 0.012
+      },
+      "check": {
+        "finite": true,
+        "relative_rmse": 0.0,
+        "max_abs": 0,
+        "fraction_identical": 1.0,
+        "violations_atol_rtol_0_001": 0,
+        "elements": 83886080
+      },
+      "telemetry_before": "GPU-0d751894-d656-ec9a-8dbd-6c27da830c5a, P0, 1980 MHz, 2619 MHz, 28, 130.80 W, 700.00 W",
+      "times_us": [
+        1178.9488220214844,
+        1216.5257263183594,
+        1257.7865600585938,
+        1242.8572845458984,
+        1259.447021484375,
+        1231.4102172851562,
+        1252.5276947021484,
+        1250.7917022705078,
+        1235.9180450439453,
+        1269.6221160888672,
+        1215.0704193115234,
+        1251.2828826904297,
+        1252.0313262939453,
+        1253.5568237304688,
+        1259.55810546875
+      ],
+      "mean_us": 1241.8223164876301,
+      "telemetry_after": "GPU-0d751894-d656-ec9a-8dbd-6c27da830c5a, P0, 1965 MHz, 2619 MHz, 34, 310.35 W, 700.00 W",
+      "paired_times_us": [
+        1251.9331359863281,
+        1240.549087524414,
+        1259.1868591308594,
+        1246.2147521972656,
+        1255.118408203125,
+        1243.7564849853516,
+        1230.9526062011719,
+        1222.6886749267578,
+        1235.0870513916016,
+        1258.7983703613281,
+        1219.0684509277344,
+        1224.2787170410156,
+        1248.5958099365234,
+        1248.4111785888672,
+        1251.0697937011719
+      ]
+    },
+    {
+      "name": "single_metadata_production",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          96,
+          128,
+          128
+        ],
+        "warp_shape": [
+          96,
+          16,
+          128
+        ],
+        "num_stages": 8,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "concurrent": false,
+      "include_root": "/gxl-workspace/github/humming/humming/include",
+      "nvrtc": "/usr/local/cuda/lib64/libnvrtc.so",
+      "compiler": "nvrtc+12.9",
+      "compile_capture_s": 0.019981592893600464,
+      "gemm_kernels_per_call": 1,
+      "cubin": "/root/.humming/cache/a3618e4a3dc4e93b6c5c11a525eec14c/kernel.cubin",
+      "cubin_sha256": "164a5c1432eaa99055ddfd914a6c2c331de32b6f0250c6cc72a198edbe22ddc1",
+      "actual_threads": {
+        "total": 384,
+        "math": 256,
+        "producer": 128,
+        "producer_registers": 40,
+        "consumer_registers": 232
+      },
+      "fp32_sample": {
+        "sampled_output_elements": 16,
+        "max_abs_error": 0.0023905038833618164,
+        "rtol": 0.015,
+        "atol": 0.012
+      },
+      "check": {
+        "finite": true,
+        "relative_rmse": 0.0,
+        "max_abs": 0,
+        "fraction_identical": 1.0,
+        "violations_atol_rtol_0_001": 0,
+        "elements": 83886080
+      },
+      "telemetry_before": "GPU-0d751894-d656-ec9a-8dbd-6c27da830c5a, P0, 1965 MHz, 2619 MHz, 34, 316.18 W, 700.00 W",
+      "times_us": [
+        1182.366714477539,
+        1232.6233673095703,
+        1189.1942596435547,
+        1190.9436798095703,
+        1224.111328125,
+        1208.3235168457031,
+        1226.7113494873047,
+        1240.516128540039,
+        1181.5955352783203,
+        1215.606689453125,
+        1203.9651489257812,
+        1238.9724731445312,
+        1182.9574584960938,
+        1232.6124572753906,
+        1218.7161254882812
+      ],
+      "mean_us": 1211.2810821533203,
+      "telemetry_after": "GPU-0d751894-d656-ec9a-8dbd-6c27da830c5a, P0, 1935 MHz, 2619 MHz, 37, 399.70 W, 700.00 W",
+      "paired_times_us": [
+        1216.0371398925781,
+        1233.1155395507812,
+        1237.0028686523438,
+        1239.1081237792969,
+        1254.6054077148438,
+        1233.7586975097656,
+        1232.4639892578125,
+        1245.4303741455078,
+        1178.4754943847656,
+        1236.7990112304688,
+        1229.4905853271484,
+        1181.0832214355469,
+        1221.8268585205078,
+        1237.182388305664,
+        1244.6236419677734
+      ]
+    }
+  ]
+}

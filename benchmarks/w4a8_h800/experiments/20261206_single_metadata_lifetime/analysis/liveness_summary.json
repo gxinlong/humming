@@ -1,0 +1,662 @@
+{
+  "single_control": {
+    "peak_counts": [
+      150,
+      7,
+      28,
+      4
+    ],
+    "qgmma": [
+      {
+        "pc": "0x4060",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R76, gdesc[UR12], RZ, !UPT, gsb0 ;",
+        "liveness": [
+          143,
+          0,
+          12,
+          0
+        ]
+      },
+      {
+        "pc": "0x43e0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R72, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          140,
+          0,
+          12,
+          0
+        ]
+      },
+      {
+        "pc": "0x4420",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R80, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          136,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x4460",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          132,
+          0,
+          10,
+          0
+        ]
+      },
+      {
+        "pc": "0x49f0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R76, gdesc[UR12], RZ, !UPT, gsb0 ;",
+        "liveness": [
+          141,
+          0,
+          12,
+          0
+        ]
+      },
+      {
+        "pc": "0x4d90",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R72, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          141,
+          0,
+          12,
+          0
+        ]
+      },
+      {
+        "pc": "0x4dd0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R80, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          137,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x4e20",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          133,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x53a0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R76, gdesc[UR12], RZ, !UPT, gsb0 ;",
+        "liveness": [
+          141,
+          0,
+          12,
+          0
+        ]
+      },
+      {
+        "pc": "0x5740",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R72, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          141,
+          0,
+          12,
+          0
+        ]
+      },
+      {
+        "pc": "0x5780",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R80, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          137,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x57d0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          133,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x5d50",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R76, gdesc[UR12], RZ, !UPT, gsb0 ;",
+        "liveness": [
+          141,
+          0,
+          12,
+          0
+        ]
+      },
+      {
+        "pc": "0x60f0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R72, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          141,
+          0,
+          12,
+          0
+        ]
+      },
+      {
+        "pc": "0x6130",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R80, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          137,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x6180",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          133,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x6700",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R76, gdesc[UR12], RZ, !UPT, gsb0 ;",
+        "liveness": [
+          141,
+          0,
+          12,
+          0
+        ]
+      },
+      {
+        "pc": "0x6aa0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R72, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          141,
+          0,
+          12,
+          0
+        ]
+      },
+      {
+        "pc": "0x6ae0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R80, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          137,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x6b30",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          133,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x70b0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R76, gdesc[UR12], RZ, !UPT, gsb0 ;",
+        "liveness": [
+          141,
+          0,
+          12,
+          0
+        ]
+      },
+      {
+        "pc": "0x7450",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R72, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          141,
+          0,
+          12,
+          0
+        ]
+      },
+      {
+        "pc": "0x7490",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R80, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          137,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x74e0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          133,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x7a60",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R76, gdesc[UR12], RZ, !UPT, gsb0 ;",
+        "liveness": [
+          141,
+          0,
+          12,
+          0
+        ]
+      },
+      {
+        "pc": "0x7e00",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R72, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          141,
+          0,
+          12,
+          0
+        ]
+      },
+      {
+        "pc": "0x7e40",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R80, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          137,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x7e90",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          133,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x8440",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R76, gdesc[UR12], RZ, !UPT, gsb0 ;",
+        "liveness": [
+          145,
+          0,
+          12,
+          0
+        ]
+      },
+      {
+        "pc": "0x87c0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R72, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          147,
+          1,
+          12,
+          0
+        ]
+      },
+      {
+        "pc": "0x8800",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R80, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          144,
+          1,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x8840",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          140,
+          1,
+          10,
+          0
+        ]
+      }
+    ]
+  },
+  "metadata_remat": {
+    "peak_counts": [
+      151,
+      7,
+      28,
+      4
+    ],
+    "qgmma": [
+      {
+        "pc": "0x4140",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R76, gdesc[UR12], RZ, !UPT, gsb0 ;",
+        "liveness": [
+          144,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x44c0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R80, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          141,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x4500",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          137,
+          0,
+          10,
+          0
+        ]
+      },
+      {
+        "pc": "0x4550",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R72, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          133,
+          0,
+          10,
+          0
+        ]
+      },
+      {
+        "pc": "0x4ae0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R76, gdesc[UR12], RZ, !UPT, gsb0 ;",
+        "liveness": [
+          142,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x4e80",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R80, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          142,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x4ec0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          138,
+          0,
+          10,
+          0
+        ]
+      },
+      {
+        "pc": "0x4f10",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R72, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          134,
+          0,
+          10,
+          0
+        ]
+      },
+      {
+        "pc": "0x5490",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R76, gdesc[UR12], RZ, !UPT, gsb0 ;",
+        "liveness": [
+          142,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x5830",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R80, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          142,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x5870",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          138,
+          0,
+          10,
+          0
+        ]
+      },
+      {
+        "pc": "0x58c0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R72, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          134,
+          0,
+          10,
+          0
+        ]
+      },
+      {
+        "pc": "0x5e40",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R76, gdesc[UR12], RZ, !UPT, gsb0 ;",
+        "liveness": [
+          142,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x61e0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R80, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          142,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x6220",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          138,
+          0,
+          10,
+          0
+        ]
+      },
+      {
+        "pc": "0x6270",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R72, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          134,
+          0,
+          10,
+          0
+        ]
+      },
+      {
+        "pc": "0x67f0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R76, gdesc[UR12], RZ, !UPT, gsb0 ;",
+        "liveness": [
+          142,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x6b90",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R80, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          142,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x6bd0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          138,
+          0,
+          10,
+          0
+        ]
+      },
+      {
+        "pc": "0x6c20",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R72, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          134,
+          0,
+          10,
+          0
+        ]
+      },
+      {
+        "pc": "0x71a0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R76, gdesc[UR12], RZ, !UPT, gsb0 ;",
+        "liveness": [
+          142,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x7540",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R80, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          142,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x7580",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          138,
+          0,
+          10,
+          0
+        ]
+      },
+      {
+        "pc": "0x75d0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R72, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          134,
+          0,
+          10,
+          0
+        ]
+      },
+      {
+        "pc": "0x7b50",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R76, gdesc[UR12], RZ, !UPT, gsb0 ;",
+        "liveness": [
+          142,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x7ef0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R80, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          142,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x7f30",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          138,
+          0,
+          10,
+          0
+        ]
+      },
+      {
+        "pc": "0x7f80",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R72, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          134,
+          0,
+          10,
+          0
+        ]
+      },
+      {
+        "pc": "0x84f0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R76, gdesc[UR12], RZ, !UPT, gsb0 ;",
+        "liveness": [
+          142,
+          0,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x88b0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R80, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          148,
+          1,
+          11,
+          0
+        ]
+      },
+      {
+        "pc": "0x88f0",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          144,
+          1,
+          10,
+          0
+        ]
+      },
+      {
+        "pc": "0x8930",
+        "instruction": "QGMMA.64x96x32.F32.E4M3.E4M3 R24, R72, gdesc[UR12], R24, gsb0 ;",
+        "liveness": [
+          140,
+          1,
+          9,
+          0
+        ]
+      }
+    ]
+  }
+}

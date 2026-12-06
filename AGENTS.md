@@ -182,13 +182,14 @@ do not add yourself as a co-author.
 
 ## H800 W4A8 Optimization Versioning
 
-For the investigation in `benchmarks/w4a8_h800`, the user requires a local Git
-version for every subsequent optimization attempt on the current Humming branch.
-Follow `benchmarks/w4a8_h800/WORKFLOW.md`: record the parent revision, exact
-source/configuration change, correctness, paired performance, NCU/SASS evidence
-where relevant, and the retained/rejected decision before starting the next
-substantive attempt. Preserve rejected implementations as isolated patches with
-their results, without enabling them in the production path. Keep the current
-fixed-tile and single-stream constraints unless the user changes them. These
-local commits are authorized; a remote push or merge requires an explicit request.
-Existing commit sign-off and truthful tool/model attribution rules still apply.
+For the investigation in `benchmarks/w4a8_h800`, the latest user instruction
+supersedes the former per-attempt commit rule. Follow
+`benchmarks/w4a8_h800/WORKFLOW.md`: commit an optimization on the development
+branch only after correctness and stable measured complete-call benefit pass.
+Record the parent, source/config change, correctness, paired performance and
+relevant NCU/SASS evidence. Keep failed, diagnostic-only and pending attempts
+in isolated uncommitted artifacts. A separate feature-branch archive requires
+an explicit user request. Preserve fixed-tile and single-stream constraints
+unless the user changes them. Local accepted commits are authorized; push or
+merge requires an explicit request. Existing sign-off and truthful tool/model
+attribution requirements still apply.

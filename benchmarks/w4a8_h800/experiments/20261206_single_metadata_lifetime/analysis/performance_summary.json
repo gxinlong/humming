@@ -1,0 +1,42 @@
+[
+  {
+    "file": "paired_initial.json",
+    "blocks": 9,
+    "control_us": 1245.2881198459202,
+    "candidate_us": 1223.487328423394,
+    "reduction_pct": 1.750662443099793,
+    "paired_wins": 6
+  },
+  {
+    "file": "paired_retest_reverse.json",
+    "blocks": 15,
+    "control_us": 1239.5879160563152,
+    "candidate_us": 1218.2277170817058,
+    "reduction_pct": 1.7231693450647456,
+    "paired_wins": 12
+  },
+  {
+    "file": "paired_final.json",
+    "blocks": 15,
+    "control_us": 1252.6434783935547,
+    "candidate_us": 1214.2287292480469,
+    "reduction_pct": 3.066694539037762,
+    "paired_wins": 14
+  },
+  {
+    "file": "paired_production.json",
+    "blocks": 15,
+    "control_us": 1242.3806254069011,
+    "candidate_us": 1228.066889444987,
+    "reduction_pct": 1.1521216339981155,
+    "paired_wins": 12
+  },
+  {
+    "file": "paired_reproduction.json",
+    "blocks": 15,
+    "control_us": 1254.4608917236328,
+    "candidate_us": 1224.4387664794922,
+    "reduction_pct": 2.3932292702158353,
+    "paired_wins": 13
+  }
+]

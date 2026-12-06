@@ -1,0 +1,102 @@
+{
+  "single_control": [
+    {
+      "wait_pc": "0x44e0",
+      "arrival_pc": "0x46d0",
+      "instruction_distance": 31,
+      "ffma_before_arrival": 26
+    },
+    {
+      "wait_pc": "0x4e90",
+      "arrival_pc": "0x4f20",
+      "instruction_distance": 9,
+      "ffma_before_arrival": 4
+    },
+    {
+      "wait_pc": "0x5840",
+      "arrival_pc": "0x58d0",
+      "instruction_distance": 9,
+      "ffma_before_arrival": 4
+    },
+    {
+      "wait_pc": "0x61f0",
+      "arrival_pc": "0x6280",
+      "instruction_distance": 9,
+      "ffma_before_arrival": 4
+    },
+    {
+      "wait_pc": "0x6ba0",
+      "arrival_pc": "0x6c30",
+      "instruction_distance": 9,
+      "ffma_before_arrival": 4
+    },
+    {
+      "wait_pc": "0x7550",
+      "arrival_pc": "0x75e0",
+      "instruction_distance": 9,
+      "ffma_before_arrival": 4
+    },
+    {
+      "wait_pc": "0x7f00",
+      "arrival_pc": "0x82e0",
+      "instruction_distance": 62,
+      "ffma_before_arrival": 48
+    },
+    {
+      "wait_pc": "0x88f0",
+      "arrival_pc": "0x8960",
+      "instruction_distance": 7,
+      "ffma_before_arrival": 0
+    }
+  ],
+  "metadata_remat": [
+    {
+      "wait_pc": "0x45d0",
+      "arrival_pc": "0x4670",
+      "instruction_distance": 10,
+      "ffma_before_arrival": 6
+    },
+    {
+      "wait_pc": "0x4f80",
+      "arrival_pc": "0x5010",
+      "instruction_distance": 9,
+      "ffma_before_arrival": 4
+    },
+    {
+      "wait_pc": "0x5930",
+      "arrival_pc": "0x59c0",
+      "instruction_distance": 9,
+      "ffma_before_arrival": 4
+    },
+    {
+      "wait_pc": "0x62e0",
+      "arrival_pc": "0x6370",
+      "instruction_distance": 9,
+      "ffma_before_arrival": 4
+    },
+    {
+      "wait_pc": "0x6c90",
+      "arrival_pc": "0x6d20",
+      "instruction_distance": 9,
+      "ffma_before_arrival": 4
+    },
+    {
+      "wait_pc": "0x7640",
+      "arrival_pc": "0x76d0",
+      "instruction_distance": 9,
+      "ffma_before_arrival": 4
+    },
+    {
+      "wait_pc": "0x7ff0",
+      "arrival_pc": "0x8080",
+      "instruction_distance": 9,
+      "ffma_before_arrival": 4
+    },
+    {
+      "wait_pc": "0x89f0",
+      "arrival_pc": "0x8a60",
+      "instruction_distance": 7,
+      "ffma_before_arrival": 0
+    }
+  ]
+}

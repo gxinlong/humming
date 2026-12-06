@@ -1,5 +1,6 @@
 #pragma once
 
+#include <humming/datatype/dtypes.cuh>
 #include <humming/utils/all.cuh>
 
 template <class Ctx>
@@ -43,6 +44,18 @@ private:
   static constexpr uint32_t kRasterGroupM = Ctx::kRasterGroupM;
   static constexpr bool kUseGroupedRaster = kIsGroupedGemm && kRasterGroupM > 1;
   static constexpr uint32_t kNumStages = Ctx::TuningConfig::kNumStages;
+  // This schedule is validated for the fixed SM90 W4A8 eight-stage path.
+  static constexpr bool kHasMetadataRematShape =
+      BlockShape::M == 96 && BlockShape::N == 128 && BlockShape::K == 128 && kNumStages == 8;
+  static constexpr bool kHasMetadataRematTypes =
+      std::is_same<typename Ctx::ElementA, Float8E4M3>::value &&
+      std::is_same<typename Ctx::ElementQB, UInt4>::value &&
+      std::is_same<typename Ctx::ElementBS, BFloat16>::value && kWeightScaleGroupSize == 128;
+  static constexpr bool kRematerializeGroupedMetadata =
+      kHasMetadataRematShape && kHasMetadataRematTypes && Ctx::kSmVersion == 90 &&
+      Ctx::kUseWgmma && Ctx::kUseTma && kUseWarpSpec && kIsGroupedContiguousGemm &&
+      !kUseStreamK && kRasterGroupM == 1 && !Ctx::kUseTmaC && kCtaGroupSize == 1 &&
+      Ctx::TuningConfig::kSmemReuseMode == SmemReuseMode::NONE;
 
   static constexpr int32_t ct_gcd(int32_t a, int32_t b) { return b == 0 ? a : ct_gcd(b, a % b); }
 
@@ -263,11 +276,37 @@ public:
   }
 
   CUDA_INLINE
+  uint32_t get_rematerialized_dp_limit() {
+    if constexpr (kRematerializeGroupedMetadata) {
+      // calc_m_blocks() initializes this immutable shared value before its CTA barrier.
+      // Reload at the next-tile decision so the limit need not survive the K loop.
+      uint32_t blocks;
+      uint32_t address = static_cast<uint32_t>(__cvta_generic_to_shared(ctx.smem.total_m_blocks));
+      asm volatile("ld.shared.u32 %0, [%1];"
+                   : "=r"(blocks)
+                   : "r"(address)
+                   : "memory");
+      return blocks * N_BLOCKS;
+    } else return mn_blocks;
+  }
+
+  CUDA_INLINE
+  uint32_t get_rematerialized_grid_stride() {
+    if constexpr (kRematerializeGroupedMetadata) {
+      // Re-read the launch stride at use instead of keeping it across the K loop.
+      uint32_t groups;
+      asm volatile("mov.u32 %0, %%nctaid.x;"
+                   : "=r"(groups));
+      return groups / kCtaGroupSize;
+    } else return gridDim.x / kCtaGroupSize;
+  }
+
+  CUDA_INLINE
   bool get_next_block() {
     bool has_next_block = false;
     // Derive the non-Stream-K predicate from the index. Updating a cached predicate
     // inside this branch can make ptxas mispredicate the current tile's TMA coordinates.
-    if (kUseStreamK ? dp_mn_iters != 0 : dp_mn_next_index < mn_blocks) {
+    if (kUseStreamK ? dp_mn_iters != 0 : dp_mn_next_index < (kRematerializeGroupedMetadata ? get_rematerialized_dp_limit() : mn_blocks)) {
       slice_iters = K_BLOCKS;
 
       map_mn_block(dp_mn_next_index, m_block_id, n_block_id);
@@ -278,7 +317,10 @@ public:
         n_block_id = n_block_id * kNumCtasDimN + cluster_rank;
       }
       k_block_id = 0;
-      dp_mn_next_index += gridDim.x / kCtaGroupSize;
+      if constexpr (kRematerializeGroupedMetadata)
+        dp_mn_next_index += get_rematerialized_grid_stride();
+      else
+        dp_mn_next_index += gridDim.x / kCtaGroupSize;
       if constexpr (kUseStreamK) dp_mn_iters--;
       has_next_block = true;
     } else if constexpr (kUseStreamK) {
@@ -360,6 +402,18 @@ public:
       current_shape_m = expert_offset + ctx.smem.expert_tokens[expert_id];
       old_expert_id = expert_id;
       return;
+    }
+    if constexpr (kRematerializeGroupedMetadata) {
+      // Immutable metadata is available after the constructor's CTA barrier.
+      // Reload it once per tile so these two values need not cross the K loop.
+      uint32_t address = static_cast<uint32_t>(__cvta_generic_to_shared(ctx.smem.expert_tokens + expert_id));
+      uint32_t tokens;
+      asm volatile("ld.shared.u32 %0, [%1];"
+                   : "=r"(tokens)
+                   : "r"(address)
+                   : "memory");
+      current_expert_num_tokens = tokens;
+      current_expert_m_blocks = CEIL_DIV(tokens, BlockShape::M);
     }
     uint32_t delta_m_block_id = m_block_id - old_m_block_id;
     m_block_in_expert += delta_m_block_id;

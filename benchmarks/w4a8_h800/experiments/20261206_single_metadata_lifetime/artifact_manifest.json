@@ -1,0 +1,852 @@
+[
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/artifacts/all_lifetimes.cubin",
+    "bytes": 386424,
+    "sha256": "40bc99ff7c58d62735be963f50b3c34259175956e66ac296bc62f57b819c85b3"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/artifacts/expert_remat.cubin",
+    "bytes": 386296,
+    "sha256": "e16cf13ba212d91e7f95bb5f07bd9ca7cfdbb83e264a79d129fa5c7d345001ee"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/artifacts/late_coordinates.cubin",
+    "bytes": 386680,
+    "sha256": "9c871f804385bb6c170e02bf99fc2b67ee3e8d2049be49692507d2843019997b"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/artifacts/late_output.cubin",
+    "bytes": 386424,
+    "sha256": "90c8aacb57fae650046674bb9b373f4a88fa52e1a095b7a0e7f77619a577a672"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/artifacts/metadata_remat.cubin",
+    "bytes": 386424,
+    "sha256": "0de359a08713ce469ac09863798ec011dcd3c961a49f23da67d8ec52a35f7408"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/artifacts/metadata_scoped.cubin",
+    "bytes": 386680,
+    "sha256": "dddec3208fbe2ab040e3ab92405c7e864947feacab1c62991b7e4a1f63fa0f21"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/artifacts/metadata_scoped_lineinfo.cubin",
+    "bytes": 870136,
+    "sha256": "96cbf5023b03e7ff96f0f138dd9175ca6b1330a396768928c1947673ce784c4d"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/artifacts/output_phases.cubin",
+    "bytes": 386424,
+    "sha256": "90c8aacb57fae650046674bb9b373f4a88fa52e1a095b7a0e7f77619a577a672"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/artifacts/packed_phases.cubin",
+    "bytes": 386424,
+    "sha256": "739488b897da0b09a02204308307261fae89303267c5206657f11455e1d02860"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/artifacts/phases_metadata.cubin",
+    "bytes": 386424,
+    "sha256": "0de359a08713ce469ac09863798ec011dcd3c961a49f23da67d8ec52a35f7408"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/artifacts/scheduler_remat.cubin",
+    "bytes": 386424,
+    "sha256": "2343fc81410eb67817fd8376bc5e38ec5e95c5b5380cc084a18f9d20742f7cbf"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/artifacts/scope_guard_candidate.cubin",
+    "bytes": 372712,
+    "sha256": "5165f493fe7af2874bfb57519d8277bff6a4f1243e9923a8272c65bbd764cf9e"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/artifacts/scope_guard_control.cubin",
+    "bytes": 371688,
+    "sha256": "a88c173397aa5db930d93572ff3dcbfb9c01a0b0f5674bc4a39ffc9712c939d2"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/artifacts/single_control.cubin",
+    "bytes": 386424,
+    "sha256": "739488b897da0b09a02204308307261fae89303267c5206657f11455e1d02860"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/artifacts/single_control_lineinfo.cubin",
+    "bytes": 867832,
+    "sha256": "d8d12f9b8e52cdf6368a9d4c3d7546658575719e251aad9657baaf709cbbabd6"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/artifacts/single_metadata_production.cubin",
+    "bytes": 387448,
+    "sha256": "164a5c1432eaa99055ddfd914a6c2c331de32b6f0250c6cc72a198edbe22ddc1"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_metadata_scoped_lineinfo/analysis/full_metrics.json",
+    "bytes": 160967,
+    "sha256": "809ec492f4c148fb37b7d90965d5623c4b25b2acceff165eb129004b5ef971a4"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_metadata_scoped_lineinfo/analysis/full_pc_samples.json",
+    "bytes": 622645,
+    "sha256": "f2f82de35f5fa770f0bfd6fa042647258f7d2f212944eb0b2cdf668f4336fdbf"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_metadata_scoped_lineinfo/analysis/source_metrics.json",
+    "bytes": 18887,
+    "sha256": "b2c45043357f1eedf948823c817382d6a6f449aeb4fba77e43f4aee81510ef05"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_metadata_scoped_lineinfo/analysis/source_pc_samples.json",
+    "bytes": 627784,
+    "sha256": "792163f90fe1ccea860767d8df2807e1681fa65a0b88cd85cd433eaa85583a69"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_metadata_scoped_lineinfo/analysis/top_stall_sass.json",
+    "bytes": 13979,
+    "sha256": "942c848fe87894da68517422a626a50f3139e6a21bd06bf9abb713c3450942cb"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_metadata_scoped_lineinfo/harness/config.json",
+    "bytes": 894,
+    "sha256": "941ec534743e830ce70b9623074927229d9661a9531e02c093b1592129dd19d4"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_metadata_scoped_lineinfo/harness/full_command.json",
+    "bytes": 821,
+    "sha256": "d9251c7d869930c4765b6fbeb709a3ada1d4fa35a22ba2994f40e0090ee0370a"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_metadata_scoped_lineinfo/harness/full_metadata.json",
+    "bytes": 3155,
+    "sha256": "ca39f6861604d983af4936c769d99c46527b00fd5f119756f6beabda1985e4c6"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_metadata_scoped_lineinfo/harness/source_command.json",
+    "bytes": 789,
+    "sha256": "eaffb514a2d836ed170760bfd954d515f3bc20eb681f7c3da594f7fa2f9ec5a5"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_metadata_scoped_lineinfo/harness/source_metadata.json",
+    "bytes": 3155,
+    "sha256": "f8343f2445fa389ee6100ce307acf625d87fe45a38ea25be03229990193b3e84"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_metadata_scoped_lineinfo/reports/full.log",
+    "bytes": 2990,
+    "sha256": "f6dabc304716ebad420fcb68958ef9aba3ba592eeace25b21a49955623ad5cfa"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_metadata_scoped_lineinfo/reports/full.ncu-rep",
+    "bytes": 4811223,
+    "sha256": "3c7f3cc76171afb25486445a21279c553fbb088a8eb246abe8d8bd594ea5d072"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_metadata_scoped_lineinfo/reports/source.log",
+    "bytes": 2679,
+    "sha256": "570ae43eed7a23ad86bedc4b24ac8b537ac1847d05a158d837ac165aa352ac1e"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_metadata_scoped_lineinfo/reports/source.ncu-rep",
+    "bytes": 2922398,
+    "sha256": "f56adc053a1c48a0ba1fa211dc8fa595db991b549a187f4edb5b6ce823efc23a"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_single_control_lineinfo/analysis/full_metrics.json",
+    "bytes": 161035,
+    "sha256": "357629bea8563d1b7b77e08eae7d722fa3f7d83f78e2c90f9366a4a785d7b5df"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_single_control_lineinfo/analysis/full_pc_samples.json",
+    "bytes": 642786,
+    "sha256": "7ba98e7c6c4ac3074142f44e05079dc0f10101531af6cb8736b2b39b0be76a46"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_single_control_lineinfo/analysis/source_metrics.json",
+    "bytes": 18888,
+    "sha256": "73a0267b9310ccb897021091df7ffd629ae45f6af01086c216307f4abfd851e0"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_single_control_lineinfo/analysis/source_pc_samples.json",
+    "bytes": 639453,
+    "sha256": "24c02ce25169a3f7a5bb0e36cf6718a65748c82adf3bef02540c8a4a660cb14a"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_single_control_lineinfo/analysis/top_stall_sass.json",
+    "bytes": 13720,
+    "sha256": "d94e1e2d5f12e3096fdfacefd4168307c9a4fb256c0b68dff08db13a36c90ac2"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_single_control_lineinfo/harness/config.json",
+    "bytes": 881,
+    "sha256": "69851feacee9612e132ba7f502287814b18bb525b9ed525d4463a8edcb9288ea"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_single_control_lineinfo/harness/full_command.json",
+    "bytes": 818,
+    "sha256": "483016afa7f1b7364a70fc657d61739714088ee5f07e1d00f4e19da082fc60ac"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_single_control_lineinfo/harness/full_metadata.json",
+    "bytes": 3142,
+    "sha256": "cd475853b325a13919f929d7bc83d68a7f65ba033e48ffa6ed52ccf4cbc1641f"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_single_control_lineinfo/harness/source_command.json",
+    "bytes": 786,
+    "sha256": "7b7230f2173ff313db510b43e351c8b9c3c0f4d9e84b730fe71c0dbbc08aa9c3"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_single_control_lineinfo/harness/source_metadata.json",
+    "bytes": 3139,
+    "sha256": "13c324b30198ddcdff8c6424f02fb6bf80bdc81f9683eb918e96c5534a5340b9"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_single_control_lineinfo/reports/full.log",
+    "bytes": 2977,
+    "sha256": "38b93bb515cf6cf2c13ba18def09496472f5b5fa1bf12f0b9be9567e76b1d90d"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_single_control_lineinfo/reports/full.ncu-rep",
+    "bytes": 4821512,
+    "sha256": "d5bedb6aa395462c258ea33bc8d2f8e73c80640f70096153714a4aad1bd17253"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_single_control_lineinfo/reports/source.log",
+    "bytes": 2666,
+    "sha256": "b5ae162953d6b0bc313150530a1eb00d9e41faba3f1571fc55b37b18580e1c93"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/profile/validated_single_control_lineinfo/reports/source.ncu-rep",
+    "bytes": 2892529,
+    "sha256": "75beb2c92f62cea1d213d12ba2547bd671b1c7f507974be0cba3ea35d4efcf13"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/arith/epilogue_arith.cuh",
+    "bytes": 10689,
+    "sha256": "0a0a1c8c48f43d3533144b7a8cdf9ed40aa13fd6c36f3a85eeaadf3d79129c98"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/arith/exp_offset.cuh",
+    "bytes": 6916,
+    "sha256": "1e49492b96e5ffc7e61033dfee570cf271fb395519a101cdce5db299877d6941"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/arith/mainloop_arith.cuh",
+    "bytes": 30688,
+    "sha256": "0359b08464e835d4bf20dca2ecd8da1870a6648640f0a29dab78da008108b1c2"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/datatype/base_conversion.cuh",
+    "bytes": 1411,
+    "sha256": "2abd001be09a5cee4609f3e0123f981143e4157a6a28f893a9f1b37fb7dc8f73"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/datatype/dequant.cuh",
+    "bytes": 8858,
+    "sha256": "a2d90418bf32be15dee0dd49adc1071d1e527969aa5694fd4dcad410ad9cd80d"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/datatype/dequant_fused.cuh",
+    "bytes": 2554,
+    "sha256": "f424681b654a114f08fd07bc71dce4f2b9991c9a692e9d74178c3a7c3ed54561"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/datatype/dequant_native.cuh",
+    "bytes": 6129,
+    "sha256": "62c52ae50591060f13a2d4d83d7c6572d6227bf625a4001fb77860dee326fa8a"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/datatype/dequant_prepare.cuh",
+    "bytes": 3126,
+    "sha256": "d1b17ca2bfef89a836f4afad5d18fad50f6c331aa8118221261b13f99bbc5f28"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/datatype/dequant_single.cuh",
+    "bytes": 9366,
+    "sha256": "a107d41a1e6560315ae2c2b7e9776819db6f4f0ac8808eac2e0aec2c7e8bab0d"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/datatype/dtypes.cuh",
+    "bytes": 2957,
+    "sha256": "5880085b25479eee83a42daf261a26fa2d0139c5452fb979279047c9c8ea8118"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/epilogue/gmem_writer.cuh",
+    "bytes": 11293,
+    "sha256": "429cb068e24d1106a4e59a420f29bd61491353d0bd5eb64132c4b8da4e9710df"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/epilogue/pipeline.cuh",
+    "bytes": 7876,
+    "sha256": "ff293e2d9401769e7acad74331b573bff8e98bb190092956652ae634e53fed48"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/epilogue/smem_reducer.cuh",
+    "bytes": 4930,
+    "sha256": "221d30e929c2fc14a31fb4839b3ea219f6a818c9f4322109f7e5eb37bdbb52c6"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/epilogue/smem_writer.cuh",
+    "bytes": 15330,
+    "sha256": "2ea7af1603a00650ca758a24223b9bfdfd5deea9b5610d15c2a84ff86bc01c51"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/kernel/dequant_weight.cuh",
+    "bytes": 1590,
+    "sha256": "29203ea109247d66250f14ced9cb8402e5c9addcec39c0d739fd4fbbd07c4a89"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/kernel/humming.cuh",
+    "bytes": 9902,
+    "sha256": "cc024555ace2453d237f90effea884bb4d52ce1f331d22a37117a52bf673563d"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/kernel/humming_umma.cuh",
+    "bytes": 21849,
+    "sha256": "ba52a1607acf4472d3ea89bbe0f7fc2a911c03010278ed8cd08040de6d344c37"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/kernel/humming_ws.cuh",
+    "bytes": 12324,
+    "sha256": "70b88113671d993fad05643b60380ad95f3965d5e91ee10319efd0904baf18c6"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/kernel/pack_weight.cuh",
+    "bytes": 3250,
+    "sha256": "bdb9ce0342d75fbfe950327699954bb3565885421a22fcc4ccf71f123b2b5b0a"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/kernel/process.cuh",
+    "bytes": 13789,
+    "sha256": "3d4b0d56aa1bd877de0071c8a499f258680ac543cd1a60ec336615426705ba4e"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/kernel/process_input/activation.cuh",
+    "bytes": 6574,
+    "sha256": "a52a32bf45c8e1de80d3a052944eff05219ae29dcf105309ce95e179bb905996"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/kernel/process_input/context.cuh",
+    "bytes": 10115,
+    "sha256": "5e190eb0362812515d630038ab369578b08824db0fd136c0bd6b1889e26dddec"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/kernel/process_input/hadamard.cuh",
+    "bytes": 3468,
+    "sha256": "eb15fc31d322ba8904c967c5cd1f9fd46512d872b46e3cffce949cdb7d042a0a"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/kernel/process_input/quantization.cuh",
+    "bytes": 22085,
+    "sha256": "570b0e5477d62e2782fd5cd24e83d75d219c64aaaa0013da4c18ce684b619775"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/kernel/process_input/thread_task.cuh",
+    "bytes": 1489,
+    "sha256": "22b935f2af6daeb8c56de356fd5f9ca37110f8458f282e6a20e18d1f570731b1"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/kernel/process_input.cuh",
+    "bytes": 13609,
+    "sha256": "a8cbe5f8964d840452a85e950a8a9d00afbd2a38ab37909c8c564f9f2c64dd6b"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/kernel/process_mxfp4.cuh",
+    "bytes": 2079,
+    "sha256": "a3be517bcc506854a6aab4deabf5aecc5889a86a14186a080324e511eaffceea"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/kernel/quant_weight.cuh",
+    "bytes": 11423,
+    "sha256": "ee46c70544e1d366e6233432b51ba1b3c245299868e4b409db1b62bfdfb3baed"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/kernel/tops_bench.cuh",
+    "bytes": 1676,
+    "sha256": "d58f6d84fae5228110c1d29240342da7b6827b8942527dd54c093f491ecd783f"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/g2s_loader/loader_a.cuh",
+    "bytes": 9772,
+    "sha256": "42a9cca3fb59c05e29d32eb7c8bbe5f7da7c42378355454424808be0c80cbd6d"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/g2s_loader/loader_as.cuh",
+    "bytes": 17582,
+    "sha256": "7266bbce17615c55f590bf05ace31d9e130fa83060c192f35e499827ce341c50"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/g2s_loader/loader_b.cuh",
+    "bytes": 9880,
+    "sha256": "6feb815b123cf7bd97fafc162d0b61228729f241e50f732386e3dbda03a214ef"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/g2s_loader/loader_bias.cuh",
+    "bytes": 1975,
+    "sha256": "245ab688ef7bf9bc3cb194e9aa06ba231818b4780fd62d7a62abae6f4ec12948"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/g2s_loader/loader_bs.cuh",
+    "bytes": 7973,
+    "sha256": "21e9bf79a8f843a1f176cd670690a584fea0b508d4e52c9b8a54060597e3b5ee"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/g2s_loader/loader_bs2.cuh",
+    "bytes": 1971,
+    "sha256": "80e5fb118093ffa702720b3695df89d97c20b995780fa117bfb72f957b9c9b4d"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/g2s_loader/loader_bzp.cuh",
+    "bytes": 4107,
+    "sha256": "29139171224b0f2f4578e57f94dda13649a9637c82d92ceea53861ae57e732cc"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/g2s_pipeline.cuh",
+    "bytes": 22367,
+    "sha256": "be2e6bfd5b5dd187d4ada9c7931a491e5e1c85abe3662d49a8931aa400fc85b8"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/s2r_loader/loader_a.cuh",
+    "bytes": 2996,
+    "sha256": "325fbcb2b4bd794dae913945aeb796ef2dd7eadf07b2de16308c92a3856bf7ec"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/s2r_loader/loader_as.cuh",
+    "bytes": 4146,
+    "sha256": "34bb40e1f614efa8e46447cc36cb06e7e5964a7dd55c26510fa5b2de3ac6ccbf"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/s2r_loader/loader_b.cuh",
+    "bytes": 6673,
+    "sha256": "29ea66e70d1f1968de39aba91a1b5a2816bd6f12ffb0d65ab454706dd9297ff3"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/s2r_loader/loader_bias.cuh",
+    "bytes": 1687,
+    "sha256": "f04c87f9e58cbf0c6cc1d3dd627b60ad9c874869fc49ff102f49bf0250f468f0"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/s2r_loader/loader_bs.cuh",
+    "bytes": 10417,
+    "sha256": "02f2459b5f3f58c5d1f5282639cbb7040da0f5bf513c07bed28998b4118e79dd"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/s2r_loader/loader_bzp.cuh",
+    "bytes": 3400,
+    "sha256": "f020906af7b9b54a415cd3281741284b59b15d9cf2c34fc28708de9eb42bba04"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/s2r_pipeline.cuh",
+    "bytes": 6049,
+    "sha256": "68038c85ffb635c2bb9a82f20a2e0bba31fd0625e8dbd5bce2949988909dd372"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/mma/all.cuh",
+    "bytes": 874,
+    "sha256": "f2cf035acecf4bd55340a95020c4e589f1f6b7e5cb44611f17a3731f5813da68"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/mma/mxmma.cuh",
+    "bytes": 7816,
+    "sha256": "99fa742f5b83b10b6deaab8065da97548f22634b8233e06a8354fde7f5b70eea"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/mma/umma.cuh",
+    "bytes": 23113,
+    "sha256": "43f79f8515e284743178a14f30295b6b9331f7c1cb50339645ff54a089aca9c8"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/mma/wgmma.cuh",
+    "bytes": 12643,
+    "sha256": "51ae6c236de93293fd799ab92f68310eee60025177e1d9ab7661e5873b82ac34"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/mma/wmma.cuh",
+    "bytes": 7306,
+    "sha256": "7666f08f013d083d632601dfaf75100c1fdb6f5a240bdce5293779da666664b5"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/scheduler.cuh",
+    "bytes": 17720,
+    "sha256": "f6d8593599b9ac699c511f5638c820a5eb08e9a55e28f6244847af5cef96225b"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/all.cuh",
+    "bytes": 430,
+    "sha256": "7cfd604795f05da3598333a6d8e4638a3523134036966c12d07b85b190f79ccb"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/base.cuh",
+    "bytes": 3159,
+    "sha256": "f33fb01cdb2d2384728ba7f959af8b8011c995008652774f1821a7d2c6a96606"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/context.cuh",
+    "bytes": 12587,
+    "sha256": "8377c2fe8bff6dfb53bb28f5557ebfab508ea64334159005a629918bd296f6ee"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/enum.cuh",
+    "bytes": 823,
+    "sha256": "6a1bd5ff43155c7fe51179a5974d06b86175818574d445bbf4ec032d7d457997"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/barrier.cuh",
+    "bytes": 6280,
+    "sha256": "851d2cc785c295e573265b323ce39037e2577e06edb3136590a9f07e82ce8790"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/legacy_load.cuh",
+    "bytes": 12506,
+    "sha256": "b31344764602e889f90432f39526eefd19885a681f0ffecc4865a9e58448ca41"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/math.cuh",
+    "bytes": 751,
+    "sha256": "fbb9012c8c0f12747130a4a0da2db6adf642fdfad80f2ead11c54b5557173c6f"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/shared.cuh",
+    "bytes": 4707,
+    "sha256": "c328ff1d86c9078f008ca6e048f2f3686f5f6d6db0602c2be085eb51f505924c"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/tcgen05.cuh",
+    "bytes": 20272,
+    "sha256": "7766f3388002623a4d64d86dda7e4541387ca7bd06ce59ea601c3ea57e2155fa"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/tma.cuh",
+    "bytes": 15478,
+    "sha256": "b15e3f34cc3eaaa2166e88a4d80695f7a828623945732d641da5fa28f048f3e3"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/warp.cuh",
+    "bytes": 749,
+    "sha256": "b0fde9b624450ae0a5a928dab091d0e9d0dad005efee695277692e1840ef89a4"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/wgmma.cuh",
+    "bytes": 659,
+    "sha256": "61780c7b2551c8ece346b516cd773ec5aed1eb9bf9376322f245bd4e869c4619"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/storage.cuh",
+    "bytes": 15571,
+    "sha256": "eaf9f0a6dc1004ba09cc54cea9a7572f2471c6b2a572bb72988edf0f91f80de9"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/arith/epilogue_arith.cuh",
+    "bytes": 10689,
+    "sha256": "0a0a1c8c48f43d3533144b7a8cdf9ed40aa13fd6c36f3a85eeaadf3d79129c98"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/arith/exp_offset.cuh",
+    "bytes": 6916,
+    "sha256": "1e49492b96e5ffc7e61033dfee570cf271fb395519a101cdce5db299877d6941"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/arith/mainloop_arith.cuh",
+    "bytes": 30688,
+    "sha256": "0359b08464e835d4bf20dca2ecd8da1870a6648640f0a29dab78da008108b1c2"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/datatype/base_conversion.cuh",
+    "bytes": 1411,
+    "sha256": "2abd001be09a5cee4609f3e0123f981143e4157a6a28f893a9f1b37fb7dc8f73"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/datatype/dequant.cuh",
+    "bytes": 8858,
+    "sha256": "a2d90418bf32be15dee0dd49adc1071d1e527969aa5694fd4dcad410ad9cd80d"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/datatype/dequant_fused.cuh",
+    "bytes": 2554,
+    "sha256": "f424681b654a114f08fd07bc71dce4f2b9991c9a692e9d74178c3a7c3ed54561"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/datatype/dequant_native.cuh",
+    "bytes": 6129,
+    "sha256": "62c52ae50591060f13a2d4d83d7c6572d6227bf625a4001fb77860dee326fa8a"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/datatype/dequant_prepare.cuh",
+    "bytes": 3126,
+    "sha256": "d1b17ca2bfef89a836f4afad5d18fad50f6c331aa8118221261b13f99bbc5f28"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/datatype/dequant_single.cuh",
+    "bytes": 9366,
+    "sha256": "a107d41a1e6560315ae2c2b7e9776819db6f4f0ac8808eac2e0aec2c7e8bab0d"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/datatype/dtypes.cuh",
+    "bytes": 2957,
+    "sha256": "5880085b25479eee83a42daf261a26fa2d0139c5452fb979279047c9c8ea8118"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/epilogue/gmem_writer.cuh",
+    "bytes": 11293,
+    "sha256": "429cb068e24d1106a4e59a420f29bd61491353d0bd5eb64132c4b8da4e9710df"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/epilogue/pipeline.cuh",
+    "bytes": 7876,
+    "sha256": "ff293e2d9401769e7acad74331b573bff8e98bb190092956652ae634e53fed48"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/epilogue/smem_reducer.cuh",
+    "bytes": 4930,
+    "sha256": "221d30e929c2fc14a31fb4839b3ea219f6a818c9f4322109f7e5eb37bdbb52c6"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/epilogue/smem_writer.cuh",
+    "bytes": 15330,
+    "sha256": "2ea7af1603a00650ca758a24223b9bfdfd5deea9b5610d15c2a84ff86bc01c51"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/kernel/dequant_weight.cuh",
+    "bytes": 1590,
+    "sha256": "29203ea109247d66250f14ced9cb8402e5c9addcec39c0d739fd4fbbd07c4a89"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/kernel/humming.cuh",
+    "bytes": 9902,
+    "sha256": "cc024555ace2453d237f90effea884bb4d52ce1f331d22a37117a52bf673563d"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/kernel/humming_umma.cuh",
+    "bytes": 21849,
+    "sha256": "ba52a1607acf4472d3ea89bbe0f7fc2a911c03010278ed8cd08040de6d344c37"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/kernel/humming_ws.cuh",
+    "bytes": 12324,
+    "sha256": "70b88113671d993fad05643b60380ad95f3965d5e91ee10319efd0904baf18c6"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/kernel/pack_weight.cuh",
+    "bytes": 3250,
+    "sha256": "bdb9ce0342d75fbfe950327699954bb3565885421a22fcc4ccf71f123b2b5b0a"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/kernel/process.cuh",
+    "bytes": 13789,
+    "sha256": "3d4b0d56aa1bd877de0071c8a499f258680ac543cd1a60ec336615426705ba4e"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/kernel/process_input/activation.cuh",
+    "bytes": 6574,
+    "sha256": "a52a32bf45c8e1de80d3a052944eff05219ae29dcf105309ce95e179bb905996"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/kernel/process_input/context.cuh",
+    "bytes": 10115,
+    "sha256": "5e190eb0362812515d630038ab369578b08824db0fd136c0bd6b1889e26dddec"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/kernel/process_input/hadamard.cuh",
+    "bytes": 3468,
+    "sha256": "eb15fc31d322ba8904c967c5cd1f9fd46512d872b46e3cffce949cdb7d042a0a"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/kernel/process_input/quantization.cuh",
+    "bytes": 22085,
+    "sha256": "570b0e5477d62e2782fd5cd24e83d75d219c64aaaa0013da4c18ce684b619775"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/kernel/process_input/thread_task.cuh",
+    "bytes": 1489,
+    "sha256": "22b935f2af6daeb8c56de356fd5f9ca37110f8458f282e6a20e18d1f570731b1"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/kernel/process_input.cuh",
+    "bytes": 13609,
+    "sha256": "a8cbe5f8964d840452a85e950a8a9d00afbd2a38ab37909c8c564f9f2c64dd6b"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/kernel/process_mxfp4.cuh",
+    "bytes": 2079,
+    "sha256": "a3be517bcc506854a6aab4deabf5aecc5889a86a14186a080324e511eaffceea"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/kernel/quant_weight.cuh",
+    "bytes": 11423,
+    "sha256": "ee46c70544e1d366e6233432b51ba1b3c245299868e4b409db1b62bfdfb3baed"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/kernel/tops_bench.cuh",
+    "bytes": 1676,
+    "sha256": "d58f6d84fae5228110c1d29240342da7b6827b8942527dd54c093f491ecd783f"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/memory/g2s_loader/loader_a.cuh",
+    "bytes": 9772,
+    "sha256": "42a9cca3fb59c05e29d32eb7c8bbe5f7da7c42378355454424808be0c80cbd6d"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/memory/g2s_loader/loader_as.cuh",
+    "bytes": 17582,
+    "sha256": "7266bbce17615c55f590bf05ace31d9e130fa83060c192f35e499827ce341c50"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/memory/g2s_loader/loader_b.cuh",
+    "bytes": 9880,
+    "sha256": "6feb815b123cf7bd97fafc162d0b61228729f241e50f732386e3dbda03a214ef"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/memory/g2s_loader/loader_bias.cuh",
+    "bytes": 1975,
+    "sha256": "245ab688ef7bf9bc3cb194e9aa06ba231818b4780fd62d7a62abae6f4ec12948"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/memory/g2s_loader/loader_bs.cuh",
+    "bytes": 7973,
+    "sha256": "21e9bf79a8f843a1f176cd670690a584fea0b508d4e52c9b8a54060597e3b5ee"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/memory/g2s_loader/loader_bs2.cuh",
+    "bytes": 1971,
+    "sha256": "80e5fb118093ffa702720b3695df89d97c20b995780fa117bfb72f957b9c9b4d"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/memory/g2s_loader/loader_bzp.cuh",
+    "bytes": 4107,
+    "sha256": "29139171224b0f2f4578e57f94dda13649a9637c82d92ceea53861ae57e732cc"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/memory/g2s_pipeline.cuh",
+    "bytes": 22367,
+    "sha256": "be2e6bfd5b5dd187d4ada9c7931a491e5e1c85abe3662d49a8931aa400fc85b8"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/memory/s2r_loader/loader_a.cuh",
+    "bytes": 2996,
+    "sha256": "325fbcb2b4bd794dae913945aeb796ef2dd7eadf07b2de16308c92a3856bf7ec"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/memory/s2r_loader/loader_as.cuh",
+    "bytes": 4146,
+    "sha256": "34bb40e1f614efa8e46447cc36cb06e7e5964a7dd55c26510fa5b2de3ac6ccbf"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/memory/s2r_loader/loader_b.cuh",
+    "bytes": 6673,
+    "sha256": "29ea66e70d1f1968de39aba91a1b5a2816bd6f12ffb0d65ab454706dd9297ff3"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/memory/s2r_loader/loader_bias.cuh",
+    "bytes": 1687,
+    "sha256": "f04c87f9e58cbf0c6cc1d3dd627b60ad9c874869fc49ff102f49bf0250f468f0"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/memory/s2r_loader/loader_bs.cuh",
+    "bytes": 10417,
+    "sha256": "02f2459b5f3f58c5d1f5282639cbb7040da0f5bf513c07bed28998b4118e79dd"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/memory/s2r_loader/loader_bzp.cuh",
+    "bytes": 3400,
+    "sha256": "f020906af7b9b54a415cd3281741284b59b15d9cf2c34fc28708de9eb42bba04"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/memory/s2r_pipeline.cuh",
+    "bytes": 6049,
+    "sha256": "68038c85ffb635c2bb9a82f20a2e0bba31fd0625e8dbd5bce2949988909dd372"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/mma/all.cuh",
+    "bytes": 874,
+    "sha256": "f2cf035acecf4bd55340a95020c4e589f1f6b7e5cb44611f17a3731f5813da68"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/mma/mxmma.cuh",
+    "bytes": 7816,
+    "sha256": "99fa742f5b83b10b6deaab8065da97548f22634b8233e06a8354fde7f5b70eea"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/mma/umma.cuh",
+    "bytes": 23113,
+    "sha256": "43f79f8515e284743178a14f30295b6b9331f7c1cb50339645ff54a089aca9c8"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/mma/wgmma.cuh",
+    "bytes": 12643,
+    "sha256": "51ae6c236de93293fd799ab92f68310eee60025177e1d9ab7661e5873b82ac34"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/mma/wmma.cuh",
+    "bytes": 7306,
+    "sha256": "7666f08f013d083d632601dfaf75100c1fdb6f5a240bdce5293779da666664b5"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/scheduler.cuh",
+    "bytes": 19922,
+    "sha256": "a2e62c78c70579d67ae0cd4d6ba5aae24e14e32e7e290d171ce098537e476682"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/utils/all.cuh",
+    "bytes": 430,
+    "sha256": "7cfd604795f05da3598333a6d8e4638a3523134036966c12d07b85b190f79ccb"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/utils/base.cuh",
+    "bytes": 3159,
+    "sha256": "f33fb01cdb2d2384728ba7f959af8b8011c995008652774f1821a7d2c6a96606"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/utils/context.cuh",
+    "bytes": 12587,
+    "sha256": "8377c2fe8bff6dfb53bb28f5557ebfab508ea64334159005a629918bd296f6ee"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/utils/enum.cuh",
+    "bytes": 823,
+    "sha256": "6a1bd5ff43155c7fe51179a5974d06b86175818574d445bbf4ec032d7d457997"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/utils/ptx/barrier.cuh",
+    "bytes": 6280,
+    "sha256": "851d2cc785c295e573265b323ce39037e2577e06edb3136590a9f07e82ce8790"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/utils/ptx/legacy_load.cuh",
+    "bytes": 12506,
+    "sha256": "b31344764602e889f90432f39526eefd19885a681f0ffecc4865a9e58448ca41"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/utils/ptx/math.cuh",
+    "bytes": 751,
+    "sha256": "fbb9012c8c0f12747130a4a0da2db6adf642fdfad80f2ead11c54b5557173c6f"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/utils/ptx/shared.cuh",
+    "bytes": 4707,
+    "sha256": "c328ff1d86c9078f008ca6e048f2f3686f5f6d6db0602c2be085eb51f505924c"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/utils/ptx/tcgen05.cuh",
+    "bytes": 20272,
+    "sha256": "7766f3388002623a4d64d86dda7e4541387ca7bd06ce59ea601c3ea57e2155fa"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/utils/ptx/tma.cuh",
+    "bytes": 15478,
+    "sha256": "b15e3f34cc3eaaa2166e88a4d80695f7a828623945732d641da5fa28f048f3e3"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/utils/ptx/warp.cuh",
+    "bytes": 749,
+    "sha256": "b0fde9b624450ae0a5a928dab091d0e9d0dad005efee695277692e1840ef89a4"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/utils/ptx/wgmma.cuh",
+    "bytes": 659,
+    "sha256": "61780c7b2551c8ece346b516cd773ec5aed1eb9bf9376322f245bd4e869c4619"
+  },
+  {
+    "path": "/gxl-workspace/humming_single_lifetime_20261206/metadata_scoped/include/humming/utils/storage.cuh",
+    "bytes": 15571,
+    "sha256": "eaf9f0a6dc1004ba09cc54cea9a7572f2471c6b2a572bb72988edf0f91f80de9"
+  }
+]

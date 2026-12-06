@@ -1,0 +1,152 @@
+{
+  "single_control": {
+    "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "native_text_sha256": "6df3f88882d8b25d6af50daa99e741066ea1981a34e8db40e820cd74fe0ad547",
+    "same_native_text_as_control": true,
+    "instructions": 2784,
+    "text_bytes": 44544,
+    "max_gpr_index": 154,
+    "qgmma": 32,
+    "ffma": 384,
+    "waits": {
+      "gsb0,0x0": 8
+    },
+    "local_instructions": [],
+    "instructions_delta_from_control": 0
+  },
+  "late_coordinates": {
+    "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "native_text_sha256": "5ef835f1494480ee29b7c1f1316f472993bfd6258917adb11cdce277dce8733b",
+    "same_native_text_as_control": false,
+    "instructions": 2800,
+    "text_bytes": 44800,
+    "max_gpr_index": 145,
+    "qgmma": 32,
+    "ffma": 384,
+    "waits": {
+      "gsb0,0x0": 8
+    },
+    "local_instructions": [],
+    "instructions_delta_from_control": 16
+  },
+  "late_output": {
+    "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "native_text_sha256": "3eb050918552a06bddef50716ead9d835ee7289afe7decabd3f987a806b54f7b",
+    "same_native_text_as_control": false,
+    "instructions": 2784,
+    "text_bytes": 44544,
+    "max_gpr_index": 142,
+    "qgmma": 32,
+    "ffma": 384,
+    "waits": {
+      "gsb0,0x0": 8
+    },
+    "local_instructions": [],
+    "instructions_delta_from_control": 0
+  },
+  "packed_phases": {
+    "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "native_text_sha256": "6df3f88882d8b25d6af50daa99e741066ea1981a34e8db40e820cd74fe0ad547",
+    "same_native_text_as_control": true,
+    "instructions": 2784,
+    "text_bytes": 44544,
+    "max_gpr_index": 154,
+    "qgmma": 32,
+    "ffma": 384,
+    "waits": {
+      "gsb0,0x0": 8
+    },
+    "local_instructions": [],
+    "instructions_delta_from_control": 0
+  },
+  "scheduler_remat": {
+    "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "native_text_sha256": "65603443dc20fa7ec04bf7a32c4f80cfdc4be6961134c72afc7d7832dbf0018d",
+    "same_native_text_as_control": false,
+    "instructions": 2784,
+    "text_bytes": 44544,
+    "max_gpr_index": 153,
+    "qgmma": 32,
+    "ffma": 384,
+    "waits": {
+      "gsb0,0x0": 8
+    },
+    "local_instructions": [],
+    "instructions_delta_from_control": 0
+  },
+  "expert_remat": {
+    "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "native_text_sha256": "9b528a2dae59fb8aed72b45c312bed4759209f86c73bade2dee296bd342b893e",
+    "same_native_text_as_control": false,
+    "instructions": 2776,
+    "text_bytes": 44416,
+    "max_gpr_index": 156,
+    "qgmma": 32,
+    "ffma": 384,
+    "waits": {
+      "gsb0,0x0": 8
+    },
+    "local_instructions": [],
+    "instructions_delta_from_control": -8
+  },
+  "metadata_remat": {
+    "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "native_text_sha256": "583baa4395e68aaa44147dccb199ed56f399ab5ef60b9a0d4b551c7efa2d255b",
+    "same_native_text_as_control": false,
+    "instructions": 2784,
+    "text_bytes": 44544,
+    "max_gpr_index": 155,
+    "qgmma": 32,
+    "ffma": 384,
+    "waits": {
+      "gsb0,0x0": 8
+    },
+    "local_instructions": [],
+    "instructions_delta_from_control": 0
+  },
+  "output_phases": {
+    "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "native_text_sha256": "3eb050918552a06bddef50716ead9d835ee7289afe7decabd3f987a806b54f7b",
+    "same_native_text_as_control": false,
+    "instructions": 2784,
+    "text_bytes": 44544,
+    "max_gpr_index": 142,
+    "qgmma": 32,
+    "ffma": 384,
+    "waits": {
+      "gsb0,0x0": 8
+    },
+    "local_instructions": [],
+    "instructions_delta_from_control": 0
+  },
+  "phases_metadata": {
+    "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "native_text_sha256": "583baa4395e68aaa44147dccb199ed56f399ab5ef60b9a0d4b551c7efa2d255b",
+    "same_native_text_as_control": false,
+    "instructions": 2784,
+    "text_bytes": 44544,
+    "max_gpr_index": 155,
+    "qgmma": 32,
+    "ffma": 384,
+    "waits": {
+      "gsb0,0x0": 8
+    },
+    "local_instructions": [],
+    "instructions_delta_from_control": 0
+  },
+  "all_lifetimes": {
+    "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+    "native_text_sha256": "fda978206e27d689f97067f18408f3859150a8666a9cf653173d85efb2b7538f",
+    "same_native_text_as_control": false,
+    "instructions": 2784,
+    "text_bytes": 44544,
+    "max_gpr_index": 139,
+    "qgmma": 32,
+    "ffma": 384,
+    "waits": {
+      "gsb0,0x0": 8
+    },
+    "local_instructions": [],
+    "instructions_delta_from_control": 0
+  }
+}

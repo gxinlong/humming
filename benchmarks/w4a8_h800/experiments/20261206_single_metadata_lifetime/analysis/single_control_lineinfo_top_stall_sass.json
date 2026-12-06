@@ -1,0 +1,410 @@
+{
+  "long_scoreboard": [
+    {
+      "pc": "0x7fd69b7dffe0",
+      "count": 4529.0,
+      "sass": "@!P0  BRA 0x7fd69b7e8510",
+      "preceding_sass": "      SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR4], R4",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/g2s_pipeline.cuh",
+        "line": 388
+      }
+    },
+    {
+      "pc": "0x7fd69b7e0450",
+      "count": 1279.0,
+      "sass": "@!P0  BRA 0x7fd69b7e8580",
+      "preceding_sass": "      SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR4], R4",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/g2s_pipeline.cuh",
+        "line": 388
+      }
+    },
+    {
+      "pc": "0x7fd69b7e08c0",
+      "count": 838.0,
+      "sass": "@!P0  BRA 0x7fd69b7e85f0",
+      "preceding_sass": "      SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR4], R4",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/g2s_pipeline.cuh",
+        "line": 388
+      }
+    },
+    {
+      "pc": "0x7fd69b7e4950",
+      "count": 622.0,
+      "sass": "@!P0  BRA 0x7fd69b7e8950",
+      "preceding_sass": "      SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR4], R97",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/barrier.cuh",
+        "line": 152
+      }
+    },
+    {
+      "pc": "0x7fd69b7e2280",
+      "count": 613.0,
+      "sass": "@!P0  BRA 0x7fd69b7e8750",
+      "preceding_sass": "      SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR7], R97",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/barrier.cuh",
+        "line": 152
+      }
+    },
+    {
+      "pc": "0x7fd69b7e2c40",
+      "count": 598.0,
+      "sass": "@!P0  BRA 0x7fd69b7e87d0",
+      "preceding_sass": "      SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR4], R97",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/barrier.cuh",
+        "line": 152
+      }
+    },
+    {
+      "pc": "0x7fd69b7e5cb0",
+      "count": 580.0,
+      "sass": "@!P0  BRA 0x7fd69b7e8a50",
+      "preceding_sass": "      SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR4], R97",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/barrier.cuh",
+        "line": 152
+      }
+    },
+    {
+      "pc": "0x7fd69b7e35f0",
+      "count": 565.0,
+      "sass": "@!P0  BRA 0x7fd69b7e8850",
+      "preceding_sass": "      SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR4], R97",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/barrier.cuh",
+        "line": 152
+      }
+    },
+    {
+      "pc": "0x7fd69b7e3fa0",
+      "count": 562.0,
+      "sass": "@!P0  BRA 0x7fd69b7e88d0",
+      "preceding_sass": "      SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR4], R97",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/barrier.cuh",
+        "line": 152
+      }
+    },
+    {
+      "pc": "0x7fd69b7e5300",
+      "count": 559.0,
+      "sass": "@!P0  BRA 0x7fd69b7e89d0",
+      "preceding_sass": "      SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR4], R97",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/barrier.cuh",
+        "line": 152
+      }
+    }
+  ],
+  "dispatch_stall": [
+    {
+      "pc": "0x7fd69b7e5c90",
+      "count": 50.0,
+      "sass": "      QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR12], R24, gsb0",
+      "preceding_sass": "      WARPGROUP.ARRIVE",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/wgmma.cuh",
+        "line": 6
+      }
+    },
+    {
+      "pc": "0x7fd69b7e6680",
+      "count": 49.0,
+      "sass": "      IMAD.U32 R4, R4, -0x80000000, RZ",
+      "preceding_sass": "      SEL R4, RZ, 0x1, !P0",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/g2s_pipeline.cuh",
+        "line": 476
+      }
+    },
+    {
+      "pc": "0x7fd69b7e5cb0",
+      "count": 46.0,
+      "sass": "@!P0  BRA 0x7fd69b7e8a50",
+      "preceding_sass": "      SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR4], R97",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/barrier.cuh",
+        "line": 152
+      }
+    },
+    {
+      "pc": "0x7fd69b7e3c70",
+      "count": 41.0,
+      "sass": "      LOP3.LUT R7, R7, 0x1010101, RZ, 0xc0, !PT",
+      "preceding_sass": "      LOP3.LUT R80, R80, 0xf0f0f0f, RZ, 0xc0, !PT",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/datatype/dequant_single.cuh",
+        "line": 66
+      }
+    },
+    {
+      "pc": "0x7fd69b7e3f80",
+      "count": 41.0,
+      "sass": "      QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR12], R24, gsb0",
+      "preceding_sass": "      WARPGROUP.ARRIVE",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/wgmma.cuh",
+        "line": 6
+      }
+    },
+    {
+      "pc": "0x7fd69b7e4fd0",
+      "count": 40.0,
+      "sass": "      LOP3.LUT R7, R7, 0x1010101, RZ, 0xc0, !PT",
+      "preceding_sass": "      LOP3.LUT R80, R80, 0xf0f0f0f, RZ, 0xc0, !PT",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/datatype/dequant_single.cuh",
+        "line": 66
+      }
+    },
+    {
+      "pc": "0x7fd69b7e6640",
+      "count": 38.0,
+      "sass": "      QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR12], R24, gsb0",
+      "preceding_sass": "      WARPGROUP.ARRIVE",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/wgmma.cuh",
+        "line": 6
+      }
+    },
+    {
+      "pc": "0x7fd69b7e52e0",
+      "count": 37.0,
+      "sass": "      QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR12], R24, gsb0",
+      "preceding_sass": "      WARPGROUP.ARRIVE",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/wgmma.cuh",
+        "line": 6
+      }
+    },
+    {
+      "pc": "0x7fd69b7e66a0",
+      "count": 37.0,
+      "sass": "@!P0  BRA 0x7fd69b7e8ad0",
+      "preceding_sass": "      SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR9], R4",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/g2s_pipeline.cuh",
+        "line": 476
+      }
+    },
+    {
+      "pc": "0x7fd69b7e35f0",
+      "count": 36.0,
+      "sass": "@!P0  BRA 0x7fd69b7e8850",
+      "preceding_sass": "      SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR4], R97",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/barrier.cuh",
+        "line": 152
+      }
+    }
+  ],
+  "wait": [
+    {
+      "pc": "0x7fd69b7e0770",
+      "count": 222.0,
+      "sass": "@P2   BRA 0x7fd69b7e03a0",
+      "preceding_sass": "      ULOP3.LUT UR29, UR29, UR4, URZ, 0x3c, !UPT",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/base.cuh",
+        "line": 38
+      }
+    },
+    {
+      "pc": "0x7fd69b7e0850",
+      "count": 217.0,
+      "sass": "@!P0  BRA 0x7fd69b7e0be0",
+      "preceding_sass": "      ISETP.NE.AND P2, PT, R8, 0x8, PT",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/g2s_pipeline.cuh",
+        "line": 385
+      }
+    },
+    {
+      "pc": "0x7fd69b7e03e0",
+      "count": 208.0,
+      "sass": "@!P0  BRA 0x7fd69b7e0770",
+      "preceding_sass": "      ISETP.NE.AND P2, PT, R8, 0x8, PT",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/g2s_pipeline.cuh",
+        "line": 385
+      }
+    },
+    {
+      "pc": "0x7fd69b7e0be0",
+      "count": 200.0,
+      "sass": "@P2   BRA 0x7fd69b7e0810",
+      "preceding_sass": "      ULOP3.LUT UR29, UR29, UR4, URZ, 0x3c, !UPT",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/base.cuh",
+        "line": 38
+      }
+    },
+    {
+      "pc": "0x7fd69b7e0300",
+      "count": 189.0,
+      "sass": "@P2   BRA 0x7fd69b7dff30",
+      "preceding_sass": "      ULOP3.LUT UR29, UR29, UR4, URZ, 0x3c, !UPT",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/base.cuh",
+        "line": 38
+      }
+    },
+    {
+      "pc": "0x7fd69b7e0cc0",
+      "count": 183.0,
+      "sass": "@!P0  BRA 0x7fd69b7e1050",
+      "preceding_sass": "      ISETP.NE.AND P2, PT, R8, 0x8, PT",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/memory/g2s_pipeline.cuh",
+        "line": 385
+      }
+    },
+    {
+      "pc": "0x7fd69b7dff70",
+      "count": 149.0,
+      "sass": "@!P0  BRA 0x7fd69b7e0300",
+      "preceding_sass": "      ISETP.NE.AND P2, PT, R8, 0x8, PT",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/kernel/humming_ws.cuh",
+        "line": 126
+      }
+    },
+    {
+      "pc": "0x7fd69b7e4960",
+      "count": 125.0,
+      "sass": "      LDS.128 R4, [R20+UR6+0x1d400]",
+      "preceding_sass": "@!P0  BRA 0x7fd69b7e8950",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/kernel/humming_ws.cuh",
+        "line": 203
+      }
+    },
+    {
+      "pc": "0x7fd69b7e5cc0",
+      "count": 116.0,
+      "sass": "      LDS.128 R4, [R20+UR6+0x27c00]",
+      "preceding_sass": "@!P0  BRA 0x7fd69b7e8a50",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/kernel/humming_ws.cuh",
+        "line": 203
+      }
+    },
+    {
+      "pc": "0x7fd69b7e3600",
+      "count": 114.0,
+      "sass": "      LDS.128 R4, [R20+UR6+0x12c00]",
+      "preceding_sass": "@!P0  BRA 0x7fd69b7e8850",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/kernel/humming_ws.cuh",
+        "line": 203
+      }
+    }
+  ],
+  "math_pipe_throttle": [
+    {
+      "pc": "0x7fd69b7e2910",
+      "count": 77.0,
+      "sass": "      LOP3.LUT R7, R7, 0x1010101, RZ, 0xc0, !PT",
+      "preceding_sass": "      LOP3.LUT R80, R80, 0xf0f0f0f, RZ, 0xc0, !PT",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/datatype/dequant_single.cuh",
+        "line": 66
+      }
+    },
+    {
+      "pc": "0x7fd69b7e2b00",
+      "count": 63.0,
+      "sass": "      LOP3.LUT R85, R10, 0x1010101, RZ, 0xc0, !PT",
+      "preceding_sass": "      LOP3.LUT R6, R6, 0xf0f0f0f, RZ, 0xc0, !PT",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/datatype/dequant_single.cuh",
+        "line": 66
+      }
+    },
+    {
+      "pc": "0x7fd69b7e4010",
+      "count": 63.0,
+      "sass": "      PRMT R24, R152, 0x7632, R24",
+      "preceding_sass": "      FFMA R145, R24, R98, R145",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/barrier.cuh",
+        "line": 195
+      }
+    },
+    {
+      "pc": "0x7fd69b7e5370",
+      "count": 61.0,
+      "sass": "      PRMT R24, R152, 0x7632, R24",
+      "preceding_sass": "      FFMA R145, R24, R98, R145",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/utils/ptx/barrier.cuh",
+        "line": 195
+      }
+    },
+    {
+      "pc": "0x7fd69b7e2f00",
+      "count": 57.0,
+      "sass": "      SHF.R.U32.HI R25, RZ, 0x4, R4",
+      "preceding_sass": "      FFMA R137, R32, R98, R137",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/datatype/dequant.cuh",
+        "line": 36
+      }
+    },
+    {
+      "pc": "0x7fd69b7e2f20",
+      "count": 55.0,
+      "sass": "      SHF.R.U32.HI R4, RZ, 0x7, R4",
+      "preceding_sass": "      FFMA R136, R33, R98, R136",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/datatype/dequant_single.cuh",
+        "line": 66
+      }
+    },
+    {
+      "pc": "0x7fd69b7e20b0",
+      "count": 54.0,
+      "sass": "      SHF.R.U32.HI R7, RZ, 0x3, R11",
+      "preceding_sass": "      SHF.R.U32.HI R6, RZ, 0x4, R10",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/datatype/dequant_single.cuh",
+        "line": 66
+      }
+    },
+    {
+      "pc": "0x7fd69b7e38f0",
+      "count": 52.0,
+      "sass": "      SHF.R.U32.HI R26, RZ, 0x3, R5",
+      "preceding_sass": "      FFMA R133, R36, R98, R133",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/datatype/dequant_single.cuh",
+        "line": 66
+      }
+    },
+    {
+      "pc": "0x7fd69b7e2890",
+      "count": 51.0,
+      "sass": "      SHF.R.U32.HI R7, RZ, 0x7, R7",
+      "preceding_sass": "      SHF.R.U32.HI R6, RZ, 0x7, R6",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/datatype/dequant_single.cuh",
+        "line": 66
+      }
+    },
+    {
+      "pc": "0x7fd69b7e3910",
+      "count": 49.0,
+      "sass": "      SHF.R.U32.HI R28, RZ, 0x4, R5",
+      "preceding_sass": "      FFMA R132, R37, R98, R132",
+      "source": {
+        "file": "/gxl-workspace/humming_single_lifetime_20261206/base/include/humming/datatype/dequant.cuh",
+        "line": 36
+      }
+    }
+  ]
+}
