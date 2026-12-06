@@ -1,0 +1,1407 @@
+{
+  "audit_dual64_plain_r10_s4": {
+    "metrics": {
+      "smsp__inst_executed.sum": {
+        "value": 550925840.0,
+        "unit": "inst"
+      },
+      "smsp__inst_issued.sum": {
+        "value": 550941367.0,
+        "unit": "inst"
+      },
+      "smsp__cycles_active.sum": {
+        "value": 1160269947.0,
+        "unit": "cycle"
+      },
+      "smsp__issue_active.avg.per_cycle_active": {
+        "value": 0.4748389531457889,
+        "unit": ""
+      },
+      "smsp__warps_eligible.avg.per_cycle_active": {
+        "value": 0.8188428558858466,
+        "unit": "warp"
+      },
+      "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+        "value": 39.46987432397063,
+        "unit": "%"
+      },
+      "dram__cycles_active.avg.pct_of_peak_sustained_elapsed": {
+        "value": 49.20088868894034,
+        "unit": "%"
+      },
+      "dram__bytes_read.sum": {
+        "value": 2388004352.0,
+        "unit": "byte"
+      },
+      "dram__bytes_write.sum": {
+        "value": 167565568.0,
+        "unit": "byte"
+      },
+      "smsp__sass_inst_executed_op_local_ld.sum": {
+        "value": 0.0,
+        "unit": "inst"
+      },
+      "smsp__sass_inst_executed_op_local_st.sum": {
+        "value": 0.0,
+        "unit": "inst"
+      }
+    },
+    "dynamic_instructions": {
+      "LDC": 1584,
+      "ULDC.U8": 1584,
+      "S2R": 1584,
+      "UPRMT": 1584,
+      "BSSY": 3945568,
+      "ULDC.64": 336032,
+      "ISETP.NE.AND": 4113220,
+      "BRA": 20263174,
+      "S2UR": 4224,
+      "UMOV": 9565600,
+      "IMAD.SHL.U32": 15840,
+      "VIADD": 2663612,
+      "LDC.64": 114224,
+      "ISETP.GE.U32.AND": 3831968,
+      "ULEA": 3241040,
+      "UIADD3": 14478068,
+      "IMAD.WIDE.U32": 3168,
+      "LEA": 1249460,
+      "LDS": 3956332,
+      "LDGSTS.E.LTC256B": 2244,
+      "BSYNC": 4831236,
+      "LDGDEPBAR": 1584,
+      "ISETP.GT.U32.AND": 286028,
+      "DEPBAR.LE": 1584,
+      "BAR.SYNC.DEFER_BLOCKING": 2147552,
+      "WARPSYNC.ALL": 5540,
+      "NOP": 20676,
+      "IMAD.IADD": 3450688,
+      "SHF.R.U32.HI": 86686452,
+      "STS": 1804484,
+      "LEA.HI": 5148,
+      "REDUX.SUM": 132,
+      "IMAD.U32": 13084027,
+      "PLOP3.LUT": 4439200,
+      "VOTEU.ALL": 227392,
+      "IADD3": 391296,
+      "SEL": 8165968,
+      "R2UR": 6479704,
+      "USHF.L.U32": 340296,
+      "BRA.U.ANY": 1439064,
+      "R2UR.OR": 2376,
+      "FENCE.VIEW.ASYNC.S": 2244,
+      "SYNCS.EXCH.64": 2244,
+      "USETMAXREG.DEALLOC.CTAPOOL": 528,
+      "ISETP.LE.U32.AND": 170544,
+      "LOP3.LUT": 115375568,
+      "IMAD.MOV.U32": 5216738,
+      "ULDC": 1584,
+      "USHF.R.U32.HI": 619520,
+      "SHFL.UP": 843840,
+      "VOTE.ANY": 168768,
+      "SHFL.IDX": 450048,
+      "BREV": 168768,
+      "FLO.U32.SH": 168768,
+      "ULOP3.LUT": 2478080,
+      "UIADD3.X": 478720,
+      "UTMAPF.L2.2D": 14080,
+      "UTMAPF.L2.3D": 28160,
+      "SYNCS.PHASECHK.TRANS64.TRYWAIT": 8520595,
+      "UIMAD": 1379840,
+      "ELECT": 1436160,
+      "UTMALDG.2D": 535040,
+      "UTMALDG.3D": 901120,
+      "SYNCS.ARRIVE.TRANS64": 450560,
+      "UISETP.NE.AND": 1802240,
+      "USEL": 3604480,
+      "IMAD": 58243328,
+      "USETMAXREG.TRY_ALLOC.CTAPOOL": 1712,
+      "ULEA.HI": 112640,
+      "LDG.E": 112640,
+      "VIMNMX.U32": 112640,
+      "LDS.128": 7542880,
+      "WARPGROUP.ARRIVE": 3604480,
+      "QGMMA.64x64x32.F32.E4M3.E4M3": 14417920,
+      "WARPGROUP.DEPBAR.LE": 3604480,
+      "SYNCS.ARRIVE.TRANS64.A1T0": 3604480,
+      "PRMT": 3604480,
+      "FFMA": 115343360,
+      "VIADDMNMX.U32": 112640,
+      "SHFL.BFLY": 1802240,
+      "FMUL": 3604480,
+      "F2FP.BF16.F32.PACK_AB": 1802240,
+      "HMUL2.BF16_V2": 1802240,
+      "IMAD.X": 333920,
+      "LEA.HI.X": 333920,
+      "STG.E.128": 333920,
+      "EXIT": 1584,
+      "NANOSLEEP.SYNCS": 3113875,
+      "SYNCS.PHASECHK.TRANS64": 3113875
+    },
+    "stalls": {
+      "barrier": 6362,
+      "barrier_not_issued": 2439,
+      "branch_resolving": 2735,
+      "branch_resolving_not_issued": 1067,
+      "dispatch_stall": 14781,
+      "dispatch_stall_not_issued": 513,
+      "drain": 7,
+      "drain_not_issued": 7,
+      "imc_miss": 57,
+      "imc_miss_not_issued": 57,
+      "lg_throttle": 0,
+      "lg_throttle_not_issued": 0,
+      "long_scoreboard": 35650,
+      "long_scoreboard_not_issued": 24355,
+      "math_pipe_throttle": 9209,
+      "math_pipe_throttle_not_issued": 5475,
+      "membar": 0,
+      "membar_not_issued": 0,
+      "mio_throttle": 413,
+      "mio_throttle_not_issued": 341,
+      "misc": 2443,
+      "misc_not_issued": 108,
+      "no_instructions": 2026,
+      "no_instructions_not_issued": 1188,
+      "not_selected": 16178,
+      "not_selected_not_issued": 0,
+      "selected": 22615,
+      "selected_not_issued": 0,
+      "short_scoreboard": 2845,
+      "short_scoreboard_not_issued": 1832,
+      "sleeping": 0,
+      "sleeping_not_issued": 0,
+      "tex_throttle": 0,
+      "tex_throttle_not_issued": 0,
+      "wait": 25180,
+      "wait_not_issued": 12975,
+      "warpgroup_arrive": 2358,
+      "warpgroup_arrive_not_issued": 1783
+    },
+    "total_samples": 142859,
+    "idle_samples": 52140,
+    "top": {
+      "long_scoreboard_not_issued": [
+        {
+          "offset": "0x20f0",
+          "sass": "@!P0  BRA 0x7f8aeb7f14b0",
+          "long_scoreboard_not_issued": 9063
+        },
+        {
+          "offset": "0x4da0",
+          "sass": "@!P0  BRA 0x7f8aeb7f16a0",
+          "long_scoreboard_not_issued": 910
+        },
+        {
+          "offset": "0x6c70",
+          "sass": "@!P0  BRA 0x7f8aeb7f18a0",
+          "long_scoreboard_not_issued": 668
+        },
+        {
+          "offset": "0x55a0",
+          "sass": "@!P0  BRA 0x7f8aeb7f1720",
+          "long_scoreboard_not_issued": 658
+        },
+        {
+          "offset": "0x8b30",
+          "sass": "@!P0  BRA 0x7f8aeb7f1a20",
+          "long_scoreboard_not_issued": 594
+        },
+        {
+          "offset": "0xc140",
+          "sass": "@!P0  BRA 0x7f8aeb7f1d40",
+          "long_scoreboard_not_issued": 585
+        },
+        {
+          "offset": "0x83c0",
+          "sass": "@!P0  BRA 0x7f8aeb7f19c0",
+          "long_scoreboard_not_issued": 567
+        },
+        {
+          "offset": "0xa280",
+          "sass": "@!P0  BRA 0x7f8aeb7f1ba0",
+          "long_scoreboard_not_issued": 560
+        }
+      ],
+      "wait_not_issued": [
+        {
+          "offset": "0x2080",
+          "sass": "@!P0  BRA 0x7f8aeb7e0210",
+          "wait_not_issued": 445
+        },
+        {
+          "offset": "0x2410",
+          "sass": "@P3   BRA 0x7f8aeb7dfe40",
+          "wait_not_issued": 337
+        },
+        {
+          "offset": "0x2090",
+          "sass": "ULEA UR6, UR5, UR4, 0x3",
+          "wait_not_issued": 164
+        },
+        {
+          "offset": "0x2290",
+          "sass": "BSSY B0, 0x7f8aeb7e0190",
+          "wait_not_issued": 145
+        },
+        {
+          "offset": "0x2420",
+          "sass": "@!P2  BRA 0x7f8aeb7dfdf0",
+          "wait_not_issued": 144
+        },
+        {
+          "offset": "0x20d0",
+          "sass": "IMAD.U32 R4, R4, -0x80000000, RZ",
+          "wait_not_issued": 133
+        },
+        {
+          "offset": "0x2390",
+          "sass": "UIADD3 UR5, UR5, 0x1, URZ",
+          "wait_not_issued": 125
+        },
+        {
+          "offset": "0x2130",
+          "sass": "ULEA UR25, UR5, UR4, 0x3",
+          "wait_not_issued": 119
+        }
+      ],
+      "math_pipe_throttle_not_issued": [
+        {
+          "offset": "0x2060",
+          "sass": "ISETP.GE.U32.AND P0, PT, R4, 0x4, PT",
+          "math_pipe_throttle_not_issued": 96
+        },
+        {
+          "offset": "0x2300",
+          "sass": "@P0   ELECT P4, URZ, PT",
+          "math_pipe_throttle_not_issued": 41
+        },
+        {
+          "offset": "0xc4a0",
+          "sass": "SHF.R.U32.HI R34, RZ, 0x4, R110",
+          "math_pipe_throttle_not_issued": 38
+        },
+        {
+          "offset": "0xcc30",
+          "sass": "SHF.R.U32.HI R66, RZ, 0x4, R94",
+          "math_pipe_throttle_not_issued": 37
+        },
+        {
+          "offset": "0x12080",
+          "sass": "SHF.R.U32.HI R34, RZ, 0x4, R110",
+          "math_pipe_throttle_not_issued": 37
+        },
+        {
+          "offset": "0xbd30",
+          "sass": "SHF.R.U32.HI R66, RZ, 0x4, R94",
+          "math_pipe_throttle_not_issued": 36
+        },
+        {
+          "offset": "0x8eb0",
+          "sass": "SHF.R.U32.HI R66, RZ, 0x4, R94",
+          "math_pipe_throttle_not_issued": 35
+        },
+        {
+          "offset": "0x6ff0",
+          "sass": "SHF.R.U32.HI R66, RZ, 0x4, R94",
+          "math_pipe_throttle_not_issued": 33
+        }
+      ],
+      "dispatch_stall_not_issued": [
+        {
+          "offset": "0x2070",
+          "sass": "ISETP.NE.AND P3, PT, R9, 0x4, PT",
+          "dispatch_stall_not_issued": 26
+        },
+        {
+          "offset": "0x2060",
+          "sass": "ISETP.GE.U32.AND P0, PT, R4, 0x4, PT",
+          "dispatch_stall_not_issued": 13
+        },
+        {
+          "offset": "0x2030",
+          "sass": "ISETP.GE.U32.AND P2, PT, R8, 0x8, PT",
+          "dispatch_stall_not_issued": 11
+        },
+        {
+          "offset": "0x5e00",
+          "sass": "FFMA R179, R60, R100, R179",
+          "dispatch_stall_not_issued": 11
+        },
+        {
+          "offset": "0x7cc0",
+          "sass": "FFMA R179, R60, R100, R179",
+          "dispatch_stall_not_issued": 10
+        },
+        {
+          "offset": "0xf7c0",
+          "sass": "FFMA R179, R60, R100, R179",
+          "dispatch_stall_not_issued": 9
+        },
+        {
+          "offset": "0xd120",
+          "sass": "FFMA R179, R28, R116, R179",
+          "dispatch_stall_not_issued": 8
+        },
+        {
+          "offset": "0x45f0",
+          "sass": "FFMA R177, R24, R182, R165",
+          "dispatch_stall_not_issued": 7
+        }
+      ]
+    }
+  },
+  "audit_single64_s4": {
+    "metrics": {
+      "smsp__inst_executed.sum": {
+        "value": 617498192.0,
+        "unit": "inst"
+      },
+      "smsp__inst_issued.sum": {
+        "value": 617513622.0,
+        "unit": "inst"
+      },
+      "smsp__cycles_active.sum": {
+        "value": 1130951897.0,
+        "unit": "cycle"
+      },
+      "smsp__issue_active.avg.per_cycle_active": {
+        "value": 0.5460122783630645,
+        "unit": ""
+      },
+      "smsp__warps_eligible.avg.per_cycle_active": {
+        "value": 0.8897195598408373,
+        "unit": "warp"
+      },
+      "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+        "value": 40.412530473800665,
+        "unit": "%"
+      },
+      "dram__cycles_active.avg.pct_of_peak_sustained_elapsed": {
+        "value": 50.544739779041,
+        "unit": "%"
+      },
+      "dram__bytes_read.sum": {
+        "value": 2410676992.0,
+        "unit": "byte"
+      },
+      "dram__bytes_write.sum": {
+        "value": 167855872.0,
+        "unit": "byte"
+      },
+      "smsp__sass_inst_executed_op_local_ld.sum": {
+        "value": 0.0,
+        "unit": "inst"
+      },
+      "smsp__sass_inst_executed_op_local_st.sum": {
+        "value": 0.0,
+        "unit": "inst"
+      }
+    },
+    "dynamic_instructions": {
+      "LDC": 1584,
+      "ULDC.U8": 1584,
+      "S2R": 1584,
+      "UPRMT": 1584,
+      "BSSY": 3945568,
+      "ULDC.64": 336032,
+      "ISETP.NE.AND": 6816580,
+      "BRA": 20446091,
+      "S2UR": 4224,
+      "UMOV": 30854560,
+      "IMAD.SHL.U32": 16896,
+      "VIADD": 3564732,
+      "LDC.64": 114224,
+      "ISETP.GE.U32.AND": 3831968,
+      "ULEA": 3241040,
+      "UIADD3": 32613108,
+      "IMAD.WIDE.U32": 3168,
+      "LEA": 2037940,
+      "LDS": 4068972,
+      "LDGSTS.E.LTC256B": 2244,
+      "BSYNC": 4831236,
+      "LDGDEPBAR": 1584,
+      "ISETP.GT.U32.AND": 1187148,
+      "DEPBAR.LE": 1584,
+      "BAR.SYNC.DEFER_BLOCKING": 2147552,
+      "WARPSYNC.ALL": 5525,
+      "NOP": 20661,
+      "IMAD.IADD": 3450688,
+      "SHF.R.U32.HI": 86686452,
+      "STS": 1804484,
+      "LEA.HI": 5148,
+      "REDUX.SUM": 132,
+      "IMAD.U32": 13169132,
+      "PLOP3.LUT": 4439185,
+      "VOTEU.ALL": 227392,
+      "IADD3": 391296,
+      "SEL": 9968208,
+      "R2UR": 171864,
+      "USHF.L.U32": 340296,
+      "BRA.U.ANY": 1439064,
+      "R2UR.OR": 2376,
+      "FENCE.VIEW.ASYNC.S": 2244,
+      "SYNCS.EXCH.64": 2244,
+      "USETMAXREG.DEALLOC.CTAPOOL": 528,
+      "ISETP.LE.U32.AND": 170544,
+      "LOP3.LUT": 116276688,
+      "IMAD.MOV.U32": 5850321,
+      "ULDC": 1584,
+      "USHF.R.U32.HI": 3773440,
+      "SHFL.UP": 843840,
+      "VOTE.ANY": 168768,
+      "SHFL.IDX": 450048,
+      "BREV": 168768,
+      "FLO.U32.SH": 168768,
+      "ULOP3.LUT": 5632000,
+      "UIADD3.X": 478720,
+      "UTMAPF.L2.2D": 14080,
+      "UTMAPF.L2.3D": 28160,
+      "SYNCS.PHASECHK.TRANS64.TRYWAIT": 7717302,
+      "UIMAD": 1379840,
+      "ELECT": 1436160,
+      "UTMALDG.2D": 535040,
+      "UTMALDG.3D": 901120,
+      "SYNCS.ARRIVE.TRANS64": 450560,
+      "UISETP.NE.AND": 1802240,
+      "USEL": 3604480,
+      "IMAD": 58243328,
+      "USETMAXREG.TRY_ALLOC.CTAPOOL": 1697,
+      "ULEA.HI": 112640,
+      "LDG.E": 112640,
+      "VIMNMX.U32": 112640,
+      "VIADDMNMX.U32": 112640,
+      "CS2R": 1689600,
+      "LDS.128": 7542880,
+      "WARPGROUP.ARRIVE": 18022400,
+      "QGMMA.64x64x32.F32.E4M3.E4M3": 14417920,
+      "WARPGROUP.DEPBAR.LE": 3604480,
+      "FFMA": 115343360,
+      "PRMT": 3604480,
+      "SYNCS.ARRIVE.TRANS64.A1T0": 3604480,
+      "SHFL.BFLY": 1802240,
+      "FMUL": 3604480,
+      "F2FP.BF16.F32.PACK_AB": 1802240,
+      "HMUL2.BF16_V2": 1802240,
+      "IMAD.X": 333920,
+      "LEA.HI.X": 333920,
+      "STG.E.128": 333920,
+      "EXIT": 1584,
+      "NANOSLEEP.SYNCS": 2310582,
+      "SYNCS.PHASECHK.TRANS64": 2310582
+    },
+    "stalls": {
+      "barrier": 16208,
+      "barrier_not_issued": 6615,
+      "branch_resolving": 2813,
+      "branch_resolving_not_issued": 1239,
+      "dispatch_stall": 9688,
+      "dispatch_stall_not_issued": 835,
+      "drain": 0,
+      "drain_not_issued": 0,
+      "imc_miss": 24,
+      "imc_miss_not_issued": 24,
+      "lg_throttle": 0,
+      "lg_throttle_not_issued": 0,
+      "long_scoreboard": 25206,
+      "long_scoreboard_not_issued": 14945,
+      "math_pipe_throttle": 7282,
+      "math_pipe_throttle_not_issued": 2125,
+      "membar": 0,
+      "membar_not_issued": 0,
+      "mio_throttle": 21,
+      "mio_throttle_not_issued": 17,
+      "misc": 2522,
+      "misc_not_issued": 382,
+      "no_instructions": 2024,
+      "no_instructions_not_issued": 860,
+      "not_selected": 15963,
+      "not_selected_not_issued": 0,
+      "selected": 24979,
+      "selected_not_issued": 0,
+      "short_scoreboard": 2228,
+      "short_scoreboard_not_issued": 1390,
+      "sleeping": 0,
+      "sleeping_not_issued": 0,
+      "tex_throttle": 0,
+      "tex_throttle_not_issued": 0,
+      "wait": 23542,
+      "wait_not_issued": 9681,
+      "warpgroup_arrive": 5653,
+      "warpgroup_arrive_not_issued": 2584
+    },
+    "total_samples": 138153,
+    "idle_samples": 40697,
+    "top": {
+      "long_scoreboard_not_issued": [
+        {
+          "offset": "0x4a30",
+          "sass": "@!P0  BRA 0x7ff6a97e43b0",
+          "long_scoreboard_not_issued": 3495
+        },
+        {
+          "offset": "0x38c0",
+          "sass": "@!P0  BRA 0x7ff6a97e42b0",
+          "long_scoreboard_not_issued": 3221
+        },
+        {
+          "offset": "0x5330",
+          "sass": "@!P0  BRA 0x7ff6a97e4430",
+          "long_scoreboard_not_issued": 2802
+        },
+        {
+          "offset": "0x20f0",
+          "sass": "@!P0  BRA 0x7ff6a97e41c0",
+          "long_scoreboard_not_issued": 2656
+        },
+        {
+          "offset": "0x4180",
+          "sass": "@!P0  BRA 0x7ff6a97e4330",
+          "long_scoreboard_not_issued": 2437
+        },
+        {
+          "offset": "0x3120",
+          "sass": "@!P1  BRA 0x7ff6a97e4230",
+          "long_scoreboard_not_issued": 129
+        },
+        {
+          "offset": "0x1c00",
+          "sass": "@!P0  BRA 0x7ff6a97e4150",
+          "long_scoreboard_not_issued": 111
+        },
+        {
+          "offset": "0x17f0",
+          "sass": "@!P0  BRA 0x7ff6a97e40e0",
+          "long_scoreboard_not_issued": 41
+        }
+      ],
+      "wait_not_issued": [
+        {
+          "offset": "0x2410",
+          "sass": "@P3   BRA 0x7ff6a97dfe40",
+          "wait_not_issued": 355
+        },
+        {
+          "offset": "0x2080",
+          "sass": "@!P0  BRA 0x7ff6a97e0210",
+          "wait_not_issued": 350
+        },
+        {
+          "offset": "0x2290",
+          "sass": "BSSY B0, 0x7ff6a97e0190",
+          "wait_not_issued": 152
+        },
+        {
+          "offset": "0x2420",
+          "sass": "@!P2  BRA 0x7ff6a97dfdf0",
+          "wait_not_issued": 139
+        },
+        {
+          "offset": "0x22b0",
+          "sass": "ULEA UR17, UR7, UR15, 0x3",
+          "wait_not_issued": 135
+        },
+        {
+          "offset": "0x2130",
+          "sass": "ULEA UR25, UR7, UR15, 0x3",
+          "wait_not_issued": 134
+        },
+        {
+          "offset": "0x20d0",
+          "sass": "IMAD.U32 R2, R2, -0x80000000, RZ",
+          "wait_not_issued": 131
+        },
+        {
+          "offset": "0x2090",
+          "sass": "ULEA UR4, UR7, UR15, 0x3",
+          "wait_not_issued": 123
+        }
+      ],
+      "math_pipe_throttle_not_issued": [
+        {
+          "offset": "0x36e0",
+          "sass": "SHF.R.U32.HI R13, RZ, 0x3, R11",
+          "math_pipe_throttle_not_issued": 138
+        },
+        {
+          "offset": "0x3590",
+          "sass": "LOP3.LUT R13, R8, 0xf0f0f0f, RZ, 0xc0, !PT",
+          "math_pipe_throttle_not_issued": 126
+        },
+        {
+          "offset": "0x3470",
+          "sass": "SHF.R.U32.HI R64, RZ, 0x4, R15",
+          "math_pipe_throttle_not_issued": 100
+        },
+        {
+          "offset": "0x4da0",
+          "sass": "LOP3.LUT R25, R24, 0x1010101, RZ, 0xc0, !PT",
+          "math_pipe_throttle_not_issued": 91
+        },
+        {
+          "offset": "0x4fd0",
+          "sass": "SHF.R.U32.HI R69, RZ, 0x3, R9",
+          "math_pipe_throttle_not_issued": 80
+        },
+        {
+          "offset": "0x3600",
+          "sass": "SHF.R.U32.HI R9, RZ, 0x7, R9",
+          "math_pipe_throttle_not_issued": 70
+        },
+        {
+          "offset": "0x33c0",
+          "sass": "LOP3.LUT R28, R28, 0xf0f0f0f, RZ, 0xc0, !PT",
+          "math_pipe_throttle_not_issued": 62
+        },
+        {
+          "offset": "0x3fa0",
+          "sass": "SHF.R.U32.HI R10, RZ, 0x4, R14",
+          "math_pipe_throttle_not_issued": 59
+        }
+      ],
+      "dispatch_stall_not_issued": [
+        {
+          "offset": "0x2060",
+          "sass": "ISETP.GE.U32.AND P0, PT, R2, 0x4, PT",
+          "dispatch_stall_not_issued": 28
+        },
+        {
+          "offset": "0x2070",
+          "sass": "ISETP.NE.AND P3, PT, R10, 0x4, PT",
+          "dispatch_stall_not_issued": 26
+        },
+        {
+          "offset": "0x40b0",
+          "sass": "IMAD R71, R15, 0x79, R12",
+          "dispatch_stall_not_issued": 21
+        },
+        {
+          "offset": "0x39b0",
+          "sass": "FFMA R109, R36, R134, R109",
+          "dispatch_stall_not_issued": 20
+        },
+        {
+          "offset": "0x3990",
+          "sass": "FFMA R107, R32, R134, R107",
+          "dispatch_stall_not_issued": 18
+        },
+        {
+          "offset": "0x5430",
+          "sass": "FFMA R106, R29, R118, R106",
+          "dispatch_stall_not_issued": 18
+        },
+        {
+          "offset": "0x4960",
+          "sass": "IMAD R71, R15, 0x79, R12",
+          "dispatch_stall_not_issued": 16
+        },
+        {
+          "offset": "0x37d0",
+          "sass": "IMAD R71, R11, 0x79, R14",
+          "dispatch_stall_not_issued": 14
+        }
+      ]
+    }
+  },
+  "unroll_dual64_slab_r10_s4": {
+    "metrics": {
+      "smsp__inst_executed.sum": {
+        "value": 565343781.0,
+        "unit": "inst"
+      },
+      "smsp__inst_issued.sum": {
+        "value": 565359320.0,
+        "unit": "inst"
+      },
+      "smsp__cycles_active.sum": {
+        "value": 1172277375.0,
+        "unit": "cycle"
+      },
+      "smsp__issue_active.avg.per_cycle_active": {
+        "value": 0.48227435934264273,
+        "unit": ""
+      },
+      "smsp__warps_eligible.avg.per_cycle_active": {
+        "value": 0.7582692347022393,
+        "unit": "warp"
+      },
+      "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+        "value": 39.11979219455424,
+        "unit": "%"
+      },
+      "dram__cycles_active.avg.pct_of_peak_sustained_elapsed": {
+        "value": 48.726223569583674,
+        "unit": "%"
+      },
+      "dram__bytes_read.sum": {
+        "value": 2385265664.0,
+        "unit": "byte"
+      },
+      "dram__bytes_write.sum": {
+        "value": 167811072.0,
+        "unit": "byte"
+      },
+      "smsp__sass_inst_executed_op_local_ld.sum": {
+        "value": 0.0,
+        "unit": "inst"
+      },
+      "smsp__sass_inst_executed_op_local_st.sum": {
+        "value": 0.0,
+        "unit": "inst"
+      }
+    },
+    "dynamic_instructions": {
+      "LDC": 1584,
+      "ULDC.U8": 1584,
+      "S2R": 1584,
+      "UPRMT": 1584,
+      "BSSY": 3945568,
+      "ULDC.64": 336032,
+      "ISETP.NE.AND": 4113220,
+      "BRA": 20178991,
+      "S2UR": 4224,
+      "UMOV": 9565600,
+      "IMAD.SHL.U32": 15840,
+      "VIADD": 2663612,
+      "LDC.64": 114224,
+      "ISETP.GE.U32.AND": 3831968,
+      "ULEA": 3241040,
+      "UIADD3": 14478068,
+      "IMAD.WIDE.U32": 3168,
+      "LEA": 1249460,
+      "LDS": 3956332,
+      "LDGSTS.E.LTC256B": 2244,
+      "BSYNC": 4831236,
+      "LDGDEPBAR": 1584,
+      "ISETP.GT.U32.AND": 286028,
+      "DEPBAR.LE": 1584,
+      "BAR.SYNC.DEFER_BLOCKING": 2147552,
+      "WARPSYNC.ALL": 5521,
+      "NOP": 20657,
+      "IMAD.IADD": 3450688,
+      "SHF.R.U32.HI": 86686452,
+      "STS": 1804484,
+      "LEA.HI": 5148,
+      "REDUX.SUM": 132,
+      "IMAD.U32": 13041937,
+      "PLOP3.LUT": 4439181,
+      "VOTEU.ALL": 227392,
+      "IADD3": 391296,
+      "SEL": 8165968,
+      "R2UR": 6479704,
+      "USHF.L.U32": 340296,
+      "BRA.U.ANY": 1439064,
+      "R2UR.OR": 2376,
+      "FENCE.VIEW.ASYNC.S": 2244,
+      "SYNCS.EXCH.64": 2244,
+      "USETMAXREG.DEALLOC.CTAPOOL": 528,
+      "ISETP.LE.U32.AND": 170544,
+      "LOP3.LUT": 115375568,
+      "IMAD.MOV.U32": 5151435,
+      "ULDC": 1584,
+      "USHF.R.U32.HI": 619520,
+      "SHFL.UP": 843840,
+      "VOTE.ANY": 168768,
+      "SHFL.IDX": 450048,
+      "BREV": 168768,
+      "FLO.U32.SH": 168768,
+      "ULOP3.LUT": 2478080,
+      "UIADD3.X": 478720,
+      "UTMAPF.L2.2D": 14080,
+      "UTMAPF.L2.3D": 28160,
+      "SYNCS.PHASECHK.TRANS64.TRYWAIT": 8478521,
+      "UIMAD": 1379840,
+      "ELECT": 1436160,
+      "UTMALDG.2D": 535040,
+      "UTMALDG.3D": 901120,
+      "SYNCS.ARRIVE.TRANS64": 450560,
+      "UISETP.NE.AND": 1802240,
+      "USEL": 3604480,
+      "IMAD": 58243328,
+      "USETMAXREG.TRY_ALLOC.CTAPOOL": 1693,
+      "ULEA.HI": 112640,
+      "LDG.E": 112640,
+      "VIMNMX.U32": 112640,
+      "LDS.128": 7542880,
+      "WARPGROUP.ARRIVE": 18022400,
+      "QGMMA.64x64x32.F32.E4M3.E4M3": 14417920,
+      "WARPGROUP.DEPBAR.LE": 3604480,
+      "SYNCS.ARRIVE.TRANS64.A1T0": 3604480,
+      "PRMT": 3604480,
+      "FFMA": 115343360,
+      "VIADDMNMX.U32": 112640,
+      "SHFL.BFLY": 1802240,
+      "FMUL": 3604480,
+      "F2FP.BF16.F32.PACK_AB": 1802240,
+      "HMUL2.BF16_V2": 1802240,
+      "IMAD.X": 333920,
+      "LEA.HI.X": 333920,
+      "STG.E.128": 333920,
+      "EXIT": 1584,
+      "NANOSLEEP.SYNCS": 3071801,
+      "SYNCS.PHASECHK.TRANS64": 3071801
+    },
+    "stalls": {
+      "barrier": 18697,
+      "barrier_not_issued": 11412,
+      "branch_resolving": 2603,
+      "branch_resolving_not_issued": 1048,
+      "dispatch_stall": 6649,
+      "dispatch_stall_not_issued": 773,
+      "drain": 7,
+      "drain_not_issued": 7,
+      "imc_miss": 37,
+      "imc_miss_not_issued": 37,
+      "lg_throttle": 0,
+      "lg_throttle_not_issued": 0,
+      "long_scoreboard": 35349,
+      "long_scoreboard_not_issued": 22961,
+      "math_pipe_throttle": 7940,
+      "math_pipe_throttle_not_issued": 3175,
+      "membar": 0,
+      "membar_not_issued": 0,
+      "mio_throttle": 13,
+      "mio_throttle_not_issued": 11,
+      "misc": 2250,
+      "misc_not_issued": 408,
+      "no_instructions": 2132,
+      "no_instructions_not_issued": 1163,
+      "not_selected": 13145,
+      "not_selected_not_issued": 0,
+      "selected": 22877,
+      "selected_not_issued": 0,
+      "short_scoreboard": 2599,
+      "short_scoreboard_not_issued": 1762,
+      "sleeping": 0,
+      "sleeping_not_issued": 0,
+      "tex_throttle": 0,
+      "tex_throttle_not_issued": 0,
+      "wait": 23649,
+      "wait_not_issued": 10935,
+      "warpgroup_arrive": 5241,
+      "warpgroup_arrive_not_issued": 2814
+    },
+    "total_samples": 143188,
+    "idle_samples": 56506,
+    "top": {
+      "long_scoreboard_not_issued": [
+        {
+          "offset": "0x20f0",
+          "sass": "@!P0  BRA 0x7f0ee37f1cb0",
+          "long_scoreboard_not_issued": 10631
+        },
+        {
+          "offset": "0x4ea0",
+          "sass": "@!P0  BRA 0x7f0ee37f1ea0",
+          "long_scoreboard_not_issued": 884
+        },
+        {
+          "offset": "0x8680",
+          "sass": "@!P0  BRA 0x7f0ee37f21c0",
+          "long_scoreboard_not_issued": 523
+        },
+        {
+          "offset": "0x6e70",
+          "sass": "@!P0  BRA 0x7f0ee37f20a0",
+          "long_scoreboard_not_issued": 512
+        },
+        {
+          "offset": "0x56e0",
+          "sass": "@!P0  BRA 0x7f0ee37f1f20",
+          "long_scoreboard_not_issued": 487
+        },
+        {
+          "offset": "0xa640",
+          "sass": "@!P0  BRA 0x7f0ee37f23a0",
+          "long_scoreboard_not_issued": 478
+        },
+        {
+          "offset": "0xc600",
+          "sass": "@!P0  BRA 0x7f0ee37f2540",
+          "long_scoreboard_not_issued": 478
+        },
+        {
+          "offset": "0xe5c0",
+          "sass": "@!P0  BRA 0x7f0ee37f2720",
+          "long_scoreboard_not_issued": 469
+        }
+      ],
+      "wait_not_issued": [
+        {
+          "offset": "0x2080",
+          "sass": "@!P0  BRA 0x7f0ee37e0210",
+          "wait_not_issued": 383
+        },
+        {
+          "offset": "0x2410",
+          "sass": "@P3   BRA 0x7f0ee37dfe40",
+          "wait_not_issued": 316
+        },
+        {
+          "offset": "0x2090",
+          "sass": "ULEA UR6, UR5, UR4, 0x3",
+          "wait_not_issued": 171
+        },
+        {
+          "offset": "0x20d0",
+          "sass": "IMAD.U32 R4, R4, -0x80000000, RZ",
+          "wait_not_issued": 148
+        },
+        {
+          "offset": "0x2420",
+          "sass": "@!P2  BRA 0x7f0ee37dfdf0",
+          "wait_not_issued": 142
+        },
+        {
+          "offset": "0x2390",
+          "sass": "UIADD3 UR5, UR5, 0x1, URZ",
+          "wait_not_issued": 129
+        },
+        {
+          "offset": "0x2290",
+          "sass": "BSSY B0, 0x7f0ee37e0190",
+          "wait_not_issued": 126
+        },
+        {
+          "offset": "0x2040",
+          "sass": "IMAD.IADD R4, R10, 0x1, -R9",
+          "wait_not_issued": 123
+        }
+      ],
+      "math_pipe_throttle_not_issued": [
+        {
+          "offset": "0x2060",
+          "sass": "ISETP.GE.U32.AND P0, PT, R4, 0x4, PT",
+          "math_pipe_throttle_not_issued": 69
+        },
+        {
+          "offset": "0x3aa0",
+          "sass": "SHF.R.U32.HI R144, RZ, 0x3, R121",
+          "math_pipe_throttle_not_issued": 31
+        },
+        {
+          "offset": "0x12340",
+          "sass": "SHF.R.U32.HI R106, RZ, 0x7, R106",
+          "math_pipe_throttle_not_issued": 28
+        },
+        {
+          "offset": "0x4a40",
+          "sass": "LOP3.LUT R28, R28, 0xf0f0f0f, RZ, 0xc0, !PT",
+          "math_pipe_throttle_not_issued": 27
+        },
+        {
+          "offset": "0x2220",
+          "sass": "@P0   ELECT P4, URZ, PT",
+          "math_pipe_throttle_not_issued": 25
+        },
+        {
+          "offset": "0x9470",
+          "sass": "SHF.R.U32.HI R112, RZ, 0x4, R106",
+          "math_pipe_throttle_not_issued": 24
+        },
+        {
+          "offset": "0xc250",
+          "sass": "SHF.R.U32.HI R103, RZ, 0x4, R99",
+          "math_pipe_throttle_not_issued": 24
+        },
+        {
+          "offset": "0x2250",
+          "sass": "@P4   PLOP3.LUT P0, PT, P4, PT, PT, 0x8, 0x0",
+          "math_pipe_throttle_not_issued": 23
+        }
+      ],
+      "dispatch_stall_not_issued": [
+        {
+          "offset": "0x2060",
+          "sass": "ISETP.GE.U32.AND P0, PT, R4, 0x4, PT",
+          "dispatch_stall_not_issued": 14
+        },
+        {
+          "offset": "0x2070",
+          "sass": "ISETP.NE.AND P3, PT, R9, 0x4, PT",
+          "dispatch_stall_not_issued": 13
+        },
+        {
+          "offset": "0xd660",
+          "sass": "FFMA R168, R25, R92, R168",
+          "dispatch_stall_not_issued": 10
+        },
+        {
+          "offset": "0x11560",
+          "sass": "FFMA R168, R25, R92, R168",
+          "dispatch_stall_not_issued": 9
+        },
+        {
+          "offset": "0x3c90",
+          "sass": "IMAD R123, R152, 0x79, R151",
+          "dispatch_stall_not_issued": 6
+        },
+        {
+          "offset": "0x7f50",
+          "sass": "FFMA R167, R60, R92, R167",
+          "dispatch_stall_not_issued": 6
+        },
+        {
+          "offset": "0x96e0",
+          "sass": "FFMA R168, R25, R92, R168",
+          "dispatch_stall_not_issued": 6
+        },
+        {
+          "offset": "0x11370",
+          "sass": "SHF.R.U32.HI R114, RZ, 0x3, R107",
+          "dispatch_stall_not_issued": 6
+        }
+      ]
+    }
+  },
+  "unroll_single64_full_s4": {
+    "metrics": {
+      "smsp__inst_executed.sum": {
+        "value": 565456400.0,
+        "unit": "inst"
+      },
+      "smsp__inst_issued.sum": {
+        "value": 565472621.0,
+        "unit": "inst"
+      },
+      "smsp__cycles_active.sum": {
+        "value": 1074563920.0,
+        "unit": "cycle"
+      },
+      "smsp__issue_active.avg.per_cycle_active": {
+        "value": 0.5262345128803505,
+        "unit": ""
+      },
+      "smsp__warps_eligible.avg.per_cycle_active": {
+        "value": 0.8236816903362993,
+        "unit": "warp"
+      },
+      "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+        "value": 42.66107428107846,
+        "unit": "%"
+      },
+      "dram__cycles_active.avg.pct_of_peak_sustained_elapsed": {
+        "value": 53.165093642439466,
+        "unit": "%"
+      },
+      "dram__bytes_read.sum": {
+        "value": 2395625472.0,
+        "unit": "byte"
+      },
+      "dram__bytes_write.sum": {
+        "value": 167990784.0,
+        "unit": "byte"
+      },
+      "smsp__sass_inst_executed_op_local_ld.sum": {
+        "value": 0.0,
+        "unit": "inst"
+      },
+      "smsp__sass_inst_executed_op_local_st.sum": {
+        "value": 0.0,
+        "unit": "inst"
+      }
+    },
+    "dynamic_instructions": {
+      "LDC": 1584,
+      "ULDC.U8": 1584,
+      "S2R": 1584,
+      "UPRMT": 1584,
+      "BSSY": 3945568,
+      "ULDC.64": 336032,
+      "ISETP.NE.AND": 4113220,
+      "BRA": 20179906,
+      "S2UR": 4224,
+      "UMOV": 9678240,
+      "IMAD.SHL.U32": 15840,
+      "VIADD": 2663612,
+      "LDC.64": 114224,
+      "ISETP.GE.U32.AND": 3831968,
+      "ULEA": 3241040,
+      "UIADD3": 14478068,
+      "IMAD.WIDE.U32": 3168,
+      "LEA": 1249460,
+      "LDS": 3956332,
+      "LDGSTS.E.LTC256B": 2244,
+      "BSYNC": 4831236,
+      "LDGDEPBAR": 1584,
+      "ISETP.GT.U32.AND": 286028,
+      "DEPBAR.LE": 1584,
+      "BAR.SYNC.DEFER_BLOCKING": 2147552,
+      "WARPSYNC.ALL": 5532,
+      "NOP": 20668,
+      "IMAD.IADD": 3450688,
+      "SHF.R.U32.HI": 86686452,
+      "STS": 1804484,
+      "LEA.HI": 5148,
+      "REDUX.SUM": 132,
+      "IMAD.U32": 13042396,
+      "PLOP3.LUT": 4439192,
+      "VOTEU.ALL": 227392,
+      "IADD3": 391296,
+      "SEL": 8165968,
+      "R2UR": 6479704,
+      "USHF.L.U32": 340296,
+      "BRA.U.ANY": 1439064,
+      "R2UR.OR": 2376,
+      "FENCE.VIEW.ASYNC.S": 2244,
+      "SYNCS.EXCH.64": 2244,
+      "USETMAXREG.DEALLOC.CTAPOOL": 528,
+      "ISETP.LE.U32.AND": 170544,
+      "LOP3.LUT": 115375568,
+      "IMAD.MOV.U32": 5152724,
+      "ULDC": 1584,
+      "USHF.R.U32.HI": 619520,
+      "SHFL.UP": 843840,
+      "VOTE.ANY": 168768,
+      "SHFL.IDX": 450048,
+      "BREV": 168768,
+      "FLO.U32.SH": 168768,
+      "ULOP3.LUT": 2478080,
+      "UIADD3.X": 478720,
+      "UTMAPF.L2.2D": 14080,
+      "UTMAPF.L2.3D": 28160,
+      "SYNCS.PHASECHK.TRANS64.TRYWAIT": 8478966,
+      "UIMAD": 1379840,
+      "ELECT": 1436160,
+      "UTMALDG.2D": 535040,
+      "UTMALDG.3D": 901120,
+      "SYNCS.ARRIVE.TRANS64": 450560,
+      "UISETP.NE.AND": 1802240,
+      "USEL": 3604480,
+      "IMAD": 58243328,
+      "USETMAXREG.TRY_ALLOC.CTAPOOL": 1704,
+      "ULEA.HI": 112640,
+      "LDG.E": 112640,
+      "VIMNMX.U32": 112640,
+      "LDS.128": 7542880,
+      "WARPGROUP.ARRIVE": 18022400,
+      "QGMMA.64x64x32.F32.E4M3.E4M3": 14417920,
+      "PRMT": 3604480,
+      "WARPGROUP.DEPBAR.LE": 3604480,
+      "FFMA": 115343360,
+      "SYNCS.ARRIVE.TRANS64.A1T0": 3604480,
+      "VIADDMNMX.U32": 112640,
+      "SHFL.BFLY": 1802240,
+      "FMUL": 3604480,
+      "F2FP.BF16.F32.PACK_AB": 1802240,
+      "HMUL2.BF16_V2": 1802240,
+      "IMAD.X": 333920,
+      "LEA.HI.X": 333920,
+      "STG.E.128": 333920,
+      "EXIT": 1584,
+      "NANOSLEEP.SYNCS": 3072246,
+      "SYNCS.PHASECHK.TRANS64": 3072246
+    },
+    "stalls": {
+      "barrier": 15343,
+      "barrier_not_issued": 6242,
+      "branch_resolving": 2678,
+      "branch_resolving_not_issued": 1145,
+      "dispatch_stall": 8138,
+      "dispatch_stall_not_issued": 848,
+      "drain": 1,
+      "drain_not_issued": 1,
+      "imc_miss": 38,
+      "imc_miss_not_issued": 38,
+      "lg_throttle": 0,
+      "lg_throttle_not_issued": 0,
+      "long_scoreboard": 25633,
+      "long_scoreboard_not_issued": 15109,
+      "math_pipe_throttle": 7357,
+      "math_pipe_throttle_not_issued": 2753,
+      "membar": 0,
+      "membar_not_issued": 0,
+      "mio_throttle": 12,
+      "mio_throttle_not_issued": 9,
+      "misc": 2670,
+      "misc_not_issued": 447,
+      "no_instructions": 2146,
+      "no_instructions_not_issued": 1128,
+      "not_selected": 12887,
+      "not_selected_not_issued": 0,
+      "selected": 23110,
+      "selected_not_issued": 0,
+      "short_scoreboard": 2317,
+      "short_scoreboard_not_issued": 1450,
+      "sleeping": 0,
+      "sleeping_not_issued": 0,
+      "tex_throttle": 0,
+      "tex_throttle_not_issued": 0,
+      "wait": 24192,
+      "wait_not_issued": 10080,
+      "warpgroup_arrive": 5388,
+      "warpgroup_arrive_not_issued": 2677
+    },
+    "total_samples": 131910,
+    "idle_samples": 41927,
+    "top": {
+      "long_scoreboard_not_issued": [
+        {
+          "offset": "0x20f0",
+          "sass": "@!P0  BRA 0x7f57017f1cc0",
+          "long_scoreboard_not_issued": 4356
+        },
+        {
+          "offset": "0x68f0",
+          "sass": "@!P0  BRA 0x7f57017f2030",
+          "long_scoreboard_not_issued": 553
+        },
+        {
+          "offset": "0x6140",
+          "sass": "@!P0  BRA 0x7f57017f1fb0",
+          "long_scoreboard_not_issued": 500
+        },
+        {
+          "offset": "0xa870",
+          "sass": "@!P0  BRA 0x7f57017f23b0",
+          "long_scoreboard_not_issued": 450
+        },
+        {
+          "offset": "0x88b0",
+          "sass": "@!P0  BRA 0x7f57017f21d0",
+          "long_scoreboard_not_issued": 417
+        },
+        {
+          "offset": "0xe7f0",
+          "sass": "@!P0  BRA 0x7f57017f2730",
+          "long_scoreboard_not_issued": 412
+        },
+        {
+          "offset": "0x70a0",
+          "sass": "@!P0  BRA 0x7f57017f20b0",
+          "long_scoreboard_not_issued": 404
+        },
+        {
+          "offset": "0xc830",
+          "sass": "@!P0  BRA 0x7f57017f2550",
+          "long_scoreboard_not_issued": 402
+        }
+      ],
+      "wait_not_issued": [
+        {
+          "offset": "0x2080",
+          "sass": "@!P0  BRA 0x7f57017e0210",
+          "wait_not_issued": 387
+        },
+        {
+          "offset": "0x2410",
+          "sass": "@P3   BRA 0x7f57017dfe40",
+          "wait_not_issued": 312
+        },
+        {
+          "offset": "0x2090",
+          "sass": "ULEA UR6, UR5, UR4, 0x3",
+          "wait_not_issued": 148
+        },
+        {
+          "offset": "0x2040",
+          "sass": "IMAD.IADD R4, R10, 0x1, -R9",
+          "wait_not_issued": 137
+        },
+        {
+          "offset": "0x2290",
+          "sass": "BSSY B0, 0x7f57017e0190",
+          "wait_not_issued": 136
+        },
+        {
+          "offset": "0x20d0",
+          "sass": "IMAD.U32 R4, R4, -0x80000000, RZ",
+          "wait_not_issued": 125
+        },
+        {
+          "offset": "0x2420",
+          "sass": "@!P2  BRA 0x7f57017dfdf0",
+          "wait_not_issued": 113
+        },
+        {
+          "offset": "0x2390",
+          "sass": "UIADD3 UR5, UR5, 0x1, URZ",
+          "wait_not_issued": 112
+        }
+      ],
+      "math_pipe_throttle_not_issued": [
+        {
+          "offset": "0x2060",
+          "sass": "ISETP.GE.U32.AND P0, PT, R4, 0x4, PT",
+          "math_pipe_throttle_not_issued": 63
+        },
+        {
+          "offset": "0x21a0",
+          "sass": "@P4   PLOP3.LUT P0, PT, P4, PT, PT, 0x8, 0x0",
+          "math_pipe_throttle_not_issued": 21
+        },
+        {
+          "offset": "0x3330",
+          "sass": "SHF.R.U32.HI R83, RZ, 0x4, R79",
+          "math_pipe_throttle_not_issued": 20
+        },
+        {
+          "offset": "0x12a80",
+          "sass": "LOP3.LUT R28, R28, 0xf0f0f0f, RZ, 0xc0, !PT",
+          "math_pipe_throttle_not_issued": 18
+        },
+        {
+          "offset": "0xa600",
+          "sass": "SHF.R.U32.HI R85, RZ, 0x3, R97",
+          "math_pipe_throttle_not_issued": 17
+        },
+        {
+          "offset": "0x2170",
+          "sass": "@P0   ELECT P4, URZ, PT",
+          "math_pipe_throttle_not_issued": 16
+        },
+        {
+          "offset": "0x2220",
+          "sass": "@P0   ELECT P4, URZ, PT",
+          "math_pipe_throttle_not_issued": 16
+        },
+        {
+          "offset": "0x2030",
+          "sass": "ISETP.GE.U32.AND P2, PT, R8, 0x8, PT",
+          "math_pipe_throttle_not_issued": 15
+        }
+      ],
+      "dispatch_stall_not_issued": [
+        {
+          "offset": "0x2070",
+          "sass": "ISETP.NE.AND P3, PT, R9, 0x4, PT",
+          "dispatch_stall_not_issued": 35
+        },
+        {
+          "offset": "0x2060",
+          "sass": "ISETP.GE.U32.AND P0, PT, R4, 0x4, PT",
+          "dispatch_stall_not_issued": 13
+        },
+        {
+          "offset": "0x20d0",
+          "sass": "IMAD.U32 R4, R4, -0x80000000, RZ",
+          "dispatch_stall_not_issued": 12
+        },
+        {
+          "offset": "0x3820",
+          "sass": "FFMA R134, R37, R100, RZ",
+          "dispatch_stall_not_issued": 8
+        },
+        {
+          "offset": "0x2030",
+          "sass": "ISETP.GE.U32.AND P2, PT, R8, 0x8, PT",
+          "dispatch_stall_not_issued": 6
+        },
+        {
+          "offset": "0x2280",
+          "sass": "BSYNC B0",
+          "dispatch_stall_not_issued": 6
+        },
+        {
+          "offset": "0x2380",
+          "sass": "BSYNC B0",
+          "dispatch_stall_not_issued": 5
+        },
+        {
+          "offset": "0x5050",
+          "sass": "IMAD R87, R99, 0x79, R94",
+          "dispatch_stall_not_issued": 5
+        }
+      ]
+    }
+  }
+}

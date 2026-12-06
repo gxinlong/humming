@@ -1,0 +1,295 @@
+{
+  "contract": {
+    "layer": {
+      "sm_version": 90,
+      "shape_n": 2048,
+      "shape_k": 4096,
+      "pad_shape_n": 0,
+      "pad_shape_k": 0,
+      "num_experts": 512,
+      "b_dtype": "uint4",
+      "a_dtype": "float8e4m3",
+      "c_dtype": "bfloat16",
+      "bs_dtype": "bfloat16",
+      "as_dtype": "float32",
+      "input_quant_mode": "static_tensor",
+      "input_scale_group_size": 0,
+      "weight_scale_group_size": 128,
+      "weight_scale_group_size_n": 0,
+      "weight_scale_type": "group",
+      "weight_scale_2_type": "none",
+      "use_int_weight_scale": false,
+      "use_fused_e8m0_scale": false,
+      "has_zero_point": false,
+      "is_fp_zero_point": false,
+      "has_bias": false,
+      "use_packed_k_layout": true
+    },
+    "compute": {
+      "use_f16_accum": false,
+      "use_batch_invariant": false,
+      "use_m_major_input_scale": false,
+      "gemm_type": "grouped_contiguous"
+    },
+    "fixture_sha256": "b7a64c0fa8f3b14d560aa0f0d25145f993ce5ebe3c1c92d2ed29873e1dfa2b54"
+  },
+  "candidates": [
+    {
+      "name": "single64_full_s4",
+      "include_root": "/gxl-workspace/humming_dual_audit_20261206/single64_full/include",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          64,
+          128,
+          128
+        ],
+        "warp_shape": [
+          64,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "cubin": "/gxl-workspace/humming_dual_audit_20261206/artifacts/single64_full_s4.cubin",
+      "cubin_sha256": "29696bf57276b80fddfa151090a4696255f09c8c48b6f90bb67510cb0662094d",
+      "threads": 384,
+      "producer_registers": 40,
+      "consumer_registers": 232,
+      "shared_memory": 91136,
+      "opcode_counts": {
+        "LDC": 1,
+        "ULDC.U8": 1,
+        "S2R": 1,
+        "UPRMT": 1,
+        "BSSY": 11,
+        "ULDC.64": 6,
+        "ISETP.NE.AND": 15,
+        "BRA": 138,
+        "S2UR": 4,
+        "UMOV": 101,
+        "IMAD.SHL.U32": 14,
+        "VIADD": 53,
+        "LDC.64": 3,
+        "ISETP.GE.U32.AND": 24,
+        "ULEA": 13,
+        "UIADD3": 68,
+        "IMAD.WIDE.U32": 4,
+        "LEA": 36,
+        "LDS": 84,
+        "LDGSTS.E.LTC256B": 4,
+        "BSYNC": 11,
+        "LDGDEPBAR": 1,
+        "ISETP.GT.U32.AND": 23,
+        "DEPBAR.LE": 1,
+        "BAR.SYNC.DEFER_BLOCKING": 11,
+        "WARPSYNC.ALL": 5,
+        "NOP": 20,
+        "IMAD.IADD": 64,
+        "SHF.R.U32.HI": 782,
+        "STS": 33,
+        "LEA.HI": 18,
+        "REDUX.SUM": 1,
+        "IMAD.U32": 115,
+        "PLOP3.LUT": 48,
+        "VOTEU.ALL": 6,
+        "IADD3": 7,
+        "SEL": 73,
+        "R2UR": 62,
+        "USHF.L.U32": 9,
+        "BRA.U.ANY": 12,
+        "R2UR.OR": 2,
+        "FENCE.VIEW.ASYNC.S": 2,
+        "SYNCS.EXCH.64": 2,
+        "USETMAXREG.DEALLOC.CTAPOOL": 1,
+        "ISETP.LE.U32.AND": 4,
+        "LOP3.LUT": 1055,
+        "IMAD.MOV.U32": 54,
+        "ULDC": 2,
+        "USHF.R.U32.HI": 6,
+        "SHFL.UP": 20,
+        "VOTE.ANY": 4,
+        "SHFL.IDX": 7,
+        "BREV": 2,
+        "FLO.U32.SH": 2,
+        "ULOP3.LUT": 10,
+        "UIADD3.X": 12,
+        "UTMAPF.L2.2D": 1,
+        "UTMAPF.L2.3D": 2,
+        "SYNCS.PHASECHK.TRANS64.TRYWAIT": 70,
+        "UIMAD": 6,
+        "ELECT": 9,
+        "UTMALDG.2D": 3,
+        "UTMALDG.3D": 6,
+        "SYNCS.ARRIVE.TRANS64": 3,
+        "UISETP.NE.AND": 3,
+        "USEL": 6,
+        "IMAD": 522,
+        "USETMAXREG.TRY_ALLOC.CTAPOOL": 1,
+        "ULEA.HI": 1,
+        "LDG.E": 1,
+        "VIMNMX.U32": 1,
+        "LDS.128": 68,
+        "WARPGROUP.ARRIVE": 160,
+        "QGMMA.64x64x32.F32.E4M3.E4M3": 128,
+        "PRMT": 32,
+        "WARPGROUP.DEPBAR.LE": 32,
+        "FFMA": 1024,
+        "SYNCS.ARRIVE.TRANS64.A1T0": 32,
+        "VIADDMNMX.U32": 1,
+        "SHFL.BFLY": 16,
+        "FMUL": 32,
+        "F2FP.BF16.F32.PACK_AB": 16,
+        "HMUL2.BF16_V2": 16,
+        "IMAD.X": 4,
+        "LEA.HI.X": 4,
+        "STG.E.128": 4,
+        "EXIT": 1,
+        "NANOSLEEP.SYNCS": 35,
+        "SYNCS.PHASECHK.TRANS64": 35
+      },
+      "resources": "  REG:168 STACK:0 SHARED:1024 LOCAL:0 CONSTANT[0]:1105 TEXTURE:0 SURFACE:0 SAMPLER:0",
+      "waits": [
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        },
+        {
+          "opcode": "WARPGROUP.DEPBAR.LE",
+          "operands": "gsb0,0x0"
+        }
+      ]
+    }
+  ]
+}

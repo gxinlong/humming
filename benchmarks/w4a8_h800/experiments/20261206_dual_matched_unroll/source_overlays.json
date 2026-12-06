@@ -1,0 +1,39 @@
+[
+  {
+    "include_root": "/gxl-workspace/humming_dual_audit_20261206/single64_full/include",
+    "parent": "b5016d872fbb0c8efa66b3510e2bb9f0bacc241a",
+    "modified_files": {
+      "humming/include/humming/kernel/humming_ws.cuh": "803a56541117f69b78c8b985bfc80edcc6fbaf945be101c9d857c25cfb2fd87f",
+      "humming/include/humming/mma/wgmma.cuh": "5ad6d6e178fb84ffec3d51f3362c4c1ab8eec9993b8ec361adbe32e765f5b23a"
+    },
+    "patch": "overlays/00.patch"
+  },
+  {
+    "include_root": "/gxl-workspace/humming_overlap_followup_20261206/dual64_plain/include",
+    "parent": "b5016d872fbb0c8efa66b3510e2bb9f0bacc241a",
+    "modified_files": {
+      "humming/include/humming/arith/mainloop_arith.cuh": "266f2636d2d134d8649975bdaaaaa210c8ca60c8866c2e02d9d62cd7437b3da4",
+      "humming/include/humming/kernel/humming_ws.cuh": "a3b2f8c5f14736c3890f245c6f86c19bce3cb25e59693a97d73ec3448fbb7803",
+      "humming/include/humming/mma/wgmma.cuh": "3daddcc488bbf0623a5abed45f7f9b45a59d28ad455250bd5f8a612ea047a199"
+    },
+    "patch": "overlays/01.patch"
+  },
+  {
+    "include_root": "/gxl-workspace/humming_overlap_followup_20261206/dual64_slab/include",
+    "parent": "b5016d872fbb0c8efa66b3510e2bb9f0bacc241a",
+    "modified_files": {
+      "humming/include/humming/arith/mainloop_arith.cuh": "266f2636d2d134d8649975bdaaaaa210c8ca60c8866c2e02d9d62cd7437b3da4",
+      "humming/include/humming/kernel/humming_ws.cuh": "0538bd2d9a3345312408e488ffa038c68596cf121be0cb211c340dfa11ac1735",
+      "humming/include/humming/mma/wgmma.cuh": "89e4dde8996772f312f76d3792b5e53f61cedbc21012f5c393625d3593be275a"
+    },
+    "patch": "overlays/02.patch"
+  },
+  {
+    "include_root": "/gxl-workspace/humming_overlap_followup_20261206/single64/include",
+    "parent": "b5016d872fbb0c8efa66b3510e2bb9f0bacc241a",
+    "modified_files": {
+      "humming/include/humming/mma/wgmma.cuh": "5ad6d6e178fb84ffec3d51f3362c4c1ab8eec9993b8ec361adbe32e765f5b23a"
+    },
+    "patch": "overlays/03.patch"
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "path": "/gxl-workspace/humming_dual_audit_20261206/analysis/single64_full_s4.sass",
+    "size": 1400857,
+    "sha256": "0d5b21e0f0ed8e0f420bc177927205b25bc1658fbae0a3032aeb99b97fb85e0c"
+  },
+  {
+    "path": "/gxl-workspace/humming_dual_audit_20261206/analysis/single64_full_s4_sass.json",
+    "size": 406963,
+    "sha256": "7be2b7147d2bf66376d84eafbb7fe3f421a17bccd49ef09b89299c8b10223ff8"
+  },
+  {
+    "path": "/gxl-workspace/humming_dual_audit_20261206/artifacts/single64_full_s4.cubin",
+    "size": 428008,
+    "sha256": "29696bf57276b80fddfa151090a4696255f09c8c48b6f90bb67510cb0662094d"
+  },
+  {
+    "path": "/gxl-workspace/humming_dual_audit_20261206/profile/unroll_dual64_slab_r10_s4/kernel.ncu-rep",
+    "size": 5598359,
+    "sha256": "eb6e6d0f640580958d3115136f89e37fd1f527dc06f2c273675b8ede81eba5ef"
+  },
+  {
+    "path": "/gxl-workspace/humming_dual_audit_20261206/profile/unroll_single64_full_s4/kernel.ncu-rep",
+    "size": 5548735,
+    "sha256": "ec01542cbe46c8e54c0713065215b95b577fb7c57598d4e3ea7a006d6e0a11d1"
+  }
+]
