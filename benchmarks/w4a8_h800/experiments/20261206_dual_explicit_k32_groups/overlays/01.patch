@@ -1,0 +1,23 @@
+diff --git a/humming/include/humming/kernel/humming_ws.cuh b/humming/include/humming/kernel/humming_ws.cuh
+--- a/humming/include/humming/kernel/humming_ws.cuh
++++ b/humming/include/humming/kernel/humming_ws.cuh
+@@ -223,6 +223,7 @@
+ 
+       constexpr uint32_t kStageCycleIters = ProducerPipeline::kUseContinuousRing ? MIN(kNumStages, kStaticSliceIters) : kNumStages;
+       const uint32_t num_full_stage_cycles = num_slice_iters / kStageCycleIters;
++      #pragma unroll
+       for (uint32_t cycle_id = 0; cycle_id < num_full_stage_cycles; cycle_id++) {
+         unroll_for<0, kStageCycleIters, TuningConfig::kConsumerStageUnroll>([&](uint32_t stage_id) {
+           consume_stage(stage_id, cycle_id * kStageCycleIters + stage_id);
+diff --git a/humming/include/humming/mma/wgmma.cuh b/humming/include/humming/mma/wgmma.cuh
+--- a/humming/include/humming/mma/wgmma.cuh
++++ b/humming/include/humming/mma/wgmma.cuh
+@@ -54,7 +54,7 @@
+       kUsePackedKLayout && kWarpIters == 1 && ElementA::kBits == 8 && ElementA::kIsFloatingPointType &&
+       ElementQB::kIsIntegerType && !ElementQB::kIsSigned && ElementQB::kBits == 4 && !Ctx::kHasZeroPoint &&
+       !Ctx::kIsGroupInputScale && Ctx::kIsGroupWeightScale && Ctx::kWeightScaleGroupSize == 128 &&
+-      BlockShape::M == 96 && BlockShape::N == 128 && BlockShape::K == 128;
++      (BlockShape::M == 96 || BlockShape::M == 64) && BlockShape::N == 128 && BlockShape::K == 128;
+ 
+   Ctx &ctx;
+   ArithClass &arith;

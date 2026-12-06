@@ -1,0 +1,665 @@
+{
+  "interpretation": "The predecessor is a potentially blocking mbarrier.try_wait. A successful predicate is observed at return and does not prove that the phase was complete on entry. These counters cannot split query-return latency from time suspended on the barrier.",
+  "profiles": {
+    "audit_dual64_plain_r10_s4": [
+      {
+        "offset": "0x20f0",
+        "sass": "@!P0  BRA 0x7f8aeb7f14b0",
+        "executed_warps": 1633280,
+        "executed_threads": 52264960,
+        "predicate_true_threads": 783360,
+        "predicate_true_fraction": 0.014988244514106583,
+        "long_scoreboard_not_issued": 9063
+      },
+      {
+        "offset": "0x4da0",
+        "sass": "@!P0  BRA 0x7f8aeb7f16a0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 1038272,
+        "predicate_true_fraction": 0.2880504261363636,
+        "long_scoreboard_not_issued": 910
+      },
+      {
+        "offset": "0x6c70",
+        "sass": "@!P0  BRA 0x7f8aeb7f18a0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 668
+      },
+      {
+        "offset": "0x55a0",
+        "sass": "@!P0  BRA 0x7f8aeb7f1720",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3584352,
+        "predicate_true_fraction": 0.9944158380681818,
+        "long_scoreboard_not_issued": 658
+      },
+      {
+        "offset": "0x8b30",
+        "sass": "@!P0  BRA 0x7f8aeb7f1a20",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 594
+      },
+      {
+        "offset": "0xc140",
+        "sass": "@!P0  BRA 0x7f8aeb7f1d40",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 585
+      },
+      {
+        "offset": "0x83c0",
+        "sass": "@!P0  BRA 0x7f8aeb7f19c0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 567
+      },
+      {
+        "offset": "0xa280",
+        "sass": "@!P0  BRA 0x7f8aeb7f1ba0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 560
+      },
+      {
+        "offset": "0xc8b0",
+        "sass": "@!P0  BRA 0x7f8aeb7f1da0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 559
+      },
+      {
+        "offset": "0xfec0",
+        "sass": "@!P0  BRA 0x7f8aeb7f20c0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 536
+      },
+      {
+        "offset": "0xa9f0",
+        "sass": "@!P0  BRA 0x7f8aeb7f1c20",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 519
+      },
+      {
+        "offset": "0x10630",
+        "sass": "@!P0  BRA 0x7f8aeb7f2120",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 517
+      }
+    ],
+    "audit_single64_s4": [
+      {
+        "offset": "0x4a30",
+        "sass": "@!P0  BRA 0x7ff6a97e43b0",
+        "executed_warps": 901120,
+        "executed_threads": 28835840,
+        "predicate_true_threads": 25265152,
+        "predicate_true_fraction": 0.876171875,
+        "long_scoreboard_not_issued": 3495
+      },
+      {
+        "offset": "0x38c0",
+        "sass": "@!P0  BRA 0x7ff6a97e42b0",
+        "executed_warps": 901120,
+        "executed_threads": 28835840,
+        "predicate_true_threads": 483040,
+        "predicate_true_fraction": 0.016751376065340908,
+        "long_scoreboard_not_issued": 3221
+      },
+      {
+        "offset": "0x5330",
+        "sass": "@!P0  BRA 0x7ff6a97e4430",
+        "executed_warps": 788480,
+        "executed_threads": 25231360,
+        "predicate_true_threads": 22082368,
+        "predicate_true_fraction": 0.8751953125,
+        "long_scoreboard_not_issued": 2802
+      },
+      {
+        "offset": "0x20f0",
+        "sass": "@!P0  BRA 0x7ff6a97e41c0",
+        "executed_warps": 1633280,
+        "executed_threads": 52264960,
+        "predicate_true_threads": 964768,
+        "predicate_true_fraction": 0.018459174177115987,
+        "long_scoreboard_not_issued": 2656
+      },
+      {
+        "offset": "0x4180",
+        "sass": "@!P0  BRA 0x7ff6a97e4330",
+        "executed_warps": 901120,
+        "executed_threads": 28835840,
+        "predicate_true_threads": 24687424,
+        "predicate_true_fraction": 0.856136807528409,
+        "long_scoreboard_not_issued": 2437
+      },
+      {
+        "offset": "0x3120",
+        "sass": "@!P1  BRA 0x7ff6a97e4230",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 33792,
+        "predicate_true_fraction": 0.009375,
+        "long_scoreboard_not_issued": 129
+      },
+      {
+        "offset": "0x1c00",
+        "sass": "@!P0  BRA 0x7ff6a97e4150",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 0,
+        "predicate_true_fraction": 0.0,
+        "long_scoreboard_not_issued": 111
+      },
+      {
+        "offset": "0x17f0",
+        "sass": "@!P0  BRA 0x7ff6a97e40e0",
+        "executed_warps": 56320,
+        "executed_threads": 1802240,
+        "predicate_true_threads": 0,
+        "predicate_true_fraction": 0.0,
+        "long_scoreboard_not_issued": 41
+      },
+      {
+        "offset": "0x380",
+        "sass": "BAR.SYNC.DEFER_BLOCKING 0x0",
+        "executed_warps": 1584,
+        "executed_threads": 50688,
+        "predicate_true_threads": 50688,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 31
+      },
+      {
+        "offset": "0x6290",
+        "sass": "@!P0  BRA 0x7ff6a97e0980",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3570688,
+        "predicate_true_fraction": 0.990625,
+        "long_scoreboard_not_issued": 8
+      },
+      {
+        "offset": "0x1770",
+        "sass": "NOP",
+        "executed_warps": 14080,
+        "executed_threads": 14080,
+        "predicate_true_threads": 14080,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 6
+      },
+      {
+        "offset": "0x6100",
+        "sass": "LEA R12, R6, UR6, 0x4",
+        "executed_warps": 76192,
+        "executed_threads": 2392064,
+        "predicate_true_threads": 2392064,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 5
+      }
+    ],
+    "groups_dual64_k32_groups_s4": [
+      {
+        "offset": "0x20f0",
+        "sass": "@!P0  BRA 0x7f345b7f1cb0",
+        "executed_warps": 1633280,
+        "executed_threads": 52264960,
+        "predicate_true_threads": 783552,
+        "predicate_true_fraction": 0.014991918103448276,
+        "long_scoreboard_not_issued": 8390
+      },
+      {
+        "offset": "0x4ea0",
+        "sass": "@!P0  BRA 0x7f345b7f1ea0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 1029632,
+        "predicate_true_fraction": 0.2856534090909091,
+        "long_scoreboard_not_issued": 1014
+      },
+      {
+        "offset": "0x56e0",
+        "sass": "@!P0  BRA 0x7f345b7f1f20",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 2788288,
+        "predicate_true_fraction": 0.7735617897727273,
+        "long_scoreboard_not_issued": 823
+      },
+      {
+        "offset": "0x6e70",
+        "sass": "@!P0  BRA 0x7f345b7f20a0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 689
+      },
+      {
+        "offset": "0xa640",
+        "sass": "@!P0  BRA 0x7f345b7f23a0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 635
+      },
+      {
+        "offset": "0x8680",
+        "sass": "@!P0  BRA 0x7f345b7f21c0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 612
+      },
+      {
+        "offset": "0x8e30",
+        "sass": "@!P0  BRA 0x7f345b7f2220",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 612
+      },
+      {
+        "offset": "0xc600",
+        "sass": "@!P0  BRA 0x7f345b7f2540",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 603
+      },
+      {
+        "offset": "0xe5c0",
+        "sass": "@!P0  BRA 0x7f345b7f2720",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 592
+      },
+      {
+        "offset": "0x10d30",
+        "sass": "@!P0  BRA 0x7f345b7f2920",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 575
+      },
+      {
+        "offset": "0x10580",
+        "sass": "@!P0  BRA 0x7f345b7f28c0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 569
+      },
+      {
+        "offset": "0x124c0",
+        "sass": "@!P0  BRA 0x7f345b7f2aa0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 556
+      }
+    ],
+    "groups_dual64_k32_wait1_control": [
+      {
+        "offset": "0x20f0",
+        "sass": "@!P0  BRA 0x7fe6cf7f1cb0",
+        "executed_warps": 1633280,
+        "executed_threads": 52264960,
+        "predicate_true_threads": 783360,
+        "predicate_true_fraction": 0.014988244514106583,
+        "long_scoreboard_not_issued": 11081
+      },
+      {
+        "offset": "0x4ea0",
+        "sass": "@!P0  BRA 0x7fe6cf7f1ea0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 1029760,
+        "predicate_true_fraction": 0.28568892045454547,
+        "long_scoreboard_not_issued": 792
+      },
+      {
+        "offset": "0x66c0",
+        "sass": "@!P0  BRA 0x7fe6cf7f2020",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 469
+      },
+      {
+        "offset": "0x56e0",
+        "sass": "@!P0  BRA 0x7fe6cf7f1f20",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 2792512,
+        "predicate_true_fraction": 0.7747336647727273,
+        "long_scoreboard_not_issued": 467
+      },
+      {
+        "offset": "0x10580",
+        "sass": "@!P0  BRA 0x7fe6cf7f28c0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 466
+      },
+      {
+        "offset": "0xa640",
+        "sass": "@!P0  BRA 0x7fe6cf7f23a0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 465
+      },
+      {
+        "offset": "0x8680",
+        "sass": "@!P0  BRA 0x7fe6cf7f21c0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 457
+      },
+      {
+        "offset": "0x6e70",
+        "sass": "@!P0  BRA 0x7fe6cf7f20a0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 446
+      },
+      {
+        "offset": "0xc600",
+        "sass": "@!P0  BRA 0x7fe6cf7f2540",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 426
+      },
+      {
+        "offset": "0xe5c0",
+        "sass": "@!P0  BRA 0x7fe6cf7f2720",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 419
+      },
+      {
+        "offset": "0xadf0",
+        "sass": "@!P0  BRA 0x7fe6cf7f2420",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 418
+      },
+      {
+        "offset": "0x124c0",
+        "sass": "@!P0  BRA 0x7fe6cf7f2aa0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 417
+      }
+    ],
+    "unroll_dual64_slab_r10_s4": [
+      {
+        "offset": "0x20f0",
+        "sass": "@!P0  BRA 0x7f0ee37f1cb0",
+        "executed_warps": 1633280,
+        "executed_threads": 52264960,
+        "predicate_true_threads": 783712,
+        "predicate_true_fraction": 0.014994979427899686,
+        "long_scoreboard_not_issued": 10631
+      },
+      {
+        "offset": "0x4ea0",
+        "sass": "@!P0  BRA 0x7f0ee37f1ea0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 1029376,
+        "predicate_true_fraction": 0.28558238636363636,
+        "long_scoreboard_not_issued": 884
+      },
+      {
+        "offset": "0x8680",
+        "sass": "@!P0  BRA 0x7f0ee37f21c0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 523
+      },
+      {
+        "offset": "0x6e70",
+        "sass": "@!P0  BRA 0x7f0ee37f20a0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 512
+      },
+      {
+        "offset": "0x56e0",
+        "sass": "@!P0  BRA 0x7f0ee37f1f20",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 2550368,
+        "predicate_true_fraction": 0.7075550426136363,
+        "long_scoreboard_not_issued": 487
+      },
+      {
+        "offset": "0xa640",
+        "sass": "@!P0  BRA 0x7f0ee37f23a0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 478
+      },
+      {
+        "offset": "0xc600",
+        "sass": "@!P0  BRA 0x7f0ee37f2540",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 478
+      },
+      {
+        "offset": "0xe5c0",
+        "sass": "@!P0  BRA 0x7f0ee37f2720",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 469
+      },
+      {
+        "offset": "0x66c0",
+        "sass": "@!P0  BRA 0x7f0ee37f2020",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 451
+      },
+      {
+        "offset": "0x10580",
+        "sass": "@!P0  BRA 0x7f0ee37f28c0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 438
+      },
+      {
+        "offset": "0x9e90",
+        "sass": "@!P0  BRA 0x7f0ee37f2320",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 426
+      },
+      {
+        "offset": "0x114e0",
+        "sass": "@!P0  BRA 0x7f0ee37f29a0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 421
+      }
+    ],
+    "unroll_single64_full_s4": [
+      {
+        "offset": "0x20f0",
+        "sass": "@!P0  BRA 0x7f57017f1cc0",
+        "executed_warps": 1633280,
+        "executed_threads": 52264960,
+        "predicate_true_threads": 776320,
+        "predicate_true_fraction": 0.014853546238244515,
+        "long_scoreboard_not_issued": 4356
+      },
+      {
+        "offset": "0x68f0",
+        "sass": "@!P0  BRA 0x7f57017f2030",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 553
+      },
+      {
+        "offset": "0x6140",
+        "sass": "@!P0  BRA 0x7f57017f1fb0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3603040,
+        "predicate_true_fraction": 0.9996004971590909,
+        "long_scoreboard_not_issued": 500
+      },
+      {
+        "offset": "0xa870",
+        "sass": "@!P0  BRA 0x7f57017f23b0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 450
+      },
+      {
+        "offset": "0x88b0",
+        "sass": "@!P0  BRA 0x7f57017f21d0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 417
+      },
+      {
+        "offset": "0xe7f0",
+        "sass": "@!P0  BRA 0x7f57017f2730",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 412
+      },
+      {
+        "offset": "0x70a0",
+        "sass": "@!P0  BRA 0x7f57017f20b0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 404
+      },
+      {
+        "offset": "0xc830",
+        "sass": "@!P0  BRA 0x7f57017f2550",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 402
+      },
+      {
+        "offset": "0x107b0",
+        "sass": "@!P0  BRA 0x7f57017f28d0",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 393
+      },
+      {
+        "offset": "0x5910",
+        "sass": "@!P0  BRA 0x7f57017f1f30",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 2574240,
+        "predicate_true_fraction": 0.7141779119318182,
+        "long_scoreboard_not_issued": 391
+      },
+      {
+        "offset": "0x9060",
+        "sass": "@!P0  BRA 0x7f57017f2230",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 379
+      },
+      {
+        "offset": "0x10f60",
+        "sass": "@!P0  BRA 0x7f57017f2930",
+        "executed_warps": 112640,
+        "executed_threads": 3604480,
+        "predicate_true_threads": 3604480,
+        "predicate_true_fraction": 1.0,
+        "long_scoreboard_not_issued": 372
+      }
+    ]
+  }
+}

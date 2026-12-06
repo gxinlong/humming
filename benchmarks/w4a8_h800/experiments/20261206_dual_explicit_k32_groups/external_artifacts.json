@@ -1,0 +1,52 @@
+[
+  {
+    "path": "/gxl-workspace/humming_dual_audit_20261206/artifacts/groups_wait1_control.cubin",
+    "size": 427752,
+    "sha256": "a7f8f46ed812317b4a6a4c33aef7e59c03c508442bf5d759ac5713f5e49085e6"
+  },
+  {
+    "path": "/gxl-workspace/humming_dual_audit_20261206/analysis/groups_sass_diff.json",
+    "size": 668169,
+    "sha256": "4f3b09ada934f8d422a3c9b64ce76d3befe9663322210c57a26d133c6b20ed3e"
+  },
+  {
+    "path": "/gxl-workspace/humming_dual_audit_20261206/analysis/single64_full_s4.sass",
+    "size": 1400857,
+    "sha256": "0d5b21e0f0ed8e0f420bc177927205b25bc1658fbae0a3032aeb99b97fb85e0c"
+  },
+  {
+    "path": "/gxl-workspace/humming_dual_audit_20261206/analysis/single64_full_s4_sass.json",
+    "size": 406963,
+    "sha256": "7be2b7147d2bf66376d84eafbb7fe3f421a17bccd49ef09b89299c8b10223ff8"
+  },
+  {
+    "path": "/gxl-workspace/humming_dual_audit_20261206/artifacts/single64_full_s4.cubin",
+    "size": 428008,
+    "sha256": "29696bf57276b80fddfa151090a4696255f09c8c48b6f90bb67510cb0662094d"
+  },
+  {
+    "path": "/gxl-workspace/humming_dual_audit_20261206/analysis/dual64_k32_groups_s4.sass",
+    "size": 1411545,
+    "sha256": "76e5f3d903e432940a3450b4e38bce1463e9aa4e432a3f7d51ceff6bd40230f1"
+  },
+  {
+    "path": "/gxl-workspace/humming_dual_audit_20261206/analysis/dual64_k32_groups_s4_sass.json",
+    "size": 412890,
+    "sha256": "e33ce9c97683295684b662bfb2a0dc12ad04810a74569a4fb8ffb67971b2ebd3"
+  },
+  {
+    "path": "/gxl-workspace/humming_dual_audit_20261206/artifacts/dual64_k32_groups_s4.cubin",
+    "size": 427752,
+    "sha256": "dff53682d130b5eba689419e9812b3da47ea760cce25edcbe0a80ae9ffb123f6"
+  },
+  {
+    "path": "/gxl-workspace/humming_dual_audit_20261206/profile/groups_dual64_k32_groups_s4/kernel.ncu-rep",
+    "size": 5593560,
+    "sha256": "564f20de7659dd4fee486a32999b5ff9307e3783b145f03f3878473f618e32f7"
+  },
+  {
+    "path": "/gxl-workspace/humming_dual_audit_20261206/profile/groups_dual64_k32_wait1_control/kernel.ncu-rep",
+    "size": 5601738,
+    "sha256": "892455244955c7752d327f73b206468f14ab784e0f343a719906dc92938ff1b4"
+  }
+]
