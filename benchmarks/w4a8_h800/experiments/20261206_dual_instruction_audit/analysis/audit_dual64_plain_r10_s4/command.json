@@ -1,0 +1,23 @@
+[
+  "/opt/nvidia/nsight-compute/2025.2.1/ncu",
+  "--set",
+  "full",
+  "--clock-control",
+  "base",
+  "--profile-from-start",
+  "off",
+  "--kernel-name",
+  "regex:humming",
+  "--launch-count",
+  "1",
+  "-o",
+  "/gxl-workspace/humming_dual_audit_20261206/profile/audit_dual64_plain_r10_s4/kernel",
+  "/opt/sglang-cu130/bin/python",
+  "-u",
+  "/gxl-workspace/humming_dual_audit_20261206/harness/bench_stage.py",
+  "--ncu",
+  "--configs",
+  "/gxl-workspace/humming_dual_audit_20261206/profile/audit_dual64_plain_r10_s4/config.json",
+  "--output",
+  "/gxl-workspace/humming_dual_audit_20261206/profile/audit_dual64_plain_r10_s4/metadata.json"
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "path": "/gxl-workspace/humming_dual_audit_20261206/profile/audit_dual64_plain_r10_s4/kernel.ncu-rep",
+    "size": 5507869,
+    "sha256": "b2e29f760e4a0aecf70659be716c4055f58534ce34bd402eb761c9b183063e08"
+  },
+  {
+    "path": "/gxl-workspace/humming_dual_audit_20261206/profile/audit_single64_s4/kernel.ncu-rep",
+    "size": 2989262,
+    "sha256": "7e0f4056920c26d78e1edb0fc3df5ab1f079d88e0aee00a0fde43e4362cf58bd"
+  }
+]

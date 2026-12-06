@@ -1,0 +1,12 @@
+diff --git a/humming/include/humming/mma/wgmma.cuh b/humming/include/humming/mma/wgmma.cuh
+--- a/humming/include/humming/mma/wgmma.cuh
++++ b/humming/include/humming/mma/wgmma.cuh
+@@ -54,7 +54,7 @@
+       kUsePackedKLayout && kWarpIters == 1 && ElementA::kBits == 8 && ElementA::kIsFloatingPointType &&
+       ElementQB::kIsIntegerType && !ElementQB::kIsSigned && ElementQB::kBits == 4 && !Ctx::kHasZeroPoint &&
+       !Ctx::kIsGroupInputScale && Ctx::kIsGroupWeightScale && Ctx::kWeightScaleGroupSize == 128 &&
+-      BlockShape::M == 96 && BlockShape::N == 128 && BlockShape::K == 128;
++      (BlockShape::M == 96 || BlockShape::M == 64) && BlockShape::N == 128 && BlockShape::K == 128;
+ 
+   Ctx &ctx;
+   ArithClass &arith;
