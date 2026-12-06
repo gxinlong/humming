@@ -208,3 +208,7 @@ The [first new attempt](experiments/20261206_wait_operand_lifetime/REPORT.md) bi
 ## 2026-12-06 completed follow-up
 
 The [five-attempt follow-up](FOLLOWUP_20261206.md) tests actual B lifetime, early scale prefetch, release before next-ready, no-spill 64-wide dual partials, and stage depth to shared-memory capacity. The newly retained explicit configuration uses eight stages on the original 96x128x128 tile, measuring about 1.245 ms with Tensor/DRAM activity 54.76%/62.04%. The other attempts are documented with their limitations; the 80% / 0.8 ms target remains unmet.
+
+## 2026-12-06 dual-partial causal audit
+
+The [controlled audit](DUAL_PARTIAL_AUDIT_20261206.md) corrects the earlier instruction/issue explanation: 78.17% of the instruction reduction came from full unrolling, and nearly all the rest from fewer fences. Matching these factors removes the alleged intrinsic instruction benefit of two partials. Explicit K32 grouping recovers lost overlap; an exact-binary wait4/wait1 control shows 1.408017 versus 1.438941 ms at identical instruction count. The source fix passes fresh seeds, boundary routing and sanitizers, remains isolated, and does not replace the faster 96-wide eight-stage recommendation.

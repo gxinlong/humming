@@ -59,3 +59,7 @@ CUDA_VISIBLE_DEVICES=0 python -u \
 For a fair new performance claim, restore the original headers in a separate checkout/include root, set that root explicitly in a second candidate, and run both candidates in the same alternating paired invocation. Do not mix a candidate with an unspecified include root after another candidate that overrides the compiler's include path. The historical `stages/05_stage_timing/harness/prefetch_final.json` is the recorded paired configuration; its absolute roots must still exist.
 
 No kernel benchmark was rerun merely to create this retrospective archive. The versioning pass validates patch applicability, JSON/Python syntax, fixture/source hashes, commit scope and whitespace; it does not claim new GPU results.
+
+## Latest dual-partial diagnosis
+
+See [the controlled instruction, issue and wait-granularity audit](DUAL_PARTIAL_AUDIT_20261206.md). It includes matched full-unroll controls, an exact-binary causal test, and a validated isolated K32-group improvement. The retained explicit recommendation remains the eight-stage 96-wide configuration.

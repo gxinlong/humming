@@ -40,3 +40,11 @@ The consolidated-history commit adds README, HISTORY, WORKFLOW, this index, arch
 The subsequent promotion commit updates only explicit recommendation/configuration and records; use `git log --oneline -- benchmarks/w4a8_h800/configs/recommended_tuning.json` to locate it.
 
 - `ad394e76ee6876412c77f548d8bdb61b102a8d72`: promoted the validated explicit eight-stage configuration, preserving the four-stage control.
+
+## Dual-partial causal audit
+
+- `b5016d872fbb0c8efa66b3510e2bb9f0bacc241a`: initial instruction and PC stall decomposition.
+- `00b166f3d43497ef516d38bafdb6033419d25140`: matched full-unroll single/dual control.
+- `48aea8d447f75b133b8570577cee7c2c76e47e6c`: explicit K32 groups, isolated wait-immediate control and extended validation; experimental improvement, retained recommendation unchanged.
+
+See [the corrected diagnosis](DUAL_PARTIAL_AUDIT_20261206.md).
