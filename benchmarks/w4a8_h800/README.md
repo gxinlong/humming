@@ -1,5 +1,16 @@
 # H800 W4A8 grouped GEMM optimization record
 
+## 2026-12-07: Down projection transfer
+
+The same multi-BM path now also supports N4096/K1024, using the user-confirmed
+real route. The installed complete call is **0.631/0.627 ms** (128/132 CTAs),
+versus **0.699 ms** fixed S8 and **0.807 ms** for the current Down heuristic.
+Four paired series, full-output correctness, dynamic routes and all three sanitizers pass.
+See [the Down report and standalone benchmark](experiments/20261207_down_multibm/REPORT.md).
+The trace's opaque configs values were not provided; this is a controlled benchmark.
+Gate/up native instructions are unchanged. Default automatic dispatch is unchanged.
+
+
 ## 2026-12-07: fixed-stride multi-BM opt-in path
 
 The newly authorized single-stream, single-launch BM32/48/64/80/96, BN256/BK128,

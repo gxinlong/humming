@@ -42,7 +42,7 @@ CUDA_INLINE void consume_multitile(int4 *shared_memory, const KernelParams &para
 
     mma.zero_accum();
 
-    uint32_t slice_iters = 32;
+    uint32_t slice_iters = ProblemShape::K / BlockShape::K;
     epilogue.seek(expert, 0, n_block, end_row, offset);
     epilogue.set_streamk_state(1, 0, 0);
     s2r_pipe.seek(offset);

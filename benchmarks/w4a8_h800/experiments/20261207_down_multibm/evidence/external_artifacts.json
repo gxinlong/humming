@@ -1,0 +1,82 @@
+[
+  {
+    "path": "/gxl-workspace/humming_down_multibm_20261207/fixed96_bn256_s6/kernel.cubin",
+    "bytes": 384104,
+    "sha256": "6f9d622f4bcea55435aecec7f42a5e27c78156ff43fd842fe23b9a77d900d8a8"
+  },
+  {
+    "path": "/gxl-workspace/humming_down_multibm_20261207/fixed96_bn256_s6_lineinfo/kernel.cubin",
+    "bytes": 843112,
+    "sha256": "9aef37c3cd7ef707e5c2a53cd37b31970178f5789c2ccd3b55d71ee1c70a3ca4"
+  },
+  {
+    "path": "/gxl-workspace/humming_down_multibm_20261207/fixed96_s8/kernel.cubin",
+    "bytes": 382984,
+    "sha256": "2d8f9b108f27b79b3ba094584498ffa0bf11217d45ffa4eadb93f9705966c3f4"
+  },
+  {
+    "path": "/gxl-workspace/humming_down_multibm_20261207/fixed96_s8_lineinfo/kernel.cubin",
+    "bytes": 851464,
+    "sha256": "b4e9669a68b74a5be37be2d0fd0205fafd70ed2cf551bbeb5a482fb01083a1ba"
+  },
+  {
+    "path": "/gxl-workspace/humming_down_multibm_20261207/generic_down/kernel.cubin",
+    "bytes": 1158256,
+    "sha256": "9adf12fa277a2af9e14e99b6896472c3434dc5d470179f74fa6731600f0bdc53"
+  },
+  {
+    "path": "/gxl-workspace/humming_down_multibm_20261207/generic_gate_up/kernel.cubin",
+    "bytes": 1162864,
+    "sha256": "96e8f13492db344acecac20723f837a2d84bfc261b5fb9d003294b22aa86aa1e"
+  },
+  {
+    "path": "/gxl-workspace/humming_down_multibm_20261207/heuristic/kernel.cubin",
+    "bytes": 374008,
+    "sha256": "ca0167788d2bf5d76d34cb995b7a41ad8fdc5e9c74ad6c61ca20205bb75f108f"
+  },
+  {
+    "path": "/gxl-workspace/humming_down_multibm_20261207/heuristic_lineinfo/kernel.cubin",
+    "bytes": 800888,
+    "sha256": "86598bf1688c109394dc99b0bf1141adcaa65f77959bd5fe2703baa4d1c11ebf"
+  },
+  {
+    "path": "/gxl-workspace/humming_down_multibm_20261207/multibm/kernel.cubin",
+    "bytes": 1158256,
+    "sha256": "9adf12fa277a2af9e14e99b6896472c3434dc5d470179f74fa6731600f0bdc53"
+  },
+  {
+    "path": "/gxl-workspace/humming_down_multibm_20261207/multibm_lineinfo/kernel.cubin",
+    "bytes": 2577008,
+    "sha256": "1aae45ff302a18e41aa483cfd696d8551744e814443af0216fa94e4f63b865b0"
+  },
+  {
+    "path": "/gxl-workspace/humming_down_multibm_20261207/profile/down_fixed96_s8/reports/full.ncu-rep",
+    "bytes": 4199801,
+    "sha256": "c5a6ea71ada8473ba1276f95b50ce43ae4872cb795501f5172da01a2f1ec2df8"
+  },
+  {
+    "path": "/gxl-workspace/humming_down_multibm_20261207/profile/down_fixed96_s8/reports/source.ncu-rep",
+    "bytes": 2654830,
+    "sha256": "cf81b2f241ac5e91ab637254c7ce28f7363b8e1a2e8202a0f543ecba4055b937"
+  },
+  {
+    "path": "/gxl-workspace/humming_down_multibm_20261207/profile/down_multibm/reports/full.ncu-rep",
+    "bytes": 8591732,
+    "sha256": "e8bd7640045bdcc7ddffbfd3af42fe6e19049ef6076238d5cb6e3d4c0e87fe8b"
+  },
+  {
+    "path": "/gxl-workspace/humming_down_multibm_20261207/profile/down_multibm/reports/source.ncu-rep",
+    "bytes": 7096073,
+    "sha256": "1c39f513468a7f83d2e5aa552b9a766abd4820e8d65f5e4c89bf006ef8760164"
+  },
+  {
+    "path": "/gxl-workspace/humming_down_multibm_20261207/results/boundaries.trace.json",
+    "bytes": 23919,
+    "sha256": "5de973ecbb2c292f856884f4372c18a6cac36dbbe6b182eac7de79a16e0891ef"
+  },
+  {
+    "path": "/gxl-workspace/humming_down_multibm_20261207/results/generic_seed17.trace.json",
+    "bytes": 24002,
+    "sha256": "9b431d2d726608a539ab002159634a9f09940e031165b15fe9ac12ad3c71d460"
+  }
+]

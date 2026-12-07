@@ -1,0 +1,182 @@
+{
+  "paired_seed07": {
+    "mean_us": {
+      "fixed96_s8": 707.4795740300959,
+      "heuristic": 812.6420454545455,
+      "fixed96_bn256_s6": 687.1461556174538,
+      "multibm128": 629.5206728848544,
+      "multibm132": 627.5228465687145
+    },
+    "comparisons": {
+      "multibm128": {
+        "fixed96_s8": {
+          "time_reduction_pct": 11.01924408943079,
+          "paired_wins": 11,
+          "blocks": 11
+        },
+        "heuristic": {
+          "time_reduction_pct": 22.534075561800826,
+          "paired_wins": 11,
+          "blocks": 11
+        },
+        "fixed96_bn256_s6": {
+          "time_reduction_pct": 8.38620463223263,
+          "paired_wins": 11,
+          "blocks": 11
+        }
+      },
+      "multibm132": {
+        "fixed96_s8": {
+          "time_reduction_pct": 11.301630520004258,
+          "paired_wins": 11,
+          "blocks": 11
+        },
+        "heuristic": {
+          "time_reduction_pct": 22.779918898029194,
+          "paired_wins": 11,
+          "blocks": 11
+        },
+        "fixed96_bn256_s6": {
+          "time_reduction_pct": 8.676947191120233,
+          "paired_wins": 11,
+          "blocks": 11
+        }
+      }
+    }
+  },
+  "paired_seed13": {
+    "mean_us": {
+      "fixed96_s8": 698.0481719970703,
+      "heuristic": 812.3949363014915,
+      "fixed96_bn256_s6": 679.2820947820491,
+      "multibm128": 623.3820759166371,
+      "multibm132": 620.1447885686702
+    },
+    "comparisons": {
+      "multibm128": {
+        "fixed96_s8": {
+          "time_reduction_pct": 10.696410230087473,
+          "paired_wins": 11,
+          "blocks": 11
+        },
+        "heuristic": {
+          "time_reduction_pct": 23.26612980200914,
+          "paired_wins": 11,
+          "blocks": 11
+        },
+        "fixed96_bn256_s6": {
+          "time_reduction_pct": 8.229279013065671,
+          "paired_wins": 11,
+          "blocks": 11
+        }
+      },
+      "multibm132": {
+        "fixed96_s8": {
+          "time_reduction_pct": 11.160172972808402,
+          "paired_wins": 11,
+          "blocks": 11
+        },
+        "heuristic": {
+          "time_reduction_pct": 23.664616695921225,
+          "paired_wins": 11,
+          "blocks": 11
+        },
+        "fixed96_bn256_s6": {
+          "time_reduction_pct": 8.705853822387798,
+          "paired_wins": 11,
+          "blocks": 11
+        }
+      }
+    }
+  },
+  "generic_seed17": {
+    "mean_us": {
+      "fixed96_s8": 695.826679576527,
+      "heuristic": 809.7620946710759,
+      "fixed96_bn256_s6": 688.5595286976207,
+      "multibm128": 627.3136589743874,
+      "multibm132": 623.0112318559127
+    },
+    "comparisons": {
+      "multibm128": {
+        "fixed96_s8": {
+          "time_reduction_pct": 9.846276754411875,
+          "paired_wins": 11,
+          "blocks": 11
+        },
+        "heuristic": {
+          "time_reduction_pct": 22.531115854564522,
+          "paired_wins": 11,
+          "blocks": 11
+        },
+        "fixed96_bn256_s6": {
+          "time_reduction_pct": 8.894782102438858,
+          "paired_wins": 11,
+          "blocks": 11
+        }
+      },
+      "multibm132": {
+        "fixed96_s8": {
+          "time_reduction_pct": 10.464595546254285,
+          "paired_wins": 11,
+          "blocks": 11
+        },
+        "heuristic": {
+          "time_reduction_pct": 23.062435750468314,
+          "paired_wins": 11,
+          "blocks": 11
+        },
+        "fixed96_bn256_s6": {
+          "time_reduction_pct": 9.51962671487383,
+          "paired_wins": 11,
+          "blocks": 11
+        }
+      }
+    }
+  },
+  "installed_seed19": {
+    "mean_us": {
+      "fixed96_s8": 698.8942302357067,
+      "heuristic": 807.3592307350852,
+      "fixed96_bn256_s6": 690.3432117808949,
+      "multibm128": 630.772916620428,
+      "multibm132": 626.5372189608487
+    },
+    "comparisons": {
+      "multibm128": {
+        "fixed96_s8": {
+          "time_reduction_pct": 9.747013305905295,
+          "paired_wins": 11,
+          "blocks": 11
+        },
+        "heuristic": {
+          "time_reduction_pct": 21.872087094846094,
+          "paired_wins": 11,
+          "blocks": 11
+        },
+        "fixed96_bn256_s6": {
+          "time_reduction_pct": 8.629083931569637,
+          "paired_wins": 11,
+          "blocks": 11
+        }
+      },
+      "multibm132": {
+        "fixed96_s8": {
+          "time_reduction_pct": 10.353070342339944,
+          "paired_wins": 11,
+          "blocks": 11
+        },
+        "heuristic": {
+          "time_reduction_pct": 22.396723155020048,
+          "paired_wins": 11,
+          "blocks": 11
+        },
+        "fixed96_bn256_s6": {
+          "time_reduction_pct": 9.242647965704531,
+          "paired_wins": 11,
+          "blocks": 11
+        }
+      }
+    }
+  }
+}

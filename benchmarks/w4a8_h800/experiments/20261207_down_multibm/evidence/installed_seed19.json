@@ -1,0 +1,306 @@
+{
+  "seed": 20261219,
+  "shape": [
+    40960,
+    4096,
+    1024
+  ],
+  "original_trace_configs_reproduced": false,
+  "fixture_sha256": "ca4776cc735d7d0444289e227d0e029190f3002350282939791839e4c6b88c9f",
+  "layer": {
+    "sm_version": 90,
+    "shape_n": 4096,
+    "shape_k": 1024,
+    "pad_shape_n": 0,
+    "pad_shape_k": 0,
+    "num_experts": 512,
+    "b_dtype": "uint4",
+    "a_dtype": "float8e4m3",
+    "c_dtype": "bfloat16",
+    "bs_dtype": "bfloat16",
+    "as_dtype": "float32",
+    "input_quant_mode": "static_tensor",
+    "input_scale_group_size": 0,
+    "weight_scale_group_size": 128,
+    "weight_scale_group_size_n": 0,
+    "weight_scale_type": "group",
+    "weight_scale_2_type": "none",
+    "use_int_weight_scale": false,
+    "use_fused_e8m0_scale": false,
+    "has_zero_point": false,
+    "is_fp_zero_point": false,
+    "has_bias": false,
+    "use_packed_k_layout": true
+  },
+  "compute": {
+    "use_f16_accum": false,
+    "use_batch_invariant": false,
+    "use_m_major_input_scale": false,
+    "gemm_type": "grouped_contiguous"
+  },
+  "scalar_values": {
+    "top_k": 1,
+    "valid_shape_m": 40960,
+    "should_check_tensor": true
+  },
+  "input_scale": 0.125,
+  "layout_dtype": "torch.int32",
+  "calls_per_graph": 1,
+  "warmup": 10,
+  "replays": 100,
+  "telemetry_before": "GPU-0d751894-d656-ec9a-8dbd-6c27da830c5a, P0, 1980 MHz, 2619 MHz, 28, 127.96 W, 700.00 W",
+  "candidates": [
+    {
+      "name": "fixed96_s8",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          96,
+          128,
+          128
+        ],
+        "warp_shape": [
+          96,
+          16,
+          128
+        ],
+        "num_stages": 8,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false
+      },
+      "cubin": "/root/.humming/cache/af441bed533b5e60397457779174046f/kernel.cubin",
+      "cubin_sha256": "2d8f9b108f27b79b3ba094584498ffa0bf11217d45ffa4eadb93f9705966c3f4",
+      "fp32_samples": {
+        "elements": 16,
+        "max_abs": 0.0011563301086425781,
+        "rtol": 0.015,
+        "atol": 0.012
+      },
+      "check": {
+        "elements": 167772160,
+        "identical": 167772160,
+        "finite": true,
+        "max_abs": 0.0
+      },
+      "times_us": [
+        699.4534301757812,
+        698.3599853515625,
+        704.1545867919922,
+        670.1856231689453,
+        714.7177886962891,
+        714.3177795410156,
+        696.5119934082031,
+        715.447998046875,
+        706.8838500976562,
+        701.5401458740234,
+        666.2633514404297
+      ],
+      "mean_us": 698.8942302357067
+    },
+    {
+      "name": "heuristic",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          96,
+          128,
+          128
+        ],
+        "warp_shape": [
+          96,
+          16,
+          128
+        ],
+        "num_stages": 4,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1
+      },
+      "cubin": "/root/.humming/cache/e72dea9b73257a2c764f4886a19126e1/kernel.cubin",
+      "cubin_sha256": "ca0167788d2bf5d76d34cb995b7a41ad8fdc5e9c74ad6c61ca20205bb75f108f",
+      "fp32_samples": {
+        "elements": 16,
+        "max_abs": 0.0011563301086425781,
+        "rtol": 0.015,
+        "atol": 0.012
+      },
+      "check": {
+        "elements": 167772160,
+        "identical": 167772160,
+        "finite": true,
+        "max_abs": 0.0
+      },
+      "times_us": [
+        814.9001312255859,
+        796.1293029785156,
+        801.0313415527344,
+        810.5436706542969,
+        797.3564910888672,
+        792.2812652587891,
+        800.7839965820312,
+        824.3679809570312,
+        816.8927764892578,
+        799.4950103759766,
+        827.1695709228516
+      ],
+      "mean_us": 807.3592307350852
+    },
+    {
+      "name": "fixed96_bn256_s6",
+      "tune": {
+        "mma_type": "wgmma",
+        "block_shape": [
+          96,
+          256,
+          128
+        ],
+        "warp_shape": [
+          96,
+          32,
+          128
+        ],
+        "num_stages": 6,
+        "num_ctas_per_sm": 1,
+        "use_warp_spec": true,
+        "use_tma": true,
+        "use_stream_k": false,
+        "smem_reuse_mode": "none",
+        "producer_stage_unroll": 1,
+        "wgmma_split_issue_wait": true,
+        "wgmma_use_late_as": false,
+        "raster_group_m": 1,
+        "producer_registers": 40,
+        "use_tma_c": false,
+        "consumer_stage_unroll": 1
+      },
+      "cubin": "/root/.humming/cache/b297a5d7dbdcd1833787d0a178754c9e/kernel.cubin",
+      "cubin_sha256": "6f9d622f4bcea55435aecec7f42a5e27c78156ff43fd842fe23b9a77d900d8a8",
+      "fp32_samples": {
+        "elements": 16,
+        "max_abs": 0.0011563301086425781,
+        "rtol": 0.015,
+        "atol": 0.012
+      },
+      "check": {
+        "elements": 167772160,
+        "identical": 167772160,
+        "finite": true,
+        "max_abs": 0.0
+      },
+      "times_us": [
+        694.3929290771484,
+        681.8678283691406,
+        696.5171051025391,
+        674.3622589111328,
+        701.4157104492188,
+        695.7081604003906,
+        692.0172882080078,
+        657.6480102539062,
+        696.7478179931641,
+        707.2646331787109,
+        695.8335876464844
+      ],
+      "mean_us": 690.3432117808949
+    },
+    {
+      "name": "multibm128",
+      "grid": 128,
+      "stages": 6,
+      "tile_rows": [
+        32,
+        48,
+        64,
+        80,
+        96
+      ],
+      "block_n": 256,
+      "block_k": 128,
+      "cubin": "/root/.humming/cache/b8bf4feca538c17988837cd0697cbba7/kernel.cubin",
+      "cubin_sha256": "9adf12fa277a2af9e14e99b6896472c3434dc5d470179f74fa6731600f0bdc53",
+      "fp32_samples": {
+        "elements": 16,
+        "max_abs": 0.0011563301086425781,
+        "rtol": 0.015,
+        "atol": 0.012
+      },
+      "check": {
+        "elements": 167772160,
+        "identical": 167772160,
+        "finite": true,
+        "max_abs": 0.0
+      },
+      "times_us": [
+        632.0950317382812,
+        635.0307083129883,
+        610.6595230102539,
+        637.7088165283203,
+        634.4297790527344,
+        638.639030456543,
+        633.9251327514648,
+        613.1836700439453,
+        630.3305435180664,
+        633.9516830444336,
+        638.5481643676758
+      ],
+      "mean_us": 630.772916620428
+    },
+    {
+      "name": "multibm132",
+      "grid": 132,
+      "stages": 6,
+      "tile_rows": [
+        32,
+        48,
+        64,
+        80,
+        96
+      ],
+      "block_n": 256,
+      "block_k": 128,
+      "cubin": "/root/.humming/cache/b8bf4feca538c17988837cd0697cbba7/kernel.cubin",
+      "cubin_sha256": "9adf12fa277a2af9e14e99b6896472c3434dc5d470179f74fa6731600f0bdc53",
+      "fp32_samples": {
+        "elements": 16,
+        "max_abs": 0.0011563301086425781,
+        "rtol": 0.015,
+        "atol": 0.012
+      },
+      "check": {
+        "elements": 167772160,
+        "identical": 167772160,
+        "finite": true,
+        "max_abs": 0.0
+      },
+      "times_us": [
+        609.5548629760742,
+        630.9942245483398,
+        631.4262390136719,
+        634.1734313964844,
+        616.9168090820312,
+        615.2982330322266,
+        628.2508850097656,
+        622.4390411376953,
+        633.0319976806641,
+        636.9225692749023,
+        632.9011154174805
+      ],
+      "mean_us": 626.5372189608487
+    }
+  ],
+  "telemetry_after": "GPU-0d751894-d656-ec9a-8dbd-6c27da830c5a, P0, 1920 MHz, 2619 MHz, 35, 288.77 W, 700.00 W"
+}

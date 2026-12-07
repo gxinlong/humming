@@ -1,0 +1,131 @@
+[
+  {
+    "name": "fixed96_s8",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 8,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40,
+      "use_tma_c": false
+    },
+    "cubin": "/gxl-workspace/humming_down_multibm_20261207/fixed96_s8/kernel.cubin",
+    "source_cubin": "/root/.humming/cache/a84e300c585aa2e8208cf5cc387d406f/kernel.cubin",
+    "sha256": "2d8f9b108f27b79b3ba094584498ffa0bf11217d45ffa4eadb93f9705966c3f4",
+    "kernel_expr": "humming<\n    MmaOpClass,\n    Shape<0, 4096, 1024>,\n    Shape<96, 128, 128>,\n    Shape<96, 16, 128>,\n    Shape<0, 0, 0>,\n    FloatingPointType<8, 4, 3>,\n    IntegerType<false, 4>,\n    FloatingPointType<16, 8, 7>,\n    FloatingPointType<16, 8, 7>,\n    LayerConfig,\n    ComputeConfig,\n    TuningConfig>"
+  },
+  {
+    "name": "heuristic",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        128,
+        128
+      ],
+      "warp_shape": [
+        96,
+        16,
+        128
+      ],
+      "num_stages": 4,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1
+    },
+    "cubin": "/gxl-workspace/humming_down_multibm_20261207/heuristic/kernel.cubin",
+    "source_cubin": "/root/.humming/cache/10a38f7dc4d3b1fa1be364cac749a658/kernel.cubin",
+    "sha256": "ca0167788d2bf5d76d34cb995b7a41ad8fdc5e9c74ad6c61ca20205bb75f108f",
+    "kernel_expr": "humming<\n    MmaOpClass,\n    Shape<0, 4096, 1024>,\n    Shape<96, 128, 128>,\n    Shape<96, 16, 128>,\n    Shape<0, 0, 0>,\n    FloatingPointType<8, 4, 3>,\n    IntegerType<false, 4>,\n    FloatingPointType<16, 8, 7>,\n    FloatingPointType<16, 8, 7>,\n    LayerConfig,\n    ComputeConfig,\n    TuningConfig>"
+  },
+  {
+    "name": "fixed96_bn256_s6",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        256,
+        128
+      ],
+      "warp_shape": [
+        96,
+        32,
+        128
+      ],
+      "num_stages": 6,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40,
+      "use_tma_c": false,
+      "consumer_stage_unroll": 1
+    },
+    "cubin": "/gxl-workspace/humming_down_multibm_20261207/fixed96_bn256_s6/kernel.cubin",
+    "source_cubin": "/root/.humming/cache/ca3d500c897bd1401833008ef56f2da2/kernel.cubin",
+    "sha256": "6f9d622f4bcea55435aecec7f42a5e27c78156ff43fd842fe23b9a77d900d8a8",
+    "kernel_expr": "humming<\n    MmaOpClass,\n    Shape<0, 4096, 1024>,\n    Shape<96, 256, 128>,\n    Shape<96, 32, 128>,\n    Shape<0, 0, 0>,\n    FloatingPointType<8, 4, 3>,\n    IntegerType<false, 4>,\n    FloatingPointType<16, 8, 7>,\n    FloatingPointType<16, 8, 7>,\n    LayerConfig,\n    ComputeConfig,\n    TuningConfig>"
+  },
+  {
+    "name": "multibm",
+    "tune": {
+      "mma_type": "wgmma",
+      "block_shape": [
+        96,
+        256,
+        128
+      ],
+      "warp_shape": [
+        96,
+        32,
+        128
+      ],
+      "num_stages": 6,
+      "num_ctas_per_sm": 1,
+      "use_warp_spec": true,
+      "use_tma": true,
+      "use_stream_k": false,
+      "smem_reuse_mode": "none",
+      "producer_stage_unroll": 1,
+      "wgmma_split_issue_wait": true,
+      "wgmma_use_late_as": false,
+      "raster_group_m": 1,
+      "producer_registers": 40,
+      "use_tma_c": false,
+      "consumer_stage_unroll": 1
+    },
+    "multi": true,
+    "cubin": "/gxl-workspace/humming_down_multibm_20261207/multibm/kernel.cubin",
+    "source_cubin": "/root/.humming/cache/a045c64069d3db5e4e5f82ebc449a0e5/kernel.cubin",
+    "sha256": "9adf12fa277a2af9e14e99b6896472c3434dc5d470179f74fa6731600f0bdc53",
+    "kernel_expr": "humming_multitile"
+  }
+]

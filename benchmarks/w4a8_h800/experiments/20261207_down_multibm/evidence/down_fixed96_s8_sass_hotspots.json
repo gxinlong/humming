@@ -1,0 +1,1158 @@
+{
+  "long_scoreboard": {
+    "total": 14470.0,
+    "sources": [
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/memory/g2s_pipeline.cuh",
+        "line": 396,
+        "samples": 12091.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/utils/ptx/barrier.cuh",
+        "line": 152,
+        "samples": 2269.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/epilogue/gmem_writer.cuh",
+        "line": 165,
+        "samples": 45.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/scheduler.cuh",
+        "line": 198,
+        "samples": 35.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/utils/ptx/tma.cuh",
+        "line": 113,
+        "samples": 16.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/scheduler.cuh",
+        "line": 309,
+        "samples": 13.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/utils/ptx/legacy_load.cuh",
+        "line": 107,
+        "samples": 1.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/kernel/humming_ws.cuh",
+        "line": 31,
+        "samples": 0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/kernel/humming_ws.cuh",
+        "line": 84,
+        "samples": 0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/scheduler.cuh",
+        "line": 186,
+        "samples": 0
+      }
+    ],
+    "top": [
+      {
+        "pc": "0x7fa7077deb80",
+        "samples": 7271.0,
+        "source": {
+          "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/memory/g2s_pipeline.cuh",
+          "line": 396
+        },
+        "window": [
+          {
+            "pc": "0x7fa7077deb40",
+            "sass": "      UIADD3 UR4, UR4, 0x31150, URZ"
+          },
+          {
+            "pc": "0x7fa7077deb50",
+            "sass": "      SEL R2, RZ, 0x1, !P0"
+          },
+          {
+            "pc": "0x7fa7077deb60",
+            "sass": "      IMAD.U32 R2, R2, -0x80000000, RZ"
+          },
+          {
+            "pc": "0x7fa7077deb70",
+            "sass": "      SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR4], R2"
+          },
+          {
+            "pc": "0x7fa7077deb80",
+            "sass": "@!P0  BRA 0x7fa7077e6400"
+          },
+          {
+            "pc": "0x7fa7077deb90",
+            "sass": "      BAR.SYNC.DEFER_BLOCKING 0x2, 0x80"
+          },
+          {
+            "pc": "0x7fa7077deba0",
+            "sass": "      BSSY B0, 0x7fa7077dede0"
+          },
+          {
+            "pc": "0x7fa7077debb0",
+            "sass": "@P1   BRA 0x7fa7077dedd0"
+          },
+          {
+            "pc": "0x7fa7077debc0",
+            "sass": "      ULEA UR25, UR7, UR15, 0x3"
+          }
+        ]
+      },
+      {
+        "pc": "0x7fa7077de740",
+        "samples": 3174.0,
+        "source": {
+          "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/memory/g2s_pipeline.cuh",
+          "line": 396
+        },
+        "window": [
+          {
+            "pc": "0x7fa7077de700",
+            "sass": "      UIADD3 UR4, UR4, 0x31150, URZ"
+          },
+          {
+            "pc": "0x7fa7077de710",
+            "sass": "      SEL R2, RZ, 0x1, !P0"
+          },
+          {
+            "pc": "0x7fa7077de720",
+            "sass": "      IMAD.U32 R2, R2, -0x80000000, RZ"
+          },
+          {
+            "pc": "0x7fa7077de730",
+            "sass": "      SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR4], R2"
+          },
+          {
+            "pc": "0x7fa7077de740",
+            "sass": "@!P0  BRA 0x7fa7077e6390"
+          },
+          {
+            "pc": "0x7fa7077de750",
+            "sass": "      BAR.SYNC.DEFER_BLOCKING 0x2, 0x80"
+          },
+          {
+            "pc": "0x7fa7077de760",
+            "sass": "      UMOV UR26, 0x80"
+          },
+          {
+            "pc": "0x7fa7077de770",
+            "sass": "      BSSY B0, 0x7fa7077dea20"
+          },
+          {
+            "pc": "0x7fa7077de780",
+            "sass": "@P1   BRA 0x7fa7077dea10"
+          }
+        ]
+      },
+      {
+        "pc": "0x7fa7077deff0",
+        "samples": 1646.0,
+        "source": {
+          "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/memory/g2s_pipeline.cuh",
+          "line": 396
+        },
+        "window": [
+          {
+            "pc": "0x7fa7077defb0",
+            "sass": "      UIADD3 UR4, UR4, 0x31150, URZ"
+          },
+          {
+            "pc": "0x7fa7077defc0",
+            "sass": "      SEL R2, RZ, 0x1, !P0"
+          },
+          {
+            "pc": "0x7fa7077defd0",
+            "sass": "      IMAD.U32 R2, R2, -0x80000000, RZ"
+          },
+          {
+            "pc": "0x7fa7077defe0",
+            "sass": "      SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR4], R2"
+          },
+          {
+            "pc": "0x7fa7077deff0",
+            "sass": "@!P0  BRA 0x7fa7077e6470"
+          },
+          {
+            "pc": "0x7fa7077df000",
+            "sass": "      BAR.SYNC.DEFER_BLOCKING 0x2, 0x80"
+          },
+          {
+            "pc": "0x7fa7077df010",
+            "sass": "      BSSY B0, 0x7fa7077df190"
+          },
+          {
+            "pc": "0x7fa7077df020",
+            "sass": "@P1   BRA 0x7fa7077df180"
+          },
+          {
+            "pc": "0x7fa7077df030",
+            "sass": "      ULEA UR17, UR7, UR15, 0x3"
+          }
+        ]
+      },
+      {
+        "pc": "0x7fa7077e3090",
+        "samples": 303.0,
+        "source": {
+          "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/utils/ptx/barrier.cuh",
+          "line": 152
+        },
+        "window": [
+          {
+            "pc": "0x7fa7077e3050",
+            "sass": "      UMOV UR11, 0x40000040"
+          },
+          {
+            "pc": "0x7fa7077e3060",
+            "sass": "      WARPGROUP.ARRIVE"
+          },
+          {
+            "pc": "0x7fa7077e3070",
+            "sass": "      QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR8], R24, gsb0"
+          },
+          {
+            "pc": "0x7fa7077e3080",
+            "sass": "      SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR7], R2"
+          },
+          {
+            "pc": "0x7fa7077e3090",
+            "sass": "@!P0  BRA 0x7fa7077e6710"
+          },
+          {
+            "pc": "0x7fa7077e30a0",
+            "sass": "      LDS.128 R4, [R106+UR5+0x1d400]"
+          },
+          {
+            "pc": "0x7fa7077e30b0",
+            "sass": "      PRMT R177, R177, 0x7632, R177"
+          },
+          {
+            "pc": "0x7fa7077e30c0",
+            "sass": "      UIADD3 UR10, UR5, 0x31170, URZ"
+          },
+          {
+            "pc": "0x7fa7077e30d0",
+            "sass": "      LDS.128 R8, [R106+UR5+0x1e400]"
+          }
+        ]
+      },
+      {
+        "pc": "0x7fa7077e43b0",
+        "samples": 302.0,
+        "source": {
+          "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/utils/ptx/barrier.cuh",
+          "line": 152
+        },
+        "window": [
+          {
+            "pc": "0x7fa7077e4370",
+            "sass": "      UMOV UR11, 0x40000040"
+          },
+          {
+            "pc": "0x7fa7077e4380",
+            "sass": "      WARPGROUP.ARRIVE"
+          },
+          {
+            "pc": "0x7fa7077e4390",
+            "sass": "      QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR8], R24, gsb0"
+          },
+          {
+            "pc": "0x7fa7077e43a0",
+            "sass": "      SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR7], R2"
+          },
+          {
+            "pc": "0x7fa7077e43b0",
+            "sass": "@!P0  BRA 0x7fa7077e67f0"
+          },
+          {
+            "pc": "0x7fa7077e43c0",
+            "sass": "      LDS.128 R4, [R106+UR5+0x27c00]"
+          },
+          {
+            "pc": "0x7fa7077e43d0",
+            "sass": "      PRMT R177, R177, 0x7632, R177"
+          },
+          {
+            "pc": "0x7fa7077e43e0",
+            "sass": "      UIADD3 UR10, UR5, 0x31180, URZ"
+          },
+          {
+            "pc": "0x7fa7077e43f0",
+            "sass": "      ISETP.NE.AND P5, PT, R126, RZ, PT"
+          }
+        ]
+      }
+    ]
+  },
+  "barrier": {
+    "total": 7436.0,
+    "sources": [
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/mma/wgmma.cuh",
+        "line": 208,
+        "samples": 5812.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/memory/g2s_pipeline.cuh",
+        "line": 397,
+        "samples": 547.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/scheduler.cuh",
+        "line": 309,
+        "samples": 366.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/epilogue/gmem_writer.cuh",
+        "line": 163,
+        "samples": 314.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/kernel/humming_ws.cuh",
+        "line": 260,
+        "samples": 226.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/kernel/humming_ws.cuh",
+        "line": 91,
+        "samples": 82.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/epilogue/smem_writer.cuh",
+        "line": 196,
+        "samples": 67.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/scheduler.cuh",
+        "line": 156,
+        "samples": 19.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/scheduler.cuh",
+        "line": 287,
+        "samples": 2.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/scheduler.cuh",
+        "line": 234,
+        "samples": 1.0
+      }
+    ],
+    "top": [
+      {
+        "pc": "0x7fa7077e4e00",
+        "samples": 1180.0,
+        "source": {
+          "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/mma/wgmma.cuh",
+          "line": 208
+        },
+        "window": [
+          {
+            "pc": "0x7fa7077e4dc0",
+            "sass": "      UMOV UR10, UR8"
+          },
+          {
+            "pc": "0x7fa7077e4dd0",
+            "sass": "      UMOV UR11, 0x40000040"
+          },
+          {
+            "pc": "0x7fa7077e4de0",
+            "sass": "      WARPGROUP.ARRIVE"
+          },
+          {
+            "pc": "0x7fa7077e4df0",
+            "sass": "      QGMMA.64x96x32.F32.E4M3.E4M3 R24, R84, gdesc[UR8], R24, gsb0"
+          },
+          {
+            "pc": "0x7fa7077e4e00",
+            "sass": "      WARPGROUP.DEPBAR.LE gsb0, 0x0"
+          },
+          {
+            "pc": "0x7fa7077e4e10",
+            "sass": "      FFMA R137, R24, R2, R137"
+          },
+          {
+            "pc": "0x7fa7077e4e20",
+            "sass": "      FFMA R136, R25, R2, R136"
+          },
+          {
+            "pc": "0x7fa7077e4e30",
+            "sass": "      FFMA R135, R28, R2, R135"
+          },
+          {
+            "pc": "0x7fa7077e4e40",
+            "sass": "      FFMA R134, R29, R2, R134"
+          }
+        ]
+      },
+      {
+        "pc": "0x7fa7077e0ac0",
+        "samples": 881.0,
+        "source": {
+          "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/mma/wgmma.cuh",
+          "line": 208
+        },
+        "window": [
+          {
+            "pc": "0x7fa7077e0a80",
+            "sass": "      LDS.128 R4, [R106+UR5+0x8400]"
+          },
+          {
+            "pc": "0x7fa7077e0a90",
+            "sass": "      UIADD3 UR10, UR5, 0x31150, URZ"
+          },
+          {
+            "pc": "0x7fa7077e0aa0",
+            "sass": "      UIADD3 UR7, UR5, 0x5400, URZ"
+          },
+          {
+            "pc": "0x7fa7077e0ab0",
+            "sass": "      LDS.128 R8, [R106+UR5+0x9400]"
+          },
+          {
+            "pc": "0x7fa7077e0ac0",
+            "sass": "      WARPGROUP.DEPBAR.LE gsb0, 0x0"
+          },
+          {
+            "pc": "0x7fa7077e0ad0",
+            "sass": "      FFMA R137, R24, R162, RZ"
+          },
+          {
+            "pc": "0x7fa7077e0ae0",
+            "sass": "      FFMA R136, R25, R162, RZ"
+          },
+          {
+            "pc": "0x7fa7077e0af0",
+            "sass": "      FFMA R163, R26, R138, RZ"
+          },
+          {
+            "pc": "0x7fa7077e0b00",
+            "sass": "      LDS R177, [R128+0xa400]"
+          }
+        ]
+      },
+      {
+        "pc": "0x7fa7077e4410",
+        "samples": 693.0,
+        "source": {
+          "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/mma/wgmma.cuh",
+          "line": 208
+        },
+        "window": [
+          {
+            "pc": "0x7fa7077e43d0",
+            "sass": "      PRMT R177, R177, 0x7632, R177"
+          },
+          {
+            "pc": "0x7fa7077e43e0",
+            "sass": "      UIADD3 UR10, UR5, 0x31180, URZ"
+          },
+          {
+            "pc": "0x7fa7077e43f0",
+            "sass": "      ISETP.NE.AND P5, PT, R126, RZ, PT"
+          },
+          {
+            "pc": "0x7fa7077e4400",
+            "sass": "      LDS.128 R8, [R106+UR5+0x28c00]"
+          },
+          {
+            "pc": "0x7fa7077e4410",
+            "sass": "      WARPGROUP.DEPBAR.LE gsb0, 0x0"
+          },
+          {
+            "pc": "0x7fa7077e4420",
+            "sass": "      IMAD.U32 R177, R177, 0x10000, RZ"
+          },
+          {
+            "pc": "0x7fa7077e4430",
+            "sass": "      FFMA R137, R24, R178, R137"
+          },
+          {
+            "pc": "0x7fa7077e4440",
+            "sass": "      FFMA R136, R25, R178, R136"
+          },
+          {
+            "pc": "0x7fa7077e4450",
+            "sass": "      UIADD3 UR7, UR5, 0x24c00, URZ"
+          }
+        ]
+      },
+      {
+        "pc": "0x7fa7077e3a70",
+        "samples": 684.0,
+        "source": {
+          "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/mma/wgmma.cuh",
+          "line": 208
+        },
+        "window": [
+          {
+            "pc": "0x7fa7077e3a30",
+            "sass": "      LDS.128 R4, [R106+UR5+0x22800]"
+          },
+          {
+            "pc": "0x7fa7077e3a40",
+            "sass": "      PRMT R177, R177, 0x7632, R177"
+          },
+          {
+            "pc": "0x7fa7077e3a50",
+            "sass": "      UIADD3 UR10, UR5, 0x31178, URZ"
+          },
+          {
+            "pc": "0x7fa7077e3a60",
+            "sass": "      LDS.128 R8, [R106+UR5+0x23800]"
+          },
+          {
+            "pc": "0x7fa7077e3a70",
+            "sass": "      WARPGROUP.DEPBAR.LE gsb0, 0x0"
+          },
+          {
+            "pc": "0x7fa7077e3a80",
+            "sass": "      IMAD.U32 R177, R177, 0x10000, RZ"
+          },
+          {
+            "pc": "0x7fa7077e3a90",
+            "sass": "      FFMA R137, R24, R178, R137"
+          },
+          {
+            "pc": "0x7fa7077e3aa0",
+            "sass": "      FFMA R136, R25, R178, R136"
+          },
+          {
+            "pc": "0x7fa7077e3ab0",
+            "sass": "      UIADD3 UR7, UR5, 0x1f800, URZ"
+          }
+        ]
+      },
+      {
+        "pc": "0x7fa7077e30e0",
+        "samples": 664.0,
+        "source": {
+          "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/mma/wgmma.cuh",
+          "line": 208
+        },
+        "window": [
+          {
+            "pc": "0x7fa7077e30a0",
+            "sass": "      LDS.128 R4, [R106+UR5+0x1d400]"
+          },
+          {
+            "pc": "0x7fa7077e30b0",
+            "sass": "      PRMT R177, R177, 0x7632, R177"
+          },
+          {
+            "pc": "0x7fa7077e30c0",
+            "sass": "      UIADD3 UR10, UR5, 0x31170, URZ"
+          },
+          {
+            "pc": "0x7fa7077e30d0",
+            "sass": "      LDS.128 R8, [R106+UR5+0x1e400]"
+          },
+          {
+            "pc": "0x7fa7077e30e0",
+            "sass": "      WARPGROUP.DEPBAR.LE gsb0, 0x0"
+          },
+          {
+            "pc": "0x7fa7077e30f0",
+            "sass": "      IMAD.U32 R177, R177, 0x10000, RZ"
+          },
+          {
+            "pc": "0x7fa7077e3100",
+            "sass": "      FFMA R137, R24, R178, R137"
+          },
+          {
+            "pc": "0x7fa7077e3110",
+            "sass": "      FFMA R136, R25, R178, R136"
+          },
+          {
+            "pc": "0x7fa7077e3120",
+            "sass": "      UIADD3 UR7, UR5, 0x1a400, URZ"
+          }
+        ]
+      }
+    ]
+  },
+  "no_instructions": {
+    "total": 852.0,
+    "sources": [
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/memory/g2s_pipeline.cuh",
+        "line": 283,
+        "samples": 173.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/scheduler.cuh",
+        "line": 434,
+        "samples": 115.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/scheduler.cuh",
+        "line": 334,
+        "samples": 110.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/kernel/humming_ws.cuh",
+        "line": 123,
+        "samples": 84.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/utils/base.cuh",
+        "line": 38,
+        "samples": 56.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/scheduler.cuh",
+        "line": 409,
+        "samples": 51.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/epilogue/gmem_writer.cuh",
+        "line": 168,
+        "samples": 49.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/kernel/humming_ws.cuh",
+        "line": 115,
+        "samples": 46.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/utils/ptx/tma.cuh",
+        "line": 208,
+        "samples": 42.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/kernel/humming_ws.cuh",
+        "line": 31,
+        "samples": 33.0
+      }
+    ],
+    "top": [
+      {
+        "pc": "0x7fa7077dedd0",
+        "samples": 124.0,
+        "source": {
+          "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/memory/g2s_pipeline.cuh",
+          "line": 283
+        },
+        "window": [
+          {
+            "pc": "0x7fa7077ded90",
+            "sass": "      PLOP3.LUT P2, PT, PT, PT, PT, 0x8, 0x0"
+          },
+          {
+            "pc": "0x7fa7077deda0",
+            "sass": "@P0   BRA.U.ANY 0x7fa7077ded30"
+          },
+          {
+            "pc": "0x7fa7077dedb0",
+            "sass": "      IMAD.MOV.U32 R2, RZ, RZ, 0x5100"
+          },
+          {
+            "pc": "0x7fa7077dedc0",
+            "sass": "      SYNCS.ARRIVE.TRANS64 RZ, [UR9], R2"
+          },
+          {
+            "pc": "0x7fa7077dedd0",
+            "sass": "      BSYNC B0"
+          },
+          {
+            "pc": "0x7fa7077dede0",
+            "sass": "      VIADD R6, R6, 0x1"
+          },
+          {
+            "pc": "0x7fa7077dedf0",
+            "sass": "      UIADD3 UR7, UR7, 0x1, URZ"
+          },
+          {
+            "pc": "0x7fa7077dee00",
+            "sass": "      UIADD3 UR26, UR26, 0x80, URZ"
+          },
+          {
+            "pc": "0x7fa7077dee10",
+            "sass": "      ISETP.NE.AND P0, PT, R6, 0x7, PT"
+          }
+        ]
+      },
+      {
+        "pc": "0x7fa7077de000",
+        "samples": 110.0,
+        "source": {
+          "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/scheduler.cuh",
+          "line": 334
+        },
+        "window": [
+          {
+            "pc": "0x7fa7077ddfc0",
+            "sass": "      ULDC.64 UR30, c[0x0][0x198]"
+          },
+          {
+            "pc": "0x7fa7077ddfd0",
+            "sass": "      IMAD.MOV.U32 R9, RZ, RZ, RZ"
+          },
+          {
+            "pc": "0x7fa7077ddfe0",
+            "sass": "      UMOV UR29, 0x1"
+          },
+          {
+            "pc": "0x7fa7077ddff0",
+            "sass": "      UMOV UR7, URZ"
+          },
+          {
+            "pc": "0x7fa7077de000",
+            "sass": "      LEA R6, R7, UR15, 0x2"
+          },
+          {
+            "pc": "0x7fa7077de010",
+            "sass": "      USHF.R.U32.HI UR32, URZ, 0x5, UR8"
+          },
+          {
+            "pc": "0x7fa7077de020",
+            "sass": "      ULDC UR22, c[0x0][0xc]"
+          },
+          {
+            "pc": "0x7fa7077de030",
+            "sass": "      UIADD3 UR22, UR22, UR8, URZ"
+          },
+          {
+            "pc": "0x7fa7077de040",
+            "sass": "      LDS R6, [R6+0x30080]"
+          }
+        ]
+      },
+      {
+        "pc": "0x7fa7077def40",
+        "samples": 84.0,
+        "source": {
+          "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/kernel/humming_ws.cuh",
+          "line": 123
+        },
+        "window": [
+          {
+            "pc": "0x7fa7077def00",
+            "sass": "      UIADD3.X UR39, URZ, UR31, URZ, UP2, !UPT"
+          },
+          {
+            "pc": "0x7fa7077def10",
+            "sass": "      UMOV UR18, 0x380"
+          },
+          {
+            "pc": "0x7fa7077def20",
+            "sass": "      UMOV UR10, URZ"
+          },
+          {
+            "pc": "0x7fa7077def30",
+            "sass": "      UMOV UR26, URZ"
+          },
+          {
+            "pc": "0x7fa7077def40",
+            "sass": "      IADD3 R2, -R6, 0x8, RZ"
+          },
+          {
+            "pc": "0x7fa7077def50",
+            "sass": "      VIADD R6, R6, 0x1"
+          },
+          {
+            "pc": "0x7fa7077def60",
+            "sass": "      ISETP.GE.U32.AND P0, PT, R2, 0x8, PT"
+          },
+          {
+            "pc": "0x7fa7077def70",
+            "sass": "      ISETP.NE.AND P2, PT, R6, 0x8, PT"
+          },
+          {
+            "pc": "0x7fa7077def80",
+            "sass": "@!P0  BRA 0x7fa7077df310"
+          }
+        ]
+      },
+      {
+        "pc": "0x7fa7077e02b0",
+        "samples": 67.0,
+        "source": {
+          "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/scheduler.cuh",
+          "line": 434
+        },
+        "window": [
+          {
+            "pc": "0x7fa7077e0270",
+            "sass": "      VOTE.ANY R3, PT, !P5"
+          },
+          {
+            "pc": "0x7fa7077e0280",
+            "sass": "      ISETP.NE.AND P5, PT, R3, RZ, PT"
+          },
+          {
+            "pc": "0x7fa7077e0290",
+            "sass": "@!P5  BRA 0x7fa7077e00c0"
+          },
+          {
+            "pc": "0x7fa7077e02a0",
+            "sass": "      IMAD.MOV.U32 R2, RZ, RZ, R9"
+          },
+          {
+            "pc": "0x7fa7077e02b0",
+            "sass": "      BREV R3, R3"
+          },
+          {
+            "pc": "0x7fa7077e02c0",
+            "sass": "      IMAD.IADD R2, R5, 0x1, -R2"
+          },
+          {
+            "pc": "0x7fa7077e02d0",
+            "sass": "      FLO.U32.SH R7, R3"
+          },
+          {
+            "pc": "0x7fa7077e02e0",
+            "sass": "      SHFL.IDX PT, R5, R2, R7, 0x1f"
+          },
+          {
+            "pc": "0x7fa7077e02f0",
+            "sass": "      IMAD.IADD R110, R7, 0x1, R110"
+          }
+        ]
+      },
+      {
+        "pc": "0x7fa7077df310",
+        "samples": 55.0,
+        "source": {
+          "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/utils/base.cuh",
+          "line": 38
+        },
+        "window": [
+          {
+            "pc": "0x7fa7077df2d0",
+            "sass": "      USEL UR4, URZ, 0x1, UP0"
+          },
+          {
+            "pc": "0x7fa7077df2e0",
+            "sass": "      UIADD3 UR28, UR28, 0x1, URZ"
+          },
+          {
+            "pc": "0x7fa7077df2f0",
+            "sass": "      USEL UR7, UR7, URZ, UP0"
+          },
+          {
+            "pc": "0x7fa7077df300",
+            "sass": "      ULOP3.LUT UR29, UR29, UR4, URZ, 0x3c, !UPT"
+          },
+          {
+            "pc": "0x7fa7077df310",
+            "sass": "@P2   BRA 0x7fa7077def40"
+          },
+          {
+            "pc": "0x7fa7077df320",
+            "sass": "      LDS R2, [UR23]"
+          },
+          {
+            "pc": "0x7fa7077df330",
+            "sass": "      UMOV UR8, UR22"
+          },
+          {
+            "pc": "0x7fa7077df340",
+            "sass": "      IMAD.U32 R9, RZ, RZ, UR32"
+          },
+          {
+            "pc": "0x7fa7077df350",
+            "sass": "      IMAD.SHL.U32 R2, R2, 0x20, RZ"
+          }
+        ]
+      }
+    ]
+  },
+  "dispatch_stall": {
+    "total": 5136.0,
+    "sources": [
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/arith/mainloop_arith.cuh",
+        "line": 591,
+        "samples": 938.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/arith/mainloop_arith.cuh",
+        "line": 592,
+        "samples": 907.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/datatype/dequant_single.cuh",
+        "line": 68,
+        "samples": 588.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/datatype/dequant_single.cuh",
+        "line": 66,
+        "samples": 453.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/datatype/dequant_single.cuh",
+        "line": 65,
+        "samples": 290.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/utils/ptx/wgmma.cuh",
+        "line": 6,
+        "samples": 227.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/utils/base.cuh",
+        "line": 38,
+        "samples": 131.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/datatype/dequant.cuh",
+        "line": 36,
+        "samples": 119.0
+      },
+      {
+        "file": "/root/.humming/cache/875de933f671daec16b2284bd7a2e330/kernel.cu",
+        "line": 137,
+        "samples": 111.0
+      },
+      {
+        "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/utils/ptx/barrier.cuh",
+        "line": 152,
+        "samples": 103.0
+      }
+    ],
+    "top": [
+      {
+        "pc": "0x7fa7077deb20",
+        "samples": 54.0,
+        "source": {
+          "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/kernel/humming_ws.cuh",
+          "line": 115
+        },
+        "window": [
+          {
+            "pc": "0x7fa7077deae0",
+            "sass": "      UIADD3.X UR39, URZ, UR31, URZ, UP3, !UPT"
+          },
+          {
+            "pc": "0x7fa7077deaf0",
+            "sass": "      USEL UR7, UR7, URZ, UP0"
+          },
+          {
+            "pc": "0x7fa7077deb00",
+            "sass": "      ULOP3.LUT UR29, UR29, UR4, URZ, 0x3c, !UPT"
+          },
+          {
+            "pc": "0x7fa7077deb10",
+            "sass": "      UMOV UR10, URZ"
+          },
+          {
+            "pc": "0x7fa7077deb20",
+            "sass": "      ULEA UR4, UR7, UR15, 0x3"
+          },
+          {
+            "pc": "0x7fa7077deb30",
+            "sass": "      ISETP.NE.AND P0, PT, RZ, UR29, PT"
+          },
+          {
+            "pc": "0x7fa7077deb40",
+            "sass": "      UIADD3 UR4, UR4, 0x31150, URZ"
+          },
+          {
+            "pc": "0x7fa7077deb50",
+            "sass": "      SEL R2, RZ, 0x1, !P0"
+          },
+          {
+            "pc": "0x7fa7077deb60",
+            "sass": "      IMAD.U32 R2, R2, -0x80000000, RZ"
+          }
+        ]
+      },
+      {
+        "pc": "0x7fa7077dee80",
+        "samples": 40.0,
+        "source": {
+          "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/utils/base.cuh",
+          "line": 38
+        },
+        "window": [
+          {
+            "pc": "0x7fa7077dee40",
+            "sass": "      USEL UR4, URZ, 0x1, UP0"
+          },
+          {
+            "pc": "0x7fa7077dee50",
+            "sass": "      UIADD3 UR20, UR20, 0x1, URZ"
+          },
+          {
+            "pc": "0x7fa7077dee60",
+            "sass": "      USEL UR7, UR7, URZ, UP0"
+          },
+          {
+            "pc": "0x7fa7077dee70",
+            "sass": "      ULOP3.LUT UR29, UR29, UR4, URZ, 0x3c, !UPT"
+          },
+          {
+            "pc": "0x7fa7077dee80",
+            "sass": "@P0   BRA 0x7fa7077deb20"
+          },
+          {
+            "pc": "0x7fa7077dee90",
+            "sass": "      UIADD3 UR34, UP0, UR30, 0x30, URZ"
+          },
+          {
+            "pc": "0x7fa7077deea0",
+            "sass": "      IMAD.MOV.U32 R6, RZ, RZ, RZ"
+          },
+          {
+            "pc": "0x7fa7077deeb0",
+            "sass": "      UIADD3 UR36, UP1, UR30, 0xb0, URZ"
+          },
+          {
+            "pc": "0x7fa7077deec0",
+            "sass": "      UIADD3 UR38, UP2, UR30, 0x170, URZ"
+          }
+        ]
+      },
+      {
+        "pc": "0x7fa7077deb40",
+        "samples": 38.0,
+        "source": {
+          "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/utils/base.cuh",
+          "line": 73
+        },
+        "window": [
+          {
+            "pc": "0x7fa7077deb00",
+            "sass": "      ULOP3.LUT UR29, UR29, UR4, URZ, 0x3c, !UPT"
+          },
+          {
+            "pc": "0x7fa7077deb10",
+            "sass": "      UMOV UR10, URZ"
+          },
+          {
+            "pc": "0x7fa7077deb20",
+            "sass": "      ULEA UR4, UR7, UR15, 0x3"
+          },
+          {
+            "pc": "0x7fa7077deb30",
+            "sass": "      ISETP.NE.AND P0, PT, RZ, UR29, PT"
+          },
+          {
+            "pc": "0x7fa7077deb40",
+            "sass": "      UIADD3 UR4, UR4, 0x31150, URZ"
+          },
+          {
+            "pc": "0x7fa7077deb50",
+            "sass": "      SEL R2, RZ, 0x1, !P0"
+          },
+          {
+            "pc": "0x7fa7077deb60",
+            "sass": "      IMAD.U32 R2, R2, -0x80000000, RZ"
+          },
+          {
+            "pc": "0x7fa7077deb70",
+            "sass": "      SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR4], R2"
+          },
+          {
+            "pc": "0x7fa7077deb80",
+            "sass": "@!P0  BRA 0x7fa7077e6400"
+          }
+        ]
+      },
+      {
+        "pc": "0x7fa7077deb60",
+        "samples": 32.0,
+        "source": {
+          "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/memory/g2s_pipeline.cuh",
+          "line": 396
+        },
+        "window": [
+          {
+            "pc": "0x7fa7077deb20",
+            "sass": "      ULEA UR4, UR7, UR15, 0x3"
+          },
+          {
+            "pc": "0x7fa7077deb30",
+            "sass": "      ISETP.NE.AND P0, PT, RZ, UR29, PT"
+          },
+          {
+            "pc": "0x7fa7077deb40",
+            "sass": "      UIADD3 UR4, UR4, 0x31150, URZ"
+          },
+          {
+            "pc": "0x7fa7077deb50",
+            "sass": "      SEL R2, RZ, 0x1, !P0"
+          },
+          {
+            "pc": "0x7fa7077deb60",
+            "sass": "      IMAD.U32 R2, R2, -0x80000000, RZ"
+          },
+          {
+            "pc": "0x7fa7077deb70",
+            "sass": "      SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR4], R2"
+          },
+          {
+            "pc": "0x7fa7077deb80",
+            "sass": "@!P0  BRA 0x7fa7077e6400"
+          },
+          {
+            "pc": "0x7fa7077deb90",
+            "sass": "      BAR.SYNC.DEFER_BLOCKING 0x2, 0x80"
+          },
+          {
+            "pc": "0x7fa7077deba0",
+            "sass": "      BSSY B0, 0x7fa7077dede0"
+          }
+        ]
+      },
+      {
+        "pc": "0x7fa7077deba0",
+        "samples": 32.0,
+        "source": {
+          "file": "/gxl-workspace/humming_down_multibm_20261207/base/include/humming/memory/g2s_pipeline.cuh",
+          "line": 397
+        },
+        "window": [
+          {
+            "pc": "0x7fa7077deb60",
+            "sass": "      IMAD.U32 R2, R2, -0x80000000, RZ"
+          },
+          {
+            "pc": "0x7fa7077deb70",
+            "sass": "      SYNCS.PHASECHK.TRANS64.TRYWAIT P0, [UR4], R2"
+          },
+          {
+            "pc": "0x7fa7077deb80",
+            "sass": "@!P0  BRA 0x7fa7077e6400"
+          },
+          {
+            "pc": "0x7fa7077deb90",
+            "sass": "      BAR.SYNC.DEFER_BLOCKING 0x2, 0x80"
+          },
+          {
+            "pc": "0x7fa7077deba0",
+            "sass": "      BSSY B0, 0x7fa7077dede0"
+          },
+          {
+            "pc": "0x7fa7077debb0",
+            "sass": "@P1   BRA 0x7fa7077dedd0"
+          },
+          {
+            "pc": "0x7fa7077debc0",
+            "sass": "      ULEA UR25, UR7, UR15, 0x3"
+          },
+          {
+            "pc": "0x7fa7077debd0",
+            "sass": "      PLOP3.LUT P0, PT, PT, PT, PT, 0x80, 0x0"
+          },
+          {
+            "pc": "0x7fa7077debe0",
+            "sass": "      UIMAD UR24, UR7, 0x5400, UR15"
+          }
+        ]
+      }
+    ]
+  },
+  "sass__inst_executed_local_loads": {
+    "total": 0.0,
+    "top": []
+  },
+  "sass__inst_executed_local_stores": {
+    "total": 0.0,
+    "top": []
+  }
+}

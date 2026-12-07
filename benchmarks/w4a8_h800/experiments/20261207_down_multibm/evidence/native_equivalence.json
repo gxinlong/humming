@@ -1,0 +1,26 @@
+{
+  "multibm -> generic_down": {
+    "equal": true,
+    "sections": {
+      ".text.humming_multitile": "c2d78857011a585dad55f7698144624175e4112507041b965499c5d7d8d64165"
+    }
+  },
+  "multibm -> multibm_lineinfo": {
+    "equal": true,
+    "sections": {
+      ".text.humming_multitile": "c2d78857011a585dad55f7698144624175e4112507041b965499c5d7d8d64165"
+    }
+  },
+  "fixed96_s8 -> fixed96_s8_lineinfo": {
+    "equal": true,
+    "sections": {
+      ".text._Z7hummingI10MmaOpClass5ShapeILj0ELj4096ELj1024EES1_ILj96ELj128ELj128EES1_ILj96ELj16ELj128EES1_ILj0ELj0ELj0EE17FloatingPointTypeILj8ELj4ELj3EE11IntegerTypeILb0ELj4EES6_ILj16ELj8ELj7EESA_11LayerConfig13ComputeConfig12TuningConfigEvN21KernelTensorParamTypeIXsrT10_8kUseTmaAEE4TypeENSE_IXsrSF_8kUseTmaBEE4TypeENSE_IXsrSF_8kUseTmaCEE4TypeENSE_IXsrSF_9kUseTmaASEE4TypeENSE_IXsrSF_10kUseTmaAS2EE4TypeENSE_IXsrSF_9kUseTmaBSEE4TypeENSE_IXsrSF_10kUseTmaBZPEE4TypeENSE_IXsrSF_11kUseTmaBiasEE4TypeENSE_IXsrSF_10kUseTmaBS2EE4TypeEPKjSZ_SZ_SZ_P14CUtensorMap_stPijjb": "467e6659ba87a418039fdf29622692ad0c5d33e7f407137db420a53079d91762"
+    }
+  },
+  "/gxl-workspace/humming_fixed_stride_multibm_20261207/installed -> generic_gate_up": {
+    "equal": true,
+    "sections": {
+      ".text.humming_multitile": "e79af05212a018e6a2da4ff7d070b8eb49af11465362a330628501d8aea453a8"
+    }
+  }
+}

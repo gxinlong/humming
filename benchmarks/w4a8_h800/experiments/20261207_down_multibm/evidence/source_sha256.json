@@ -1,0 +1,5 @@
+{
+  "humming/kernel/multitile.py": "932c43daefe606b80d2533a8cf4509e46aefdfdbbb05ad05e09d4eab9be33b6a",
+  "humming/include/humming/kernel/humming_multitile.cuh": "9e365dcc670f849a2ee9ff6bbef2073a25a289b4c1b6adbac225cc0fb5faccee",
+  "benchmarks/w4a8_h800/experiments/20261207_down_multibm/bench.py": "93a077f3caa61599227aa161d178d1e8f6b2af838ec297f7b380a4dee99c7f58"
+}

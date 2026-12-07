@@ -1,7 +1,7 @@
 """Opt-in SM90 grouped W4A8 kernel with one launch and fixed-stride GPU scheduling.
 
-The initial contract is the measured 512-expert, N=2048, K=4096 gate/up
-workload. Routing and the number of input rows may change at runtime.
+Supported contracts are the measured 512-expert gate/up (N=2048, K=4096)
+and Down (N=4096, K=1024) workloads. Routing and input rows may change at runtime.
 Prepare and bind outside CUDA Graph capture, then capture the bound call.
 """
 
@@ -40,10 +40,13 @@ class MultiTileGroupedKernel(KernelRuntime):
     def init_kernel(self):
         layer = json.loads(self.layer_config)
         compute = json.loads(self.compute_config)
+        shape_n, shape_k = layer.get("shape_n"), layer.get("shape_k")
+        if (shape_n, shape_k) not in ((2048, 4096), (4096, 1024)):
+            raise ValueError("Supported (N, K) pairs are (2048, 4096) and (4096, 1024)")
         expected = dict(
             sm_version=90,
-            shape_n=2048,
-            shape_k=4096,
+            shape_n=shape_n,
+            shape_k=shape_k,
             num_experts=512,
             pad_shape_n=0,
             pad_shape_k=0,
@@ -72,7 +75,9 @@ class MultiTileGroupedKernel(KernelRuntime):
             gemm_type="grouped_contiguous",
         )
         if layer != expected or compute != expected_compute or self.sm_version != 90:
-            raise ValueError("MultiTileGroupedKernel requires the documented SM90 W4A8 gate/up contract")
+            raise ValueError("MultiTileGroupedKernel requires a documented SM90 W4A8 contract")
+
+        self.shape_n, self.shape_k = shape_n, shape_k
 
         kernels = {}
         for rows in TILE_ROWS:
@@ -102,7 +107,7 @@ class MultiTileGroupedKernel(KernelRuntime):
             parts.append(
                 f"class MultiMma{rows} {{ public: using ElementB = {op.mma_b_dtype.to_cpp_str()};\n"
                 f"{op.mma_op_class.to_cpp_str()}\n}};\n"
-                f"using Ctx{rows} = KernelContext<MultiMma{rows},Shape<0,2048,4096>,"
+                f"using Ctx{rows} = KernelContext<MultiMma{rows},Shape<0,{shape_n},{shape_k}>,"
                 f"Shape<{rows},256,128>,Shape<{rows},32,128>,Shape<0,0,0>,"
                 "Float8E4M3,UInt4,BFloat16,BFloat16,LayerConfig,ComputeConfig,TuningConfig>;\n"
             )
@@ -157,19 +162,20 @@ def _driver_function(library, name, argument_types):
 class _BoundMultiTile:
     def __init__(self, kernel, inputs, outputs, input_scale, weight, weight_scale, expert_layout, grid_size):
         tensors = (inputs, outputs, input_scale, weight, weight_scale, expert_layout)
+        shape_n, shape_k = kernel.shape_n, kernel.shape_k
         device = inputs.device
         if device.type != "cuda" or any(t.device != device or not t.is_contiguous() for t in tensors):
             raise ValueError("All bound tensors must be contiguous and on the same CUDA device")
-        if inputs.ndim != 2 or inputs.shape[1] != 4096:
-            raise ValueError("Expected inputs of shape [M, 4096]")
+        if inputs.ndim != 2 or inputs.shape[1] != shape_k:
+            raise ValueError(f"Expected inputs of shape [M, {shape_k}]")
         rows = inputs.shape[0]
         # Task IDs and offsets use uint32; include worst-case expert padding.
-        if rows == 0 or (rows + 512 * 95) * 8 >= 2**32:
+        if rows == 0 or (rows + 512 * 95) * (shape_n // 256) >= 2**32:
             raise ValueError("Input rows exceed the supported task-index range")
         expected = (
-            (outputs, (rows, 2048), torch.bfloat16),
-            (weight, (512, 64, 16384), torch.int32),
-            (weight_scale, (512, 32, 2048), torch.bfloat16),
+            (outputs, (rows, shape_n), torch.bfloat16),
+            (weight, (512, shape_k // 64, shape_n * 8), torch.int32),
+            (weight_scale, (512, shape_k // 128, shape_n), torch.bfloat16),
         )
         if inputs.dtype != torch.float8_e4m3fn:
             raise ValueError("Expected float8_e4m3fn inputs")
@@ -265,8 +271,8 @@ class _BoundMultiTile:
             for index, tile_rows in enumerate(TILE_ROWS):
                 descriptor = tensor_map(
                     inputs,
-                    [4096, rows],
-                    [4096],
+                    [shape_k, rows],
+                    [shape_k],
                     [128, tile_rows],
                     driver.CUtensorMapDataType.CU_TENSOR_MAP_DATA_TYPE_UINT8,
                     3,
@@ -274,15 +280,15 @@ class _BoundMultiTile:
                 ctypes.memmove(activation_maps.pointer + index * 128, descriptor.pointer, 128)
             weight_map = tensor_map(
                 weight,
-                [64, 256, 32768],
-                [256, 65536],
+                [64, shape_n // 8, 512 * shape_k // 64],
+                [256, shape_n * 32],
                 [64, 32, 2],
                 driver.CUtensorMapDataType.CU_TENSOR_MAP_DATA_TYPE_INT32,
             )
             scale_map = tensor_map(
                 weight_scale,
-                [16, 128, 16384],
-                [32, 4096],
+                [16, shape_n // 16, 512 * shape_k // 128],
+                [32, shape_n * 2],
                 [16, 16, 1],
                 driver.CUtensorMapDataType.CU_TENSOR_MAP_DATA_TYPE_BFLOAT16,
             )

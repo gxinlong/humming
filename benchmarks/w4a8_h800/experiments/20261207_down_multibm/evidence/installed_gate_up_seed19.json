@@ -1,0 +1,32 @@
+{
+  "seed": 20261219,
+  "fixture_sha256": "b7a64c0fa8f3b14d560aa0f0d25145f993ce5ebe3c1c92d2ed29873e1dfa2b54",
+  "warmup": 10,
+  "replays": 100,
+  "calls_per_graph": 1,
+  "bitwise": true,
+  "paired_times_us": {
+    "retained96_s8": [
+      1238.5641479492188,
+      1195.1110076904297,
+      1223.9730834960938
+    ],
+    "multibm128": [
+      1120.4000091552734,
+      1107.8761291503906,
+      1113.4432220458984
+    ],
+    "multibm132": [
+      1130.0444793701172,
+      1103.0767822265625,
+      1128.814697265625
+    ]
+  },
+  "mean_us": {
+    "retained96_s8": 1219.216079711914,
+    "multibm128": 1113.9064534505208,
+    "multibm132": 1120.6453196207683
+  },
+  "cubin": "/root/.humming/cache/69a5b0e62c53d6e6572db43f234802e4/kernel.cubin",
+  "cubin_sha256": "96e8f13492db344acecac20723f837a2d84bfc261b5fb9d003294b22aa86aa1e"
+}

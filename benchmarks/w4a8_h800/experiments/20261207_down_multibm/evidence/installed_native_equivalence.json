@@ -1,0 +1,41 @@
+{
+  "fixed96_s8": {
+    "equal": true,
+    "native_sections": {
+      ".text._Z7hummingI10MmaOpClass5ShapeILj0ELj4096ELj1024EES1_ILj96ELj128ELj128EES1_ILj96ELj16ELj128EES1_ILj0ELj0ELj0EE17FloatingPointTypeILj8ELj4ELj3EE11IntegerTypeILb0ELj4EES6_ILj16ELj8ELj7EESA_11LayerConfig13ComputeConfig12TuningConfigEvN21KernelTensorParamTypeIXsrT10_8kUseTmaAEE4TypeENSE_IXsrSF_8kUseTmaBEE4TypeENSE_IXsrSF_8kUseTmaCEE4TypeENSE_IXsrSF_9kUseTmaASEE4TypeENSE_IXsrSF_10kUseTmaAS2EE4TypeENSE_IXsrSF_9kUseTmaBSEE4TypeENSE_IXsrSF_10kUseTmaBZPEE4TypeENSE_IXsrSF_11kUseTmaBiasEE4TypeENSE_IXsrSF_10kUseTmaBS2EE4TypeEPKjSZ_SZ_SZ_P14CUtensorMap_stPijjb": "467e6659ba87a418039fdf29622692ad0c5d33e7f407137db420a53079d91762"
+    },
+    "cubin": "/root/.humming/cache/af441bed533b5e60397457779174046f/kernel.cubin"
+  },
+  "heuristic": {
+    "equal": true,
+    "native_sections": {
+      ".text._Z7hummingI10MmaOpClass5ShapeILj0ELj4096ELj1024EES1_ILj96ELj128ELj128EES1_ILj96ELj16ELj128EES1_ILj0ELj0ELj0EE17FloatingPointTypeILj8ELj4ELj3EE11IntegerTypeILb0ELj4EES6_ILj16ELj8ELj7EESA_11LayerConfig13ComputeConfig12TuningConfigEvN21KernelTensorParamTypeIXsrT10_8kUseTmaAEE4TypeENSE_IXsrSF_8kUseTmaBEE4TypeENSE_IXsrSF_8kUseTmaCEE4TypeENSE_IXsrSF_9kUseTmaASEE4TypeENSE_IXsrSF_10kUseTmaAS2EE4TypeENSE_IXsrSF_9kUseTmaBSEE4TypeENSE_IXsrSF_10kUseTmaBZPEE4TypeENSE_IXsrSF_11kUseTmaBiasEE4TypeENSE_IXsrSF_10kUseTmaBS2EE4TypeEPKjSZ_SZ_SZ_P14CUtensorMap_stPijjb": "8cd8c5eaeeecba83f1b2063842ffa7bd6c7e796c09ba80ec2aad4f53dcf328a7"
+    },
+    "cubin": "/root/.humming/cache/e72dea9b73257a2c764f4886a19126e1/kernel.cubin"
+  },
+  "fixed96_bn256_s6": {
+    "equal": true,
+    "native_sections": {
+      ".text._Z7hummingI10MmaOpClass5ShapeILj0ELj4096ELj1024EES1_ILj96ELj256ELj128EES1_ILj96ELj32ELj128EES1_ILj0ELj0ELj0EE17FloatingPointTypeILj8ELj4ELj3EE11IntegerTypeILb0ELj4EES6_ILj16ELj8ELj7EESA_11LayerConfig13ComputeConfig12TuningConfigEvN21KernelTensorParamTypeIXsrT10_8kUseTmaAEE4TypeENSE_IXsrSF_8kUseTmaBEE4TypeENSE_IXsrSF_8kUseTmaCEE4TypeENSE_IXsrSF_9kUseTmaASEE4TypeENSE_IXsrSF_10kUseTmaAS2EE4TypeENSE_IXsrSF_9kUseTmaBSEE4TypeENSE_IXsrSF_10kUseTmaBZPEE4TypeENSE_IXsrSF_11kUseTmaBiasEE4TypeENSE_IXsrSF_10kUseTmaBS2EE4TypeEPKjSZ_SZ_SZ_P14CUtensorMap_stPijjb": "b4455f5cc4ed69ddc47dd958f2f58af19324fc06ed9cd299054c14c8cc4163de"
+    },
+    "cubin": "/root/.humming/cache/b297a5d7dbdcd1833787d0a178754c9e/kernel.cubin"
+  },
+  "multibm128": {
+    "equal": true,
+    "native_sections": {
+      ".text.humming_multitile": "c2d78857011a585dad55f7698144624175e4112507041b965499c5d7d8d64165"
+    },
+    "cubin": "/root/.humming/cache/b8bf4feca538c17988837cd0697cbba7/kernel.cubin"
+  },
+  "multibm132": {
+    "equal": true,
+    "native_sections": {
+      ".text.humming_multitile": "c2d78857011a585dad55f7698144624175e4112507041b965499c5d7d8d64165"
+    },
+    "cubin": "/root/.humming/cache/b8bf4feca538c17988837cd0697cbba7/kernel.cubin"
+  },
+  "gate_up": {
+    "equal": true,
+    "cubin": "/root/.humming/cache/69a5b0e62c53d6e6572db43f234802e4/kernel.cubin"
+  }
+}

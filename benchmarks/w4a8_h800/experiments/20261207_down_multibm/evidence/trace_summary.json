@@ -1,0 +1,34 @@
+{
+  "generic_seed17": {
+    "kernels": 10,
+    "names": {
+      "humming_multitile": 10
+    },
+    "streams": [
+      7
+    ],
+    "grids": [
+      [
+        132,
+        1,
+        1
+      ]
+    ]
+  },
+  "boundaries": {
+    "kernels": 10,
+    "names": {
+      "humming_multitile": 10
+    },
+    "streams": [
+      7
+    ],
+    "grids": [
+      [
+        132,
+        1,
+        1
+      ]
+    ]
+  }
+}
