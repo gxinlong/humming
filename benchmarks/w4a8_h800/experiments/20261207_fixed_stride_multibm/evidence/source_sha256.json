@@ -1,0 +1,6 @@
+{
+  "humming/kernel/multitile.py": "71ec7cb456af12a06b12656c1cb340539dfa05818cce8e41a8e7ce665d67ff02",
+  "humming/include/humming/kernel/humming_multitile.cuh": "e872c434beea7ea7941a29ed6c8ec1c0de2c0016dce2fbb4a4cf84782410e709",
+  "humming/include/humming/utils/storage.cuh": "062f2c57c7432015e1586b9864fa456d637c75c2b20bb41b9b360e8a4c2e4fc2",
+  "humming/include/humming/memory/g2s_pipeline.cuh": "cbb4db34843f84b9042311802ce73ebff3e3b29d25088b26fa4d6282b971baa4"
+}

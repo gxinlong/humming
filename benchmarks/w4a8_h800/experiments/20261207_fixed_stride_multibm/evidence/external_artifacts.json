@@ -1,0 +1,82 @@
+{
+  "/gxl-workspace/humming_fixed_stride_multibm_20261207/installed/kernel.cubin": {
+    "bytes": 1162864,
+    "sha256": "96e8f13492db344acecac20723f837a2d84bfc261b5fb9d003294b22aa86aa1e"
+  },
+  "/gxl-workspace/humming_fixed_stride_multibm_20261207/forced96_v2/kernel.cubin": {
+    "bytes": 596688,
+    "sha256": "7f87c3dd0752ed76098a1fcc517d0e17dcee59337048de4a5c5afa0d3f463eac"
+  },
+  "/gxl-workspace/humming_fixed_stride_multibm_20261207/installed_lineinfo/kernel.cubin": {
+    "bytes": 2594544,
+    "sha256": "4a3f3215b9c995a8dd6106bc2c5c97bd51ed19ce0b0f333313aa062aaf8b7cdf"
+  },
+  "/gxl-workspace/humming_fixed_stride_multibm_20261207/v2/kernel.cubin": {
+    "bytes": 1286592,
+    "sha256": "a3f17a97627e9032381108be0759a89ea0ddb4aa510b6f7e85405744b74fe162"
+  },
+  "/gxl-workspace/humming_fixed_stride_multibm_20261207/results/installed_int32_boundaries.trace.json": {
+    "bytes": 24310,
+    "sha256": "d6bcf34b690fe88adfb4d9a9d356f04b9239514be836fd61e7ced5aaca48bb9c"
+  },
+  "/gxl-workspace/humming_fixed_stride_multibm_20261207/results/installed_seed17.trace.json": {
+    "bytes": 24346,
+    "sha256": "54c0984e8f2b3440060c512bff7aeeb2395e931e6ae9b104bd0638459e65d984"
+  },
+  "/gxl-workspace/humming_fixed_stride_multibm_20261207/results/confirm_v3_seed09.trace.json": {
+    "bytes": 24027,
+    "sha256": "4cbafea6f5468c0a1d30cf8a5906186f8aab9f7217503036b439ee570fb77427"
+  },
+  "/gxl-workspace/humming_fixed_stride_multibm_20261207/v2_lineinfo/kernel.cubin": {
+    "bytes": 3301184,
+    "sha256": "233ee5ade9cc2dc2d3a85737703e0d938bc8ab4a63392c4dea7d0a50fcf34a33"
+  },
+  "/gxl-workspace/humming_fixed_stride_multibm_20261207/v3_unroll1_lineinfo/kernel.cubin": {
+    "bytes": 2588208,
+    "sha256": "d7cd6d2a0184628e19488668ec216c91120128c34085761657a1d743f3b9c81c"
+  },
+  "/gxl-workspace/humming_fixed_stride_multibm_20261207/v3_unroll1/kernel.cubin": {
+    "bytes": 1159216,
+    "sha256": "65289abea02c163c951c8e29e897aead7790bee4b53c89ac0b3b65ef348b1b68"
+  },
+  "/gxl-workspace/humming_fixed_stride_multibm_20261207/integrated_formatted/kernel.cubin": {
+    "bytes": 1162464,
+    "sha256": "9b20395c789377534bb8562009a4768fd82f7cbbfe37ca528b7c4d845415c479"
+  },
+  "/gxl-workspace/humming_fixed_stride_multibm_20261207/integrated_v3/kernel.cubin": {
+    "bytes": 1162464,
+    "sha256": "9b20395c789377534bb8562009a4768fd82f7cbbfe37ca528b7c4d845415c479"
+  },
+  "/gxl-workspace/humming_fixed_stride_multibm_20261207/profile/fixed_previous_six/reports/source.ncu-rep": {
+    "bytes": 11209114,
+    "sha256": "e467dc21cfc9986867590e371269cebd1686e649cde76db8e15365beff2007c5"
+  },
+  "/gxl-workspace/humming_fixed_stride_multibm_20261207/profile/fixed_previous_six/reports/full.ncu-rep": {
+    "bytes": 13071184,
+    "sha256": "f6745c126d07218611b371ca61d03432b5f91f5cc48f914776cfd5007d76973f"
+  },
+  "/gxl-workspace/humming_fixed_stride_multibm_20261207/profile/fixed_unroll6_128/reports/source.ncu-rep": {
+    "bytes": 12112457,
+    "sha256": "fa4e89185e75de27777943c9fe038302646fc368007e512a76214eb1be4dc4d6"
+  },
+  "/gxl-workspace/humming_fixed_stride_multibm_20261207/profile/fixed_unroll6_128/reports/full.ncu-rep": {
+    "bytes": 14299548,
+    "sha256": "210b9e3af7351a8076cc633cb1704874bcd670f58da516ff668e8850460a2e03"
+  },
+  "/gxl-workspace/humming_fixed_stride_multibm_20261207/profile/fixed_unroll1_128/reports/source.ncu-rep": {
+    "bytes": 6740375,
+    "sha256": "8beda7ae113b8d76679088a15252a5ae6a7593a412e5356d24c1aa69264bf04f"
+  },
+  "/gxl-workspace/humming_fixed_stride_multibm_20261207/profile/fixed_unroll1_128/reports/full.ncu-rep": {
+    "bytes": 8697820,
+    "sha256": "b8a3c31cb03747e6aea034083baf4b6da3ce606046879cbd7b029336561695bb"
+  },
+  "/gxl-workspace/humming_fixed_stride_multibm_20261207/profile/final_installed128/reports/source.ncu-rep": {
+    "bytes": 6751452,
+    "sha256": "088b52878da631a26c1e37b42154116d2de884ad9e8f5c2963a66c73b2a019b8"
+  },
+  "/gxl-workspace/humming_fixed_stride_multibm_20261207/profile/final_installed128/reports/full.ncu-rep": {
+    "bytes": 8645638,
+    "sha256": "2e1a77d1c6c1b7b5018b594e6ad1e9b3ad88abe78d68eda3e8168000408e4f42"
+  }
+}

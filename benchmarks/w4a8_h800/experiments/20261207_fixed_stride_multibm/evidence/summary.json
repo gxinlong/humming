@@ -1,0 +1,97 @@
+{
+  "parent": "748433a7e53d6ab8365929ce11c5763baf4192b9",
+  "means_us": {
+    "paired_v2_seed03": {
+      "control96_s8": 1228.6378587995257,
+      "previous_hybrid_single_v4": 1139.5847756522041,
+      "native96_bn256_s6": 1229.2728206089564,
+      "forced96_v2_128": 1237.0951734270368,
+      "forced96_v2_132": 1228.576136997768,
+      "v2_128": 1428.8703918457031,
+      "v2_132": 1376.2976292201452
+    },
+    "paired_v3_seed07": {
+      "control96_s8": 1217.9880196707588,
+      "previous_hybrid_single_v4": 1133.3658926827568,
+      "v2_128": 1413.4561811174665,
+      "v2_132": 1395.3196716308594,
+      "v3_unroll1_128": 1116.949212210519,
+      "v3_unroll1_132": 1115.1124136788505
+    },
+    "confirm_v3_seed09": {
+      "control96_s8": 1220.5897182888455,
+      "previous_hybrid_single_v4": 1136.4089457194011,
+      "v3_unroll1_128": 1104.3594614664714,
+      "v3_unroll1_132": 1117.5663926866318
+    },
+    "integrated_seed11": {
+      "control96_s8": 1214.3721516927083,
+      "previous_hybrid_single_v4": 1128.8275146484375,
+      "v3_unroll1_128": 1115.0221506754558,
+      "integrated128": 1115.0160641140408
+    },
+    "installed_seed13": {
+      "control96_s8": 1227.6883281360972,
+      "previous_hybrid_single_v4": 1126.6280989213424,
+      "installed128": 1109.9316544966264,
+      "installed132": 1118.8846241344106
+    },
+    "installed_seed17": {
+      "control96_s8": 1223.7876337224786,
+      "previous_hybrid_single_v4": 1136.5224803577769,
+      "installed128": 1116.701327237216
+    }
+  },
+  "correctness": {
+    "installed_int32_boundaries": {
+      "bitwise": true,
+      "dynamic_routes": 0
+    },
+    "installed_dynamic": {
+      "bitwise": true,
+      "dynamic_routes": 5
+    },
+    "installed_memcheck": {
+      "bitwise": true,
+      "dynamic_routes": 0,
+      "sanitizer_summary": [
+        "========= ERROR SUMMARY: 0 errors"
+      ]
+    },
+    "installed_racecheck": {
+      "bitwise": true,
+      "dynamic_routes": 0,
+      "sanitizer_summary": [
+        "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+      ]
+    },
+    "installed_synccheck": {
+      "bitwise": true,
+      "dynamic_routes": 0,
+      "sanitizer_summary": [
+        "========= ERROR SUMMARY: 0 errors"
+      ]
+    },
+    "trace": {
+      "kernel_count": 10,
+      "names": [
+        "humming_multitile"
+      ],
+      "streams": [
+        7
+      ]
+    }
+  },
+  "final_profile": {
+    "gpu__time_duration.sum": 1213856.0,
+    "dram__bytes_read.sum": 2825384704.0,
+    "dram__cycles_active.avg.pct_of_peak_sustained_elapsed": 73.55559486948223,
+    "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 40.92803188860593,
+    "smsp__issue_active.avg.pct_of_peak_sustained_active": 52.77339888574338,
+    "lts__t_sector_hit_rate.pct": 23.593783721317898,
+    "smsp__inst_executed.sum": 443307714.0,
+    "smsp__average_warps_issue_stalled_no_instruction_per_issue_active.ratio": 0.10890417962156791,
+    "sass__inst_executed_local_loads": 0.0,
+    "sass__inst_executed_local_stores": 0.0
+  }
+}

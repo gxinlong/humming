@@ -212,3 +212,7 @@ The [five-attempt follow-up](FOLLOWUP_20261206.md) tests actual B lifetime, earl
 ## 2026-12-06 dual-partial causal audit
 
 The [controlled audit](DUAL_PARTIAL_AUDIT_20261206.md) corrects the earlier instruction/issue explanation: 78.17% of the instruction reduction came from full unrolling, and nearly all the rest from fewer fences. Matching these factors removes the alleged intrinsic instruction benefit of two partials. Explicit K32 grouping recovers lost overlap; an exact-binary wait4/wait1 control shows 1.408017 versus 1.438941 ms at identical instruction count. The source fix passes fresh seeds, boundary routing and sanitizers, remains isolated, and does not replace the faster 96-wide eight-stage recommendation.
+
+## 2026-12-07: accepted fixed-stride multi-BM kernel
+
+The user reopened tile selection with BM32/48/64/80/96, BN256/BK128 and six stages. The [new implementation and evidence](experiments/20261207_fixed_stride_multibm/REPORT.md) retain the original fixed-stride scheduler and continuous ring across BM changes. Consumer unroll=1 removes the expanded-loop instruction-supply regression. Final installed 128-CTA calls measure 1.109932 and 1.116701 ms, with bitwise output, dynamic/boundary routes and memcheck/racecheck/synccheck passing. The path is opt-in; no global heuristic change or push is included.

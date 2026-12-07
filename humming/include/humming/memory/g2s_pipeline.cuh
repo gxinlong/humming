@@ -153,6 +153,10 @@ public:
   LoaderBZP loader_bzp;
   LoaderBias loader_bias;
   uint32_t phase_bits = 0;
+#if defined(HUMMING_MULTI_BM_MAX_ROWS)
+  // The A tensor map may describe fewer rows than the common physical slot.
+  uint32_t actual_rows = HUMMING_MULTI_BM_MAX_ROWS;
+#endif
 
 private:
   uint32_t ring_stage = 0;
@@ -273,7 +277,11 @@ public:
     } else {
       commit_cp_async_load<kHasStageCpAsyncMBarrier>(mbar_index, pred);
     }
+#if defined(HUMMING_MULTI_BM_MAX_ROWS)
+    if (pred) expect_tma_load<kHasTmaMBarrier>(mbar_ptr, load_bytes.x - SharedStorage::kStageBytesA + actual_rows * 128);
+#else
     if (pred) expect_tma_load<kHasTmaMBarrier>(mbar_ptr, load_bytes.x);
+#endif
     if constexpr (kUseContinuousRing) {
       if (++ring_stage == kNumStages) {
         ring_stage = 0;

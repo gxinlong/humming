@@ -1,5 +1,18 @@
 # H800 W4A8 grouped GEMM optimization record
 
+## 2026-12-07: fixed-stride multi-BM opt-in path
+
+The newly authorized single-stream, single-launch BM32/48/64/80/96, BN256/BK128,
+six-stage implementation is recorded in [the fixed-stride multi-BM report](experiments/20261207_fixed_stride_multibm/REPORT.md).
+Two final installed series measure **1.110 / 1.117 ms**, versus **1.228 / 1.224 ms**
+for the retained fixed tile and **1.127 / 1.137 ms** for the previous experimental
+six-bucket single launch. It is explicitly selected through
+`humming.kernel.multitile.MultiTileGroupedKernel`; the default heuristic is unchanged.
+Correctness and all three sanitizers pass. DRAM/Tensor activity is 73.56%/40.93%;
+the 80% or 0.8 ms target is still unmet.
+
+The sections below describe the earlier fixed-tile investigation and its scope.
+
 This directory versions the original 2026-12-05 experiments and the [2026-12-06 overlap follow-up](FOLLOWUP_20261206.md). The historical 1.41515 ms baseline was reproduced at 1.41594 ms. The current explicit recommendation retains the original tile and selects vector output plus eight stages: about **1.245 ms** in the latest independent paired batch, versus **1.278 ms** for the four-stage retained control. Tensor/DRAM activity is **54.76%/62.04%**. The **80% utilization or 0.8 ms target remains unmet**; no hardware ceiling is established.
 
 Start with [HISTORY.md](HISTORY.md) for each change, its measured effect, correctness and disposition. [WORKFLOW.md](WORKFLOW.md) defines how every subsequent optimization is committed. [VERSIONS.md](VERSIONS.md) maps the retrospective commits to their contents; the original measurements were not made at those newly created commit IDs.
