@@ -163,7 +163,17 @@ public:
   static constexpr uint32_t kOutputTileColumns = kUseWarpgroupOutput ? kWarpgroupStoreColumns : (TuningConfig::kMmaType == MmaType::UMMA && TuningConfig::kOutputChunkRows ? 128 : BlockShape::N);
   static constexpr bool kUseDynamicOutputMap = TuningConfig::kUseTmaC && (kIsGroupedGemm || BlockShape::M % kOutputRows != 0);
   static constexpr uint32_t kOutputBuffers = TuningConfig::kMmaType == MmaType::UMMA && TuningConfig::kOutputChunkRows ? 2 : 1;
-  static constexpr uint32_t kBlockOutputSize = kOutputBuffers * kOutputRows * BlockShape::N / 8;
+  // Multi-BM consumers retain logical output geometry while sharing the same
+  // physical ring and output allocation. This is enabled only by the opt-in
+  // SM90 grouped W4A8 kernel; ordinary kernels retain their original layout.
+#if defined(HUMMING_MULTI_BM_MAX_ROWS)
+  static constexpr uint32_t kStorageRows = HUMMING_MULTI_BM_MAX_ROWS;
+  static constexpr uint32_t kStorageOutputRows = HUMMING_MULTI_BM_MAX_ROWS;
+#else
+  static constexpr uint32_t kStorageRows = BlockShape::M;
+  static constexpr uint32_t kStorageOutputRows = kOutputRows;
+#endif
+  static constexpr uint32_t kBlockOutputSize = kOutputBuffers * kStorageOutputRows * BlockShape::N / 8;
   static constexpr uint32_t kNumZPBits = kIsFpZeroPoint ? 16 : MAX(4, static_next_power_of_2(ElementQB::kBits));
 
   static constexpr uint32_t kSmemStrideA = BlockShape::K * ElementA::kBits / 32 / 4;
@@ -179,7 +189,7 @@ public:
   static constexpr uint32_t kScaleMAlignment = 4;
   static constexpr uint32_t kScaleBlockM = BlockShape::M + (kIsGroupedGemm ? kScaleMAlignment : 0);
 
-  static constexpr uint32_t kStageSizeA = BlockShape::M / TuningConfig::kUmmaCtaGroupSize * kSmemStrideA;
+  static constexpr uint32_t kStageSizeA = kStorageRows / TuningConfig::kUmmaCtaGroupSize * kSmemStrideA;
   static constexpr bool kExpandUmmaWeight = TuningConfig::kUseUmmaSs && ElementA::kBits == 8 && ElementQB::kBits < 8;
   static constexpr uint32_t kWeightSmemBits = kExpandUmmaWeight ? 8 : ElementQB::kBits;
   // Expanded TMA coordinates are 128-element aligned; cover the leading K offset.
